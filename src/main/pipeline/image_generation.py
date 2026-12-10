@@ -25,6 +25,12 @@ class ImageGenerator:
         self.image_file_handler = ImageFileHandler()
 
     def _get_model_type(self, path: Path, species_data: dict[str, dict | None | dict[Any, Any]]) -> ModelType:
+        """
+        Get the model type for the specified butterfly.
+        :param path: The path where the texture is stored.
+        :param species_data: The Butterfly Data for all species.
+        :return: The model type that should be used for this butterfly.
+        """
         species = TextureSource.strip_prefix(os.path.basename(path), TextureSource.BUTTERFLY_PREFIX)
         species = TextureSource.strip_suffix(species, ".png")
 
