@@ -24,6 +24,7 @@
   },
   "speed": "moderate",
   "traits": [
+    "inedible",
     "silk"
   ],
   "type": "moth"

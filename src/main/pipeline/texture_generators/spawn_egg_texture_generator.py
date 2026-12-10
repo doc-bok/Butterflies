@@ -32,22 +32,18 @@ class SpawnEggTextureGenerator:
         """
         self.logger.info(f"Generating egg spawn egg textures")
 
-        butterfly_entity_textures = [
-            TextureSource(
-                path=texture_path,
-                image=self._load_butterfly_entity_texture(texture_path),
-            )
-            for texture_path in TextureSource.find_textures_with_suffix(
-                self.config.BUTTERFLY_ENTITY_TEXTURE_PATH,
-                suffix=TextureSource.EGG_SUFFIX,
-            )
+        egg_item_textures = [
+            f for f in self.config.EGG_ITEM_TEXTURE_PATH.iterdir()
+            if f.suffix == ".png"
         ]
 
-        for texture in butterfly_entity_textures:
-            overlay_image = self.image_file_handler.load_image(texture.path)
+        self.logger.info(egg_item_textures)
+
+        for texture in egg_item_textures:
+            overlay_image = self.image_file_handler.load_image(texture)
             overlay_image = self.image_file_handler.resize_image(overlay_image, int(egg_image.width * 0.8), int(egg_image.height * 0.8), Image.Resampling.LANCZOS)
             overlay_image = self.image_file_handler.combine_images(egg_image, overlay_image)
-            self.image_file_handler.save_image(self.config.EGG_SPAWN_EGG_TEXTURE_PATH / (TextureSource.strip_suffix(basename(texture), TextureSource.EGG_SUFFIX) + '.png'), overlay_image)
+            self.image_file_handler.save_image(self.config.EGG_SPAWN_EGG_TEXTURE_PATH / (TextureSource.strip_suffix(os.path.basename(texture), TextureSource.EGG_SUFFIX) + '.png'), overlay_image)
 
 
     def _generate_caterpillar_spawn_eggs(self, egg_image: Image.Image) -> None:

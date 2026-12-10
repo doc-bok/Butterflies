@@ -1,0 +1,30 @@
+{
+  "diurnality": "nocturnal",
+  "eggMultiplier": "normal",
+  "entityId": "cecropia",
+  "extraLandingBlocks": [],
+  "foodSource": "minecraft:dandelion",
+  "habitats": [
+    "forests"
+  ],
+  "index": 49,
+  "lifespan": {
+    "butterfly": "short",
+    "caterpillar": "medium",
+    "chrysalis": "short",
+    "egg": "short"
+  },
+  "model": "detailed",
+  "plantEffect": "pollinate",
+  "rarity": "common",
+  "size": "large",
+  "sounds": {
+    "butterfly": false,
+    "caterpillar": false
+  },
+  "speed": "moderate",
+  "traits": [
+    "silk"
+  ],
+  "type": "moth"
+}
