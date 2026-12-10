@@ -19,7 +19,7 @@ class ImageFileHandler:
                 img.load()
                 return img.copy()
         except OSError as e:
-            self.logger.error(f"Could not open image {image_path}: {e}")
+            #self.logger.error(f"Could not open image {image_path}: {e}")
             raise
 
     def save_image(self, image_path: Path, image: Image.Image) -> None:

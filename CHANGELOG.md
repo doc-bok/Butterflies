@@ -1,5 +1,8 @@
 ## Changelog
 
+### 7.11.2 (2026/12/10)
+- Added the Cecropia Moth.
+
 ### 7.11.1 (2026/12/10)
 - Updated the Atlas Moth texture.
 

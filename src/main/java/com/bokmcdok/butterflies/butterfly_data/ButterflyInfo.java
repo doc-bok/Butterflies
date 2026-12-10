@@ -59,6 +59,7 @@ public class ButterflyInfo {
             "atlas",
             "carpet",
             "case-bearing-clothes",
+            "cecropia",
             "clearwing-hummingbird",
             "clothes",
             "codling",
@@ -145,12 +146,16 @@ public class ButterflyInfo {
         {}, // No traits for peacock-pansy-aged
         {}, // No traits for peacock-pansy-wet
         {
+            ButterflyTrait.INEDIBLE,
             ButterflyTrait.SILK,
         },
         {
             ButterflyTrait.SILK,
         },
         {}, // No traits for case-bearing-clothes
+        {
+            ButterflyTrait.SILK,
+        },
         {}, // No traits for clearwing-hummingbird
         {}, // No traits for clothes
         {}, // No traits for codling
@@ -241,6 +246,7 @@ public class ButterflyInfo {
             ButterflyModelType.DETAILED,
             ButterflyModelType.BASE,
             ButterflyModelType.BASE,
+            ButterflyModelType.DETAILED,
             ButterflyModelType.HUMMINGBIRD,
             ButterflyModelType.BASE,
             ButterflyModelType.BASE,
