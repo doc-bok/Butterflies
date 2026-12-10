@@ -1,5 +1,8 @@
 ## Changelog
 
+### 7.11.1 (2026/12/10)
+- Updated the Atlas Moth texture.
+
 ### 7.11.0 (2026/11/22)
 - Added the Blue Morph Butterfly.
 
