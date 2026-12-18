@@ -49,6 +49,7 @@ public class ButterflyInfo {
             "morpho",
             "peacock-pansy-dry",
             "peacock",
+            "psyche",
             "rainbow",
             "smile",
             "swallowtail",
@@ -136,6 +137,9 @@ public class ButterflyInfo {
         {}, // No traits for morpho
         {}, // No traits for peacock-pansy-dry
         {}, // No traits for peacock
+        {
+            ButterflyTrait.ICY,
+        },
         {}, // No traits for rainbow
         {
             ButterflyTrait.FEARLESS,
@@ -236,6 +240,7 @@ public class ButterflyInfo {
             ButterflyModelType.BASE,
             ButterflyModelType.BASE,
             ButterflyModelType.BASE,
+            ButterflyModelType.DETAILED,
             ButterflyModelType.BASE,
             ButterflyModelType.BASE,
             ButterflyModelType.BASE,

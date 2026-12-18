@@ -1,6 +1,9 @@
 ## Changelog
 
-### 7.11.2 (2026/12/10)
+### 7.13.0 (2026/12/18)
+- Added the Psyche Butterfly.
+
+### 7.12.0 (2026/12/10)
 - Added the Cecropia Moth.
 
 ### 7.11.1 (2026/12/10)
