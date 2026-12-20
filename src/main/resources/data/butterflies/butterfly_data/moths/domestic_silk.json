@@ -7,13 +7,14 @@
   "habitats": [
     "villages"
   ],
-  "index": 53,
+  "index": 55,
   "lifespan": {
     "butterfly": "medium",
     "caterpillar": "medium",
     "chrysalis": "medium",
     "egg": "medium"
   },
+  "model": "base",
   "plantEffect": "pollinate",
   "rarity": "common",
   "size": "medium",

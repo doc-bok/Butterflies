@@ -468,6 +468,18 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "psyche": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "butterflies:psyche_egg"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "rainbow": {
       "conditions": {
         "items": [
@@ -562,6 +574,7 @@
       "morpho",
       "peacock-pansy-dry",
       "peacock",
+      "psyche",
       "rainbow",
       "smile",
       "swallowtail"

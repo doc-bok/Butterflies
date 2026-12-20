@@ -49,6 +49,7 @@ public class ButterflyInfo {
             "morpho",
             "peacock-pansy-dry",
             "peacock",
+            "psyche",
             "rainbow",
             "smile",
             "swallowtail",
@@ -59,6 +60,7 @@ public class ButterflyInfo {
             "atlas",
             "carpet",
             "case-bearing-clothes",
+            "cecropia",
             "clearwing-hummingbird",
             "clothes",
             "codling",
@@ -73,6 +75,7 @@ public class ButterflyInfo {
             "spongy",
             "white-lined-sphinx",
             "spongymale",
+            "effect",
             "ice",
             "lava",
             "light",
@@ -134,6 +137,9 @@ public class ButterflyInfo {
         {}, // No traits for morpho
         {}, // No traits for peacock-pansy-dry
         {}, // No traits for peacock
+        {
+            ButterflyTrait.ICY,
+        },
         {}, // No traits for rainbow
         {
             ButterflyTrait.FEARLESS,
@@ -144,6 +150,7 @@ public class ButterflyInfo {
         {}, // No traits for peacock-pansy-aged
         {}, // No traits for peacock-pansy-wet
         {
+            ButterflyTrait.INEDIBLE,
             ButterflyTrait.SILK,
         },
         {
@@ -151,17 +158,16 @@ public class ButterflyInfo {
         },
         {}, // No traits for case-bearing-clothes
         {
-            ButterflyTrait.HUMMINGBIRD,
+            ButterflyTrait.SILK,
         },
+        {}, // No traits for clearwing-hummingbird
         {}, // No traits for clothes
         {}, // No traits for codling
         {}, // No traits for diamondback
         {
             ButterflyTrait.SILK,
         },
-        {
-            ButterflyTrait.HUMMINGBIRD,
-        },
+        {}, // No traits for hummingbird
         {}, // No traits for indianmeal
         {}, // No traits for luna
         {
@@ -172,21 +178,18 @@ public class ButterflyInfo {
         },
         {}, // No traits for peppered
         {}, // No traits for spongy
-        {
-            ButterflyTrait.HUMMINGBIRD,
-        },
+        {}, // No traits for white-lined-sphinx
         {}, // No traits for spongymale
         {
-            ButterflyTrait.GLOW,
             ButterflyTrait.ICY,
         },
         {
-            ButterflyTrait.GLOW,
-            ButterflyTrait.LAVA,
+            ButterflyTrait.ICY,
         },
         {
-            ButterflyTrait.GLOW,
+            ButterflyTrait.LAVA,
         },
+        {}, // No traits for light
         {
             ButterflyTrait.TOUGH,
         },

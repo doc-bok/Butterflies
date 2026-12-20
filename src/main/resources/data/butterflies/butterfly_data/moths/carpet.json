@@ -10,13 +10,14 @@
     "plains",
     "wetlands"
   ],
-  "index": 47,
+  "index": 48,
   "lifespan": {
     "butterfly": "short",
     "caterpillar": "medium",
     "chrysalis": "medium",
     "egg": "medium"
   },
+  "model": "base",
   "plantEffect": "pollinate",
   "rarity": "common",
   "size": "tiny",
