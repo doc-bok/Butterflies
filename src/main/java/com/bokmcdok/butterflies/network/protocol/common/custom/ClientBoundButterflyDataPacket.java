@@ -43,6 +43,7 @@ public record ClientBoundButterflyDataPacket(Collection<ButterflyData> data) {
             collectionBuffer.writeCollection(i.extraLandingBlocks(), FriendlyByteBuf::writeUtf);
             collectionBuffer.writeEnum(i.plantEffect());
             collectionBuffer.writeEnum(i.eggMultiplier());
+            collectionBuffer.writeEnum(i.modelType());
             collectionBuffer.writeBoolean(i.caterpillarSounds());
             collectionBuffer.writeBoolean(i.butterflySounds());
             collectionBuffer.writeCollection(i.traits(), FriendlyByteBuf::writeEnum);;

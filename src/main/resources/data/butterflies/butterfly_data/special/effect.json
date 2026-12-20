@@ -1,0 +1,30 @@
+{
+  "diurnality": "cathemeral",
+  "eggMultiplier": "none",
+  "entityId": "effect",
+  "extraLandingBlocks": [],
+  "foodSource": "minecraft:none",
+  "habitats": [
+    "villages"
+  ],
+  "index": 65,
+  "lifespan": {
+    "butterfly": "immortal",
+    "caterpillar": "short",
+    "chrysalis": "short",
+    "egg": "short"
+  },
+  "model": "glow",
+  "plantEffect": "pollinate",
+  "rarity": "rare",
+  "size": "medium",
+  "sounds": {
+    "butterfly": false,
+    "caterpillar": false
+  },
+  "speed": "fast",
+  "traits": [
+    "icy"
+  ],
+  "type": "special"
+}

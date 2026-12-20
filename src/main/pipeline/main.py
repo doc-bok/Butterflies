@@ -91,7 +91,7 @@ def main():
         biome_mod_mgr.generate_biome_modifiers(species_group, folder, is_variant)
 
     # Generate images
-    image_gen.generate_textures()
+    image_gen.generate_textures(species_data)
 
     logger.info("Butterflies/moths data pipeline completed successfully.")
 

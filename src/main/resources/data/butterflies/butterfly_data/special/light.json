@@ -5,13 +5,14 @@
   "extraLandingBlocks": [],
   "foodSource": "minecraft:none",
   "habitats": [],
-  "index": 65,
+  "index": 68,
   "lifespan": {
     "butterfly": "immortal",
     "caterpillar": "short",
     "chrysalis": "short",
     "egg": "short"
   },
+  "model": "glow",
   "plantEffect": "none",
   "rarity": "rare",
   "size": "small",
@@ -20,8 +21,6 @@
     "caterpillar": false
   },
   "speed": "fast",
-  "traits": [
-    "glow"
-  ],
+  "traits": [],
   "type": "special"
 }
