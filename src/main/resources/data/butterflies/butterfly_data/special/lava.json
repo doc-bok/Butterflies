@@ -7,13 +7,14 @@
   "habitats": [
     "nether"
   ],
-  "index": 64,
+  "index": 67,
   "lifespan": {
     "butterfly": "immortal",
     "caterpillar": "short",
     "chrysalis": "short",
     "egg": "short"
   },
+  "model": "glow",
   "plantEffect": "none",
   "rarity": "rare",
   "size": "large",
@@ -23,7 +24,6 @@
   },
   "speed": "fast",
   "traits": [
-    "glow",
     "lava"
   ],
   "type": "special"

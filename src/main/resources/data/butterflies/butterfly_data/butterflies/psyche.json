@@ -1,0 +1,34 @@
+{
+  "diurnality": "diurnal",
+  "eggMultiplier": "normal",
+  "entityId": "psyche",
+  "extraLandingBlocks": [
+    "minecraft:cave_vines_plant",
+    "minecraft:cave_vines"
+  ],
+  "foodBlock": "minecraft:cave_vines_plant",
+  "foodItem": "minecraft:glow_berries",
+  "habitats": [
+    "hills"
+  ],
+  "index": 39,
+  "lifespan": {
+    "butterfly": "long",
+    "caterpillar": "medium",
+    "chrysalis": "long",
+    "egg": "medium"
+  },
+  "model": "detailed",
+  "plantEffect": "pollinate",
+  "rarity": "common",
+  "size": "small",
+  "sounds": {
+    "butterfly": false,
+    "caterpillar": false
+  },
+  "speed": "slow",
+  "traits": [
+    "icy"
+  ],
+  "type": "butterfly"
+}
