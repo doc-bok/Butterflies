@@ -26,7 +26,7 @@ public record ClientBoundButterflyDataPacket(Collection<ButterflyData> data) imp
      */
     public ClientBoundButterflyDataPacket(final FriendlyByteBuf buffer) {
         this((Collection<ButterflyData>) buffer.readCollection(ArrayList::new,
-            (entry) -> new ButterflyData.Builder(entry.readInt())
+                (entry) -> new ButterflyData.Builder(entry.readInt())
                         .speciesId(entry.readUtf())
                         .size(entry.readEnum(ButterflySize.class))
                         .speed(entry.readEnum(ButterflySpeed.class))
@@ -43,6 +43,7 @@ public record ClientBoundButterflyDataPacket(Collection<ButterflyData> data) imp
                         .extraLandingBlocks(entry.readCollection(FriendlyByteBuf.limitValue(HashSet::new, 4), FriendlyByteBuf::readUtf))
                         .plantEffect(entry.readEnum(PlantEffect.class))
                         .eggMultiplier(entry.readEnum(EggMultiplier.class))
+                        .modelType(entry.readEnum(ButterflyModelType.class))
                         .caterpillarSounds(entry.readBoolean())
                         .butterflySounds(entry.readBoolean())
                         .traits(entry.readEnumSet(ButterflyTrait.class))
