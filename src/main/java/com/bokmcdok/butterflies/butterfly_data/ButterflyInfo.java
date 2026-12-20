@@ -198,7 +198,6 @@ public class ButterflyInfo {
         },
     };
 
-
     // A list of types of  butterflies.
     public static final ButterflyType[] TYPES = {
             ButterflyType.BUTTERFLY,
@@ -247,6 +246,7 @@ public class ButterflyInfo {
             ButterflyType.BUTTERFLY,
             ButterflyType.BUTTERFLY,
             ButterflyType.BUTTERFLY,
+            ButterflyType.BUTTERFLY,
             ButterflyType.MOTH,
             ButterflyType.MOTH,
             ButterflyType.MOTH,
@@ -264,6 +264,8 @@ public class ButterflyInfo {
             ButterflyType.MOTH,
             ButterflyType.MOTH,
             ButterflyType.MOTH,
+            ButterflyType.MOTH,
+            ButterflyType.SPECIAL,
             ButterflyType.SPECIAL,
             ButterflyType.SPECIAL,
             ButterflyType.SPECIAL,
@@ -312,21 +314,23 @@ public class ButterflyInfo {
             ButterflyRarity.RARE,
             ButterflyRarity.COMMON,
             ButterflyRarity.COMMON,
-            ButterflyRarity.UNCOMMON,
-            ButterflyRarity.COMMON,
-            ButterflyRarity.COMMON,
-            ButterflyRarity.COMMON,
-            ButterflyRarity.COMMON,
-            ButterflyRarity.COMMON,
-            ButterflyRarity.COMMON,
-            ButterflyRarity.RARE,
-            ButterflyRarity.COMMON,
             ButterflyRarity.COMMON,
             ButterflyRarity.UNCOMMON,
             ButterflyRarity.COMMON,
             ButterflyRarity.COMMON,
             ButterflyRarity.COMMON,
             ButterflyRarity.COMMON,
+            ButterflyRarity.COMMON,
+            ButterflyRarity.COMMON,
+            ButterflyRarity.RARE,
+            ButterflyRarity.COMMON,
+            ButterflyRarity.COMMON,
+            ButterflyRarity.COMMON,
+            ButterflyRarity.UNCOMMON,
+            ButterflyRarity.COMMON,
+            ButterflyRarity.COMMON,
+            ButterflyRarity.COMMON,
+            ButterflyRarity.COMMON,
             ButterflyRarity.UNCOMMON,
             ButterflyRarity.COMMON,
             ButterflyRarity.UNCOMMON,
@@ -341,7 +345,9 @@ public class ButterflyInfo {
             ButterflyRarity.RARE,
             ButterflyRarity.RARE,
             ButterflyRarity.RARE,
-    }
+            ButterflyRarity.RARE,
+    };
+
 
     // A list of all the species in the mod.
     public static final ButterflyModelType[] MODEL_TYPES = {

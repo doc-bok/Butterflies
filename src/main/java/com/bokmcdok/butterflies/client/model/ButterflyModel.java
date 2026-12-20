@@ -31,7 +31,7 @@ public class ButterflyModel extends HierarchicalModel<Butterfly> {
 
     //  Holds the layers for the butterfly.
     public static final ModelLayerLocation DETAILED_LAYER_LOCATION =
-            new ModelLayerLocation(new ResourceLocation(ButterfliesMod.MOD_ID, "detailed-butterfly"), "main");
+            new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(ButterfliesMod.MOD_ID, "detailed-butterfly"), "main");
 
     //  The root of the model.
     private final ModelPart root;

@@ -385,6 +385,7 @@ public class ButterflyDataLoader {
                     .extraLandingBlocks(buffer.readCollection(FriendlyByteBuf.limitValue(HashSet::new, 4), FriendlyByteBuf::readUtf))
                     .plantEffect(buffer.readEnum(PlantEffect.class))
                     .eggMultiplier(buffer.readEnum(EggMultiplier.class))
+                    .modelType(buffer.readEnum(ButterflyModelType.class))
                     .caterpillarSounds(buffer.readBoolean())
                     .butterflySounds(buffer.readBoolean())
                     .traits(buffer.readEnumSet(ButterflyTrait.class))
@@ -421,6 +422,7 @@ public class ButterflyDataLoader {
             buffer.writeCollection(data.extraLandingBlocks(), FriendlyByteBuf::writeUtf);
             buffer.writeEnum(data.plantEffect());
             buffer.writeEnum(data.eggMultiplier());
+            buffer.writeEnum(data.modelType());
             buffer.writeBoolean(data.caterpillarSounds());
             buffer.writeBoolean(data.butterflySounds());
             buffer.writeEnumSet(data.traits(), ButterflyTrait.class);
