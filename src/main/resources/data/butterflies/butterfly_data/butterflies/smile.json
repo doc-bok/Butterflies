@@ -7,13 +7,14 @@
   "habitats": [
     "forests"
   ],
-  "index": 40,
+  "index": 41,
   "lifespan": {
     "butterfly": "short",
     "caterpillar": "short",
     "chrysalis": "medium",
     "egg": "short"
   },
+  "model": "base",
   "plantEffect": "pollinate",
   "rarity": "common",
   "size": "medium",

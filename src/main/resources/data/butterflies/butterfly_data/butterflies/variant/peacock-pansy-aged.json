@@ -5,13 +5,14 @@
   "extraLandingBlocks": [],
   "foodSource": "minecraft:blue_orchid",
   "habitats": [],
-  "index": 44,
+  "index": 45,
   "lifespan": {
     "butterfly": "medium",
     "caterpillar": "medium",
     "chrysalis": "short",
     "egg": "medium"
   },
+  "model": "base",
   "plantEffect": "none",
   "rarity": "common",
   "size": "medium",
