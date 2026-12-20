@@ -143,7 +143,7 @@ public class BlockRegistry {
      * @param butterflyIndex The butterfly index to register for.
      * @return The registry object.
      */
-    private static DeferredHolder<Block, Block> registerBottledButterfly(int butterflyIndex) {
+    private static DeferredHolder<Block, Block> registerBottledButterfly(int butterflyIndex, boolean isGlowing) {
         String registryId = getBottledButterflyRegistryId(butterflyIndex);
         BlockBehaviour.Properties properties = createPropertiesWithKey(registryId, BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS)
                 .isRedstoneConductor(BlockRegistry::alwaysFalse)
@@ -155,7 +155,7 @@ public class BlockRegistry {
                 .strength(0.3F));
 
         // Light Butterflies glow when they are in a bottle.
-        if (Arrays.asList(ButterflyInfo.TRAITS[butterflyIndex]).contains(ButterflyTrait.GLOW)) {
+        if (isGlowing) {
             return BLOCKS.register(registryId, () -> new BottledButterflyBlock(properties.lightLevel((blockState) -> 15)));
         }
 
@@ -216,12 +216,7 @@ public class BlockRegistry {
 
             // Glowing Butterflies act as a light source when they are in a bottle.
             DeferredHolder<Block, Block> newBlock;
-            if (ButterflyInfo.MODEL_TYPES[i] == ButterflyModelType.GLOW) {
-                newBlock = BLOCKS.register(registryId, () -> new BottledButterflyBlock(GLOWING_BOTTLED_BUTTERFLY_PROPERTIES));
-            } else {
-                newBlock = BLOCKS.register(registryId, () -> new BottledButterflyBlock(BOTTLED_BUTTERFLY_PROPERTIES));
-            }
-
+            newBlock = registerBottledButterfly(i, ButterflyInfo.MODEL_TYPES[i] == ButterflyModelType.GLOW);
             bottledButterflyBlocks.add(newBlock);
         }
 

@@ -33,9 +33,6 @@ public class ButterflyModel  extends EntityModel<ButterflyRenderState> {
     public static final ModelLayerLocation DETAILED_LAYER_LOCATION =
             new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(ButterfliesMod.MOD_ID, "detailed-butterfly"), "main");
 
-    //  The root of the model.
-    private final ModelPart root;
-
     //  The body of the butterfly.
     private final ModelPart body;
 

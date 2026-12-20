@@ -28,7 +28,13 @@ public abstract class ButterflyBaseRenderer<T extends Butterfly, M extends Entit
      */
     public ButterflyBaseRenderer(EntityRendererProvider.Context context,
                                  M model) {
-        super(context, model, 0.2F);
+        this(context, model, 0.2F);
+    }
+
+    public ButterflyBaseRenderer(EntityRendererProvider.Context context,
+                                 M model,
+                                 float shadowRadius) {
+        super(context, model, shadowRadius);
     }
 
     /**
