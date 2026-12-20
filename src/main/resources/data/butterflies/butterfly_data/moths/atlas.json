@@ -7,13 +7,14 @@
   "habitats": [
     "forests"
   ],
-  "index": 46,
+  "index": 47,
   "lifespan": {
     "butterfly": "short",
     "caterpillar": "medium",
     "chrysalis": "medium",
     "egg": "medium"
   },
+  "model": "detailed",
   "plantEffect": "pollinate",
   "rarity": "rare",
   "size": "huge",
@@ -23,6 +24,7 @@
   },
   "speed": "moderate",
   "traits": [
+    "inedible",
     "silk"
   ],
   "type": "moth"
