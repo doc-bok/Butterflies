@@ -9,13 +9,14 @@
   "habitats": [
     "end"
   ],
-  "index": 66,
+  "index": 69,
   "lifespan": {
     "butterfly": "immortal",
     "caterpillar": "long",
     "chrysalis": "long",
     "egg": "long"
   },
+  "model": "base",
   "plantEffect": "pollinate",
   "rarity": "rare",
   "size": "huge",

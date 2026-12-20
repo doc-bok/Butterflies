@@ -8,13 +8,14 @@
     "forests",
     "plains"
   ],
-  "index": 39,
+  "index": 40,
   "lifespan": {
     "butterfly": "medium",
     "caterpillar": "medium",
     "chrysalis": "medium",
     "egg": "medium"
   },
+  "model": "base",
   "plantEffect": "pollinate",
   "rarity": "uncommon",
   "size": "small",
