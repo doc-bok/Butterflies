@@ -7,13 +7,14 @@
   "habitats": [
     "ice"
   ],
-  "index": 63,
+  "index": 66,
   "lifespan": {
     "butterfly": "long",
     "caterpillar": "long",
     "chrysalis": "long",
     "egg": "long"
   },
+  "model": "glow",
   "plantEffect": "pollinate",
   "rarity": "rare",
   "size": "medium",
@@ -23,7 +24,6 @@
   },
   "speed": "fast",
   "traits": [
-    "glow",
     "icy"
   ],
   "type": "special"

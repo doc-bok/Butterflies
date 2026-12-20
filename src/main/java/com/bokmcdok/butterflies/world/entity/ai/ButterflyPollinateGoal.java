@@ -33,6 +33,7 @@ public class ButterflyPollinateGoal extends MoveToBlockGoal {
             Map.entry(Blocks.ALLIUM, () -> BlockRegistry.ALLIUM_BUD.get().defaultBlockState()),
             Map.entry(Blocks.AZURE_BLUET, () -> BlockRegistry.AZURE_BLUET_BUD.get().defaultBlockState()),
             Map.entry(Blocks.BLUE_ORCHID, () -> BlockRegistry.BLUE_ORCHID_BUD.get().defaultBlockState()),
+            Map.entry(Blocks.CAVE_VINES_PLANT, Blocks.CAVE_VINES::defaultBlockState),
             Map.entry(Blocks.CORNFLOWER, () -> BlockRegistry.CORNFLOWER_BUD.get().defaultBlockState()),
             Map.entry(Blocks.DANDELION, () -> BlockRegistry.DANDELION_BUD.get().defaultBlockState()),
             Map.entry(Blocks.LILY_OF_THE_VALLEY, () -> BlockRegistry.LILY_OF_THE_VALLEY_BUD.get().defaultBlockState()),
@@ -262,13 +263,13 @@ public class ButterflyPollinateGoal extends MoveToBlockGoal {
         if (!canPollinateNow()) {
             return;
         }
+
         BlockState flowerState = level.getBlockState(blockPos);
         Supplier<BlockState> budSupplier = FLOWER_BUD_STATES.get(flowerState.getBlock());
 
         if (budSupplier == null || random.nextInt(5) != 0) {
             return;
         }
-
 
         BlockState blockState = level.getBlockState(blockPos);
         Block flowerBlock = blockState.getBlock();

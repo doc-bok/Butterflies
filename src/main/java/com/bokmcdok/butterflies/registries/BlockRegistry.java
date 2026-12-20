@@ -2,6 +2,7 @@ package com.bokmcdok.butterflies.registries;
 
 import com.bokmcdok.butterflies.ButterfliesMod;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyInfo;
+import com.bokmcdok.butterflies.butterfly_data.ButterflyModelType;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyTrait;
 import com.bokmcdok.butterflies.world.block.*;
 import net.minecraft.core.BlockPos;
@@ -210,7 +211,18 @@ public class BlockRegistry {
         // Bottled butterflies.
         List<DeferredHolder<Block, Block>> bottledButterflyBlocks = new ArrayList<>();
         for (int i = 0; i < ButterflyInfo.SPECIES.length; ++i) {
-            bottledButterflyBlocks.add(registerBottledButterfly(i));
+
+            String registryId = getBottledButterflyRegistryId(i);
+
+            // Glowing Butterflies act as a light source when they are in a bottle.
+            DeferredHolder<Block, Block> newBlock;
+            if (ButterflyInfo.MODEL_TYPES[i] == ButterflyModelType.GLOW) {
+                newBlock = BLOCKS.register(registryId, () -> new BottledButterflyBlock(GLOWING_BOTTLED_BUTTERFLY_PROPERTIES));
+            } else {
+                newBlock = BLOCKS.register(registryId, () -> new BottledButterflyBlock(BOTTLED_BUTTERFLY_PROPERTIES));
+            }
+
+            bottledButterflyBlocks.add(newBlock);
         }
 
         BOTTLED_BUTTERFLY_BLOCKS = Collections.unmodifiableList(bottledButterflyBlocks);
