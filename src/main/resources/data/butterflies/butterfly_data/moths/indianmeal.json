@@ -10,13 +10,14 @@
   "habitats": [
     "jungles"
   ],
-  "index": 55,
+  "index": 57,
   "lifespan": {
     "butterfly": "long",
     "caterpillar": "medium",
     "chrysalis": "short",
     "egg": "medium"
   },
+  "model": "base",
   "plantEffect": "consume",
   "rarity": "common",
   "size": "tiny",

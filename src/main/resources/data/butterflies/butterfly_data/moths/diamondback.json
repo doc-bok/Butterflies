@@ -11,13 +11,14 @@
   "habitats": [
     "plains"
   ],
-  "index": 52,
+  "index": 54,
   "lifespan": {
     "butterfly": "medium",
     "caterpillar": "short",
     "chrysalis": "short",
     "egg": "short"
   },
+  "model": "base",
   "plantEffect": "pollinate",
   "rarity": "common",
   "size": "tiny",

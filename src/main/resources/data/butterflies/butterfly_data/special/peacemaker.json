@@ -5,13 +5,14 @@
   "extraLandingBlocks": [],
   "foodSource": "minecraft:wither_rose",
   "habitats": [],
-  "index": 67,
+  "index": 70,
   "lifespan": {
     "butterfly": "immortal",
     "caterpillar": "short",
     "chrysalis": "short",
     "egg": "short"
   },
+  "model": "base",
   "plantEffect": "none",
   "rarity": "rare",
   "size": "huge",

@@ -1,5 +1,17 @@
 ## Changelog
 
+### 7.13.0 (2026/12/18)
+- Added the Psyche Butterfly.
+
+### 7.12.0 (2026/12/10)
+- Added the Cecropia Moth.
+
+### 7.11.1 (2026/12/10)
+- Updated the Atlas Moth texture.
+
+### 7.11.0 (2026/11/22)
+- Added the Blue Morph Butterfly.
+
 ### 7.10.12 (2026/10/19)
 - Fixed unsafe entity insertions due to mob conversions during generation.
 
