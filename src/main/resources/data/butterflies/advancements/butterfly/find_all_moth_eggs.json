@@ -36,6 +36,18 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "cecropia": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "butterflies:cecropia_egg"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "clearwing-hummingbird": {
       "conditions": {
         "items": [
@@ -218,6 +230,9 @@
     ],
     [
       "case-bearing-clothes"
+    ],
+    [
+      "cecropia"
     ],
     [
       "clearwing-hummingbird"

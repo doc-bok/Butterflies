@@ -72,6 +72,12 @@
       "minCount": 1,
       "type": "butterflies:domestic_silk_egg",
       "weight": 100
+    },
+    {
+      "maxCount": 2,
+      "minCount": 1,
+      "type": "butterflies:effect",
+      "weight": 20
     }
   ],
   "type": "forge:add_spawns"

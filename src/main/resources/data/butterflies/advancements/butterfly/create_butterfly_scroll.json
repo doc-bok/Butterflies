@@ -84,6 +84,18 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "cecropia": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "butterflies:butterfly_scroll_cecropia"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "chalkhill": {
       "conditions": {
         "items": [
@@ -636,6 +648,18 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "psyche": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "butterflies:butterfly_scroll_psyche"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "rainbow": {
       "conditions": {
         "items": [
@@ -754,12 +778,14 @@
       "morpho",
       "peacock-pansy-dry",
       "peacock",
+      "psyche",
       "rainbow",
       "smile",
       "swallowtail",
       "atlas",
       "carpet",
       "case-bearing-clothes",
+      "cecropia",
       "clearwing-hummingbird",
       "clothes",
       "codling",

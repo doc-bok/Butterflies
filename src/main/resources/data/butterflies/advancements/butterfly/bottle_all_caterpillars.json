@@ -468,6 +468,18 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "psyche": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "butterflies:bottled_caterpillar_psyche"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "rainbow": {
       "conditions": {
         "items": [
@@ -638,6 +650,9 @@
     ],
     [
       "peacock"
+    ],
+    [
+      "psyche"
     ],
     [
       "rainbow"

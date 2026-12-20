@@ -72,6 +72,30 @@
       "minCount": 1,
       "type": "butterflies:common-mime_egg",
       "weight": 100
+    },
+    {
+      "maxCount": 4,
+      "minCount": 1,
+      "type": "butterflies:psyche",
+      "weight": 100
+    },
+    {
+      "maxCount": 4,
+      "minCount": 1,
+      "type": "butterflies:psyche_caterpillar",
+      "weight": 100
+    },
+    {
+      "maxCount": 4,
+      "minCount": 1,
+      "type": "butterflies:psyche_chrysalis",
+      "weight": 100
+    },
+    {
+      "maxCount": 4,
+      "minCount": 1,
+      "type": "butterflies:psyche_egg",
+      "weight": 100
     }
   ],
   "type": "forge:add_spawns"
