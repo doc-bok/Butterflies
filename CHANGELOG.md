@@ -1,5 +1,9 @@
 ## Changelog
 
+### 7.13.2 (2026/12/25)
+ - Butterfly Feeders will no longer accept non-food items from hoppers.
+ - Butterfly Feeders now emit redstone signals.
+
 ### 7.13.1 (2026/12/25)
  - Refactored event listeners so they are Forge standard.
  - Fixed Bottled Entities disappearing when pushed by a piston.

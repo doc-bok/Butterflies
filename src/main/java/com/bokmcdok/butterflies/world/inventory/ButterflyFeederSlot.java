@@ -1,5 +1,7 @@
 package com.bokmcdok.butterflies.world.inventory;
 
+import com.bokmcdok.butterflies.data.tags.ModItemTagsProvider;
+import com.bokmcdok.butterflies.registries.TagRegistry;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.Container;
 import net.minecraft.world.inventory.Slot;
@@ -32,11 +34,6 @@ public class ButterflyFeederSlot extends Slot {
      */
     @Override
     public boolean mayPlace(ItemStack itemStack) {
-        return itemStack.is(ItemTags.SMALL_FLOWERS) ||
-                itemStack.is(Items.APPLE) ||
-                itemStack.is(Items.SWEET_BERRIES) ||
-                itemStack.is(Items.MELON_SLICE) ||
-                itemStack.is(Items.WHEAT) ||
-                itemStack.is(Items.COCOA_BEANS);
+        return itemStack.is(TagRegistry.BUTTERFLY_FOOD);
     }
 }
