@@ -1,5 +1,9 @@
 ## Changelog
 
+### 7.13.1 (2026/12/25)
+ - Refactored event listeners so they are Forge standard.
+ - Fixed Bottled Entities disappearing when pushed by a piston.
+
 ### 7.13.0 (2026/12/18)
 - Added the Psyche Butterfly.
 
