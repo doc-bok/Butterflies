@@ -5,6 +5,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.NotNull;
 
@@ -27,22 +28,22 @@ public final class ModBlockLootSubProvider extends BlockLootSubProvider {
      */
     @Override
     protected void generate() {
-        for(DeferredHolder<Block, Block> bottledButterfly : BlockRegistry.BOTTLED_BUTTERFLY_BLOCKS) {
+        for(DeferredBlock<Block> bottledButterfly : BlockRegistry.BOTTLED_BUTTERFLY_BLOCKS) {
             dropSelf(bottledButterfly.get());
         }
 
-        for(DeferredHolder<Block, Block> bottledCaterpillar : BlockRegistry.BOTTLED_CATERPILLAR_BLOCKS) {
+        for(DeferredBlock<Block> bottledCaterpillar : BlockRegistry.BOTTLED_CATERPILLAR_BLOCKS) {
             dropSelf(bottledCaterpillar.get());
         }
 
-        for(DeferredHolder<Block, Block> flowerBud : BlockRegistry.FLOWER_BUDS) {
+        for(DeferredBlock<Block> flowerBud : BlockRegistry.FLOWER_BUDS) {
             add(flowerBud.get(), noDrop());
         }
 
         dropSelf(BlockRegistry.BUTTERFLY_FEEDER.get());
         dropSelf(BlockRegistry.BUTTERFLY_MICROSCOPE.get());
 
-        for(DeferredHolder<Block, Block> origami : BlockRegistry.BUTTERFLY_ORIGAMI) {
+        for(DeferredBlock<Block> origami : BlockRegistry.BUTTERFLY_ORIGAMI) {
             dropSelf(origami.get());
         }
     }

@@ -1,11 +1,9 @@
 package com.bokmcdok.butterflies.event.village;
 
-import com.bokmcdok.butterflies.butterfly_data.ButterflyRegistry;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyType;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyRarity;
 import com.bokmcdok.butterflies.registries.ItemRegistry;
 import com.bokmcdok.butterflies.registries.VillagerProfessionRegistry;
-import com.bokmcdok.butterflies.butterfly_data.ButterflyData;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyInfo;
 import com.bokmcdok.butterflies.world.entity.npc.BuyingItemTrade;
 import com.bokmcdok.butterflies.world.entity.npc.SellingItemTrade;
@@ -16,7 +14,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.village.VillagerTradesEvent;
 import net.neoforged.neoforge.event.village.WandererTradesEvent;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
 
 import java.util.List;
 import java.util.Objects;
@@ -42,7 +40,7 @@ public class VillageEventListener {
      */
     @SubscribeEvent
     private void onVillagerTrades(VillagerTradesEvent event) {
-        if (event.getType() == VillagerProfessionRegistry.LEPIDOPTERIST.get()) {
+        if (event.getType() == VillagerProfessionRegistry.LEPIDOPTERIST.getKey()) {
             Int2ObjectMap<List<VillagerTrades.ItemListing>> trades = event.getTrades();
 
             List<VillagerTrades.ItemListing> tradesLevel1 = trades.get(1);
@@ -56,11 +54,11 @@ public class VillageEventListener {
             tradesLevel5.add(new SellingItemTrade(ItemRegistry.BUTTERFLY_BANNER_PATTERN.get(), 8, 1, 30));
             tradesLevel5.add(new SellingItemTrade(ItemRegistry.ZHUANGZI_BOOK.get(), 35, 1, 30));
 
-            List<DeferredHolder<Item, Item>> bottledButterflies = ItemRegistry.BOTTLED_BUTTERFLIES;
-            List<DeferredHolder<Item, Item>> bottledCaterpillars = ItemRegistry.BOTTLED_CATERPILLARS;
-            List<DeferredHolder<Item, Item>> butterflyEggs = ItemRegistry.BUTTERFLY_EGGS;
-            List<DeferredHolder<Item, Item>> butterflyScrolls = ItemRegistry.BUTTERFLY_SCROLLS;
-            List<DeferredHolder<Item, Item>> caterpillars = ItemRegistry.CATERPILLARS;
+            List<DeferredItem<Item>> bottledButterflies = ItemRegistry.BOTTLED_BUTTERFLIES;
+            List<DeferredItem<Item>> bottledCaterpillars = ItemRegistry.BOTTLED_CATERPILLARS;
+            List<DeferredItem<Item>> butterflyEggs = ItemRegistry.BUTTERFLY_EGGS;
+            List<DeferredItem<Item>> butterflyScrolls = ItemRegistry.BUTTERFLY_SCROLLS;
+            List<DeferredItem<Item>> caterpillars = ItemRegistry.CATERPILLARS;
 
             for (int i = 0; i < ButterflyInfo.SPECIES.length; ++i) {
                 if (ButterflyInfo.TYPES[i] != ButterflyType.SPECIAL) {
@@ -113,7 +111,7 @@ public class VillageEventListener {
     @SubscribeEvent
     private void onWandererTrades(WandererTradesEvent event) {
         List<VillagerTrades.ItemListing> genericTrades = event.getGenericTrades();
-        List<DeferredHolder<Item, Item>> bottledButterflies = ItemRegistry.BOTTLED_BUTTERFLIES;
+        List<DeferredItem<Item>> bottledButterflies = ItemRegistry.BOTTLED_BUTTERFLIES;
 
         for (int i = 0; i < ButterflyInfo.SPECIES.length; ++i) {
             if (ButterflyInfo.TYPES[i] != ButterflyType.SPECIAL) {

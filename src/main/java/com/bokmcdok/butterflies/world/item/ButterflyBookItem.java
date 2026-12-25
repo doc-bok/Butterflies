@@ -22,6 +22,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -29,6 +30,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 public class ButterflyBookItem extends Item {
 
@@ -98,10 +100,12 @@ public class ButterflyBookItem extends Item {
      * @param components  The current text components.
      * @param tooltipFlag Is this a tooltip?
      */
+    @SuppressWarnings("deprecation")
     @Override
     public void appendHoverText(@NotNull ItemStack stack,
                                 @NotNull Item.TooltipContext context,
-                                @NotNull List<Component> components,
+                                @NotNull TooltipDisplay display,
+                                @NotNull Consumer<Component> components,
                                 @NotNull TooltipFlag tooltipFlag) {
 
         String localisation = "tooltip.butterflies.pages";
@@ -113,9 +117,9 @@ public class ButterflyBookItem extends Item {
         Style style = newComponent.getStyle().withColor(TextColor.fromLegacyFormat(ChatFormatting.DARK_RED))
                 .withItalic(true);
         newComponent.setStyle(style);
-        components.add(newComponent);
+        components.accept(newComponent);
 
-        super.appendHoverText(stack, context, components, tooltipFlag);
+        super.appendHoverText(stack, context, display, components, tooltipFlag);
     }
 
     /**

@@ -20,6 +20,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -29,6 +30,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
+import java.util.function.Consumer;
 
 public class ButterflyScrollItem extends Item implements ButterflyContainerItem {
 
@@ -62,14 +64,16 @@ public class ButterflyScrollItem extends Item implements ButterflyContainerItem 
      * @param components The current text components.
      * @param tooltipFlag Is this a tooltip?
      */
+    @SuppressWarnings("deprecation")
     @Override
     public void appendHoverText(@NotNull ItemStack stack,
                                 @NotNull Item.TooltipContext context,
-                                @NotNull List<Component> components,
+                                @NotNull TooltipDisplay display,
+                                @NotNull Consumer<Component> components,
                                 @NotNull TooltipFlag tooltipFlag) {
         appendButterflyNameToHoverText(stack, components);
-        components.add(helperTooltip("tooltip.butterflies.scroll"));
-        super.appendHoverText(stack, context, components, tooltipFlag);
+        components.accept(helperTooltip("tooltip.butterflies.scroll"));
+        super.appendHoverText(stack, context, display, components, tooltipFlag);
     }
 
     /**

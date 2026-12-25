@@ -2,9 +2,11 @@ package com.bokmcdok.butterflies.event.entity.player;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.animal.Cat;
 import net.minecraft.world.entity.animal.CatVariant;
+import net.minecraft.world.entity.animal.CatVariants;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -42,7 +44,9 @@ public class PlayerEventListener {
 
                 //  If the cat is named Snow, then change it to a white cat.
                 if ("Snow".equals(name)) {
-                    Holder<CatVariant> variant = BuiltInRegistries.CAT_VARIANT.getOrThrow(CatVariant.WHITE);
+                    Holder<CatVariant> variant = player.level().registryAccess()
+                            .lookupOrThrow(Registries.CAT_VARIANT)
+                            .getOrThrow(CatVariants.WHITE);
                     cat.setVariant(variant);
                 }
             }

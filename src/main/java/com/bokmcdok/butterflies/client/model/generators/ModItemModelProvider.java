@@ -12,7 +12,7 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
 
 import java.util.List;
 import java.util.Objects;
@@ -22,7 +22,7 @@ import java.util.Optional;
  * Generates Item Models for the mod.
  */
 public class ModItemModelProvider extends ModelSubProvider {
-    private final static List<Pair<DeferredHolder<Item, Item>, String>> PEACEMAKER_SPAWN_EGGS = List.of(
+    private final static List<Pair<DeferredItem<Item>, String>> PEACEMAKER_SPAWN_EGGS = List.of(
             new Pair<>(SpawnEggRegistry.PEACEMAKER_BUTTERFLY_SPAWN_EGG, "peacemaker"),
             new Pair<>(SpawnEggRegistry.PEACEMAKER_COW_SPAWN_EGG, "peacemaker_cow"),
             new Pair<>(SpawnEggRegistry.PEACEMAKER_EVOKER_SPAWN_EGG, "peacemaker_evoker"),
@@ -34,7 +34,7 @@ public class ModItemModelProvider extends ModelSubProvider {
             new Pair<>(SpawnEggRegistry.PEACEMAKER_WITCH_SPAWN_EGG, "peacemaker_witch")
             );
 
-    private final static List<Pair< String, List<DeferredHolder<Item, Item>>>> BUTTERFLY_STAGES = List.of(
+    private final static List<Pair< String, List<DeferredItem<Item>>>> BUTTERFLY_STAGES = List.of(
             new Pair<>("butterfly", SpawnEggRegistry.BUTTERFLY_SPAWN_EGGS),
             new Pair<>("chrysalis", SpawnEggRegistry.CHRYSALIS_SPAWN_EGGS),
             new Pair<>("caterpillar", SpawnEggRegistry.CATERPILLAR_SPAWN_EGGS),
@@ -127,7 +127,7 @@ public class ModItemModelProvider extends ModelSubProvider {
      * @param index The butterfly index.
      */
     private void registerButterflyEgg(int index) {
-        DeferredHolder<Item, Item> butterflyEgg = ItemRegistry.BUTTERFLY_EGGS.get(index);
+        DeferredItem<Item> butterflyEgg = ItemRegistry.BUTTERFLY_EGGS.get(index);
         String path = getPath(butterflyEgg);
         singleTextureItem(butterflyEgg.get(), ButterflyModelTemplates.TEMPLATE_BUTTERFLY_EGG, "item/butterfly_egg/" + path);
     }
@@ -137,7 +137,7 @@ public class ModItemModelProvider extends ModelSubProvider {
      * @param index The butterfly index.
      */
     private void registerButterflyScroll(int index) {
-        DeferredHolder<Item, Item> butterflyScroll = ItemRegistry.BUTTERFLY_SCROLLS.get(index);
+        DeferredItem<Item> butterflyScroll = ItemRegistry.BUTTERFLY_SCROLLS.get(index);
         String path = getPath(butterflyScroll);
         singleTextureItem(butterflyScroll.get(), ModelTemplates.FLAT_ITEM, "item/butterfly_scroll/" + path);
     }
@@ -147,7 +147,7 @@ public class ModItemModelProvider extends ModelSubProvider {
      * @param index The butterfly index.
      */
     private void registerCaterpillar(int index) {
-        DeferredHolder<Item, Item> caterpillar = ItemRegistry.CATERPILLARS.get(index);
+        DeferredItem<Item> caterpillar = ItemRegistry.CATERPILLARS.get(index);
         String path = getPath(caterpillar);
         singleTextureItem(caterpillar.get(), ButterflyModelTemplates.TEMPLATE_CATERPILLAR, "item/caterpillar/" + path);
     }
@@ -180,7 +180,7 @@ public class ModItemModelProvider extends ModelSubProvider {
      * @param index The butterfly index.
      */
     private void registerFullButterflyNet(int index) {
-        DeferredHolder<Item, Item> butterflyNet = ItemRegistry.BUTTERFLY_NETS.get(index);
+        DeferredItem<Item> butterflyNet = ItemRegistry.BUTTERFLY_NETS.get(index);
         singleTextureItem(butterflyNet.get(), ModelTemplates.FLAT_HANDHELD_ROD_ITEM, "item/butterfly_net/butterfly_net_full");
     }
 
@@ -189,7 +189,7 @@ public class ModItemModelProvider extends ModelSubProvider {
      * @param index The butterfly index.
      */
     private void registerFireproofButterflyNet(int index) {
-        DeferredHolder<Item, Item> butterflyNet = ItemRegistry.FIREPROOF_BUTTERFLY_NETS.get(index);
+        DeferredItem<Item> butterflyNet = ItemRegistry.FIREPROOF_BUTTERFLY_NETS.get(index);
         singleTextureItem(butterflyNet.get(), ModelTemplates.FLAT_HANDHELD_ROD_ITEM, "item/butterfly_net/fireproof_butterfly_net_full");
     }
 
@@ -197,7 +197,7 @@ public class ModItemModelProvider extends ModelSubProvider {
      * Registers a special butterfly net (e.g. burnt or empty).
      * @param item The item to register.
      */
-    private void registerSpecialButterflyNet(DeferredHolder<Item, Item> item) {
+    private void registerSpecialButterflyNet(DeferredItem<Item> item) {
         String path = getPath(item);
         singleTextureItem(item.get(), ModelTemplates.FLAT_HANDHELD_ROD_ITEM, "item/butterfly_net/" + path);
     }
@@ -206,7 +206,7 @@ public class ModItemModelProvider extends ModelSubProvider {
      * Registers a bottled butterfly item.
      * @param item The item to register.
      */
-    private void bottledButterflyItem(DeferredHolder<Item, Item> item)
+    private void bottledButterflyItem(DeferredItem<Item> item)
     {
         bottledItem(item, "bottled_butterfly", "bottled");
     }
@@ -215,7 +215,7 @@ public class ModItemModelProvider extends ModelSubProvider {
      * Registers a bottled caterpillar item.
      * @param item The item to register.
      */
-    private void bottledCaterpillarItem(DeferredHolder<Item, Item> item)
+    private void bottledCaterpillarItem(DeferredItem<Item> item)
     {
         bottledItem(item, "bottled_caterpillar", "bottled_caterpillar");
     }
@@ -226,7 +226,7 @@ public class ModItemModelProvider extends ModelSubProvider {
      * @param textureLocation The location of the texture.
      * @param texturePrefix The prefix for the texture name.
      */
-    private void bottledItem(DeferredHolder<Item, Item> item,
+    private void bottledItem(DeferredItem<Item> item,
                              String textureLocation,
                              String texturePrefix)
     {
@@ -254,7 +254,7 @@ public class ModItemModelProvider extends ModelSubProvider {
      * @param item The item.
      * @return The path of the item.
      */
-    private String getPath(DeferredHolder<Item, Item> item) {
+    private String getPath(DeferredItem<Item> item) {
         return Objects.requireNonNull(item.getId()).getPath();
     }
 }

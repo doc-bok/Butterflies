@@ -11,6 +11,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.random.Weighted;
+import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.levelgen.GenerationStep;
@@ -19,9 +21,7 @@ import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.common.world.BiomeModifiers;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
-import java.util.ArrayList;
 import java.util.EnumMap;
-import java.util.List;
 
 /**
  * Adds biome modifiers for butterfly spawns.
@@ -44,10 +44,10 @@ public class ModBiomeModifiers {
         var biomes = context.lookup(Registries.BIOME);
         var placedFeatures = context.lookup(Registries.PLACED_FEATURE);
 
-        EnumMap<ButterflyHabitat, List<MobSpawnSettings.SpawnerData>> spawners =
+        EnumMap<ButterflyHabitat, WeightedList.Builder<MobSpawnSettings.SpawnerData>> spawners =
                 new EnumMap<>(ButterflyHabitat.class);
         for (ButterflyHabitat habitat : ButterflyHabitat.values()) {
-            spawners.put(habitat, new ArrayList<>());
+            spawners.put(habitat, new WeightedList.Builder<>());
         }
 
         // Populate the data.
@@ -64,12 +64,12 @@ public class ModBiomeModifiers {
                 registerSpawnModifier(context, biomes,
                         profile.key,
                         profile.biomeTag,
-                        spawners.get(habitat));
+                        spawners.get(habitat).build());
             }
         }
 
         // Add the village biome modifiers.
-        registerVillageSpawnModifiers(context, biomes, spawners.get(ButterflyHabitat.VILLAGES));
+        registerVillageSpawnModifiers(context, biomes, spawners.get(ButterflyHabitat.VILLAGES).build());
 
         // Finally register the structures.
         context.register(registerKey("peacemaker_lair"), new BiomeModifiers.AddFeaturesBiomeModifier(
@@ -83,26 +83,26 @@ public class ModBiomeModifiers {
      * @param spawnerData The spawner data to modify.
      * @param data The butterfly data to add.
      */
-    private static void addButterflySpawn(List<MobSpawnSettings.SpawnerData> spawnerData,
+    private static void addButterflySpawn(WeightedList.Builder<MobSpawnSettings.SpawnerData> spawnerData,
                                           ButterflyData data) {
         SpawnProfile profile = getSpawnProfile(data.rarity());
         int butterflyIndex = data.butterflyIndex();
 
-        spawnerData.add(new MobSpawnSettings.SpawnerData(
+        spawnerData.add(new Weighted<>(new MobSpawnSettings.SpawnerData(
                 ButterflyEntityTypeRegistry.BUTTERFLIES.get(butterflyIndex).get(),
-                profile.weight, profile.minCount, profile.maxCount));
+                profile.minCount, profile.maxCount), profile.weight));
 
         if(data.getBaseButterflyIndex() == butterflyIndex
             && data.eggMultiplier() != EggMultiplier.NONE) {
-            spawnerData.add(new MobSpawnSettings.SpawnerData(
+            spawnerData.add(new Weighted<>(new MobSpawnSettings.SpawnerData(
                     ButterflyEntityTypeRegistry.CATERPILLARS.get(butterflyIndex).get(),
-                    profile.weight, profile.minCount, profile.maxCount));
-            spawnerData.add(new MobSpawnSettings.SpawnerData(
+                    profile.minCount, profile.maxCount), profile.weight));
+            spawnerData.add(new Weighted<>(new MobSpawnSettings.SpawnerData(
                     ButterflyEntityTypeRegistry.BUTTERFLY_EGGS.get(butterflyIndex).get(),
-                    profile.weight, profile.minCount, profile.maxCount));
-            spawnerData.add(new MobSpawnSettings.SpawnerData(
+                    profile.minCount, profile.maxCount), profile.weight));
+            spawnerData.add(new Weighted<>(new MobSpawnSettings.SpawnerData(
                     ButterflyEntityTypeRegistry.CHRYSALISES.get(butterflyIndex).get(),
-                    profile.weight, profile.minCount, profile.maxCount));
+                    profile.minCount, profile.maxCount), profile.weight));
         }
     }
 
@@ -128,7 +128,7 @@ public class ModBiomeModifiers {
             HolderGetter<Biome> biomes,
             ResourceKey<BiomeModifier> key,
             TagKey<Biome> biomeTag,
-            List<MobSpawnSettings.SpawnerData> spawnerData) {
+            WeightedList<MobSpawnSettings.SpawnerData> spawnerData) {
 
         context.register(key, new BiomeModifiers.AddSpawnsBiomeModifier(
                 biomes.getOrThrow(biomeTag),
@@ -144,7 +144,7 @@ public class ModBiomeModifiers {
     private static void registerVillageSpawnModifiers(
             BootstrapContext<BiomeModifier> context,
             HolderGetter<Biome> biomes,
-            List<MobSpawnSettings.SpawnerData> spawnerData) {
+            WeightedList<MobSpawnSettings.SpawnerData> spawnerData) {
 
         registerSpawnModifier(context, biomes, VILLAGE_DESERT_BUTTERFLIES,
                 BiomeTags.HAS_VILLAGE_DESERT, spawnerData);

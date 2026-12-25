@@ -1,19 +1,15 @@
 package com.bokmcdok.butterflies.world.block;
 
-import com.bokmcdok.butterflies.registries.BlockRegistry;
 import com.bokmcdok.butterflies.world.entity.animal.Butterfly;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -104,16 +100,14 @@ public class BottledButterflyBlock extends Block {
      * @param oldBlockState The original block state.
      * @param level The current level.
      * @param position The block's position.
-     * @param newBlockState The new block state.
-     * @param flag Unknown.
+     * @param movedByPiston True if the block was moved by a piston.
      */
     @Override
-    public void onRemove(@NotNull BlockState oldBlockState,
-                         @NotNull Level level,
-                         @NotNull BlockPos position,
-                         @NotNull BlockState newBlockState,
-                         boolean flag) {
-        super.onRemove(oldBlockState, level, position, newBlockState,flag);
+    public void affectNeighborsAfterRemoval(@NotNull BlockState oldBlockState,
+                                            @NotNull ServerLevel level,
+                                            @NotNull BlockPos position,
+                                            boolean movedByPiston) {
+        super.affectNeighborsAfterRemoval(oldBlockState, level, position, movedByPiston);
 
         removeButterfly(level, position, Entity.RemovalReason.KILLED);
     }

@@ -8,8 +8,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
-import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
@@ -112,24 +112,19 @@ public class ButterflyFeederBlock extends BaseEntityBlock {
      * @param blockState The current block state.
      * @param level The current level.
      * @param blockPos The block's position.
-     * @param newBlockState The new block state.
      * @param unknown Unknown flag.
      */
     @Override
-    public void onRemove(BlockState blockState,
-                         @NotNull Level level,
-                         @NotNull BlockPos blockPos,
-                         BlockState newBlockState,
-                         boolean unknown) {
-        if (!blockState.is(newBlockState.getBlock())) {
-            BlockEntity blockEntity = level.getBlockEntity(blockPos);
-            if (blockEntity instanceof Container) {
-                Containers.dropContents(level, blockPos, (Container)blockEntity);
-                level.updateNeighbourForOutputSignal(blockPos, this);
-            }
-
-            super.onRemove(blockState, level, blockPos, newBlockState, unknown);
+    public void affectNeighborsAfterRemoval(@NotNull BlockState blockState,
+                                            @NotNull ServerLevel level,
+                                            @NotNull BlockPos blockPos,
+                                            boolean unknown) {
+        BlockEntity blockEntity = level.getBlockEntity(blockPos);
+        if (blockEntity instanceof Container) {
+            level.updateNeighbourForOutputSignal(blockPos, this);
         }
+
+        super.affectNeighborsAfterRemoval(blockState, level, blockPos, unknown);
     }
 
     /**

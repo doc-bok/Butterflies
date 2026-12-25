@@ -10,6 +10,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;
@@ -44,7 +45,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         IntrinsicTagAppender<Item> appender = tag(TagRegistry.FIREPROOF_BUTTERFLY_NETS)
                 .add(ItemRegistry.FIREPROOF_BUTTERFLY_NET.get());
 
-        for (DeferredHolder<Item, Item> item : ItemRegistry.FIREPROOF_BUTTERFLY_NETS) {
+        for (DeferredItem<Item> item : ItemRegistry.FIREPROOF_BUTTERFLY_NETS) {
             appender.add(item.get());
         }
     }

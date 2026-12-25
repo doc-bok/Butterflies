@@ -5,7 +5,7 @@ import java.util.function.Consumer;
 
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
-import net.minecraft.client.data.models.blockstates.BlockStateGenerator;
+import net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerator;
 import net.minecraft.client.data.models.model.ModelInstance;
 import net.minecraft.resources.ResourceLocation;
 
@@ -15,7 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 public abstract class ModelSubProvider {
 
     protected final BlockModelGenerators blockModels;
-    protected final Consumer<BlockStateGenerator> blockStateOutput;
+    protected final Consumer<BlockModelDefinitionGenerator> blockStateOutput;
     protected final ItemModelGenerators itemModels;
     protected final BiConsumer<ResourceLocation, ModelInstance> modelOutput;
 

@@ -49,7 +49,7 @@ public class Chrysalis extends DirectionalCreature {
             Entity entity = entityType.get().value().create(level, EntitySpawnReason.NATURAL);
             if (entity instanceof Chrysalis chrysalis) {
 
-                chrysalis.moveTo(position.x, position.y, position.z, 0.0F, 0.0F);
+                chrysalis.snapTo(position.x, position.y, position.z, 0.0F, 0.0F);
                 chrysalis.setYRot(yRotation);
                 chrysalis.setSurfaceDirection(surfaceDirection);
 

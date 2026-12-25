@@ -9,13 +9,11 @@ import com.bokmcdok.butterflies.butterfly_data.ButterflyData;
 import com.bokmcdok.butterflies.registries.PeacemakerEntityTypeRegistry;
 import com.bokmcdok.butterflies.registries.SpawnEggRegistry;
 import net.minecraft.advancements.*;
-import net.minecraft.advancements.critereon.EntityPredicate;
-import net.minecraft.advancements.critereon.InventoryChangeTrigger;
-import net.minecraft.advancements.critereon.ItemPredicate;
-import net.minecraft.advancements.critereon.KilledTrigger;
+import net.minecraft.advancements.critereon.*;
+import net.minecraft.core.ClientAsset;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.component.DataComponentPredicate;
+import net.minecraft.core.component.DataComponentExactPredicate;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -29,6 +27,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -65,11 +64,13 @@ public class ModAdvancementGenerator implements AdvancementSubProvider {
      * @return The new root advancement.
      */
     private AdvancementHolder createRoot(@NotNull Consumer<AdvancementHolder> saver) {
+
+        ClientAsset clientAsset = new ClientAsset(ResourceLocation.withDefaultNamespace("textures/gui/advancements/backgrounds/stone.png"));
         return Advancement.Builder.advancement()
                 .display(new DisplayInfo(new ItemStack(ItemRegistry.EMPTY_BUTTERFLY_NET.get()),
                         createTitleString("root"),
                         createDescriptionString("root"),
-                        Optional.of(ResourceLocation.withDefaultNamespace("textures/gui/advancements/backgrounds/stone.png")),
+                        Optional.of(clientAsset),
                         AdvancementType.TASK,
                         false,  // Show Toast
                         false,  // Announce Chat
@@ -117,15 +118,21 @@ public class ModAdvancementGenerator implements AdvancementSubProvider {
 
         CompoundTag filledButterfly = new CompoundTag();
         filledButterfly.putBoolean("filled_butterfly", true);
-        ItemPredicate.Builder fullButterflyBook = ItemPredicate.Builder.item().of(itemRegistry, ItemRegistry.BUTTERFLY_BOOK.get())
-                .hasComponents(DataComponentPredicate.builder()
-                        .expect(DataComponents.CUSTOM_DATA, CustomData.of(filledButterfly)).build());
+        ItemPredicate.Builder fullButterflyBook = ItemPredicate.Builder.item()
+                .of(itemRegistry, ItemRegistry.BUTTERFLY_BOOK.get())
+                .withComponents(DataComponentMatchers.Builder.components()
+                        .exact(DataComponentExactPredicate.expect(
+                                DataComponents.CUSTOM_DATA, CustomData.of(filledButterfly)))
+                        .build());
 
         CompoundTag filledMoth = new CompoundTag();
         filledMoth.putBoolean("filled_moth", true);
-        ItemPredicate.Builder fullMothBook = ItemPredicate.Builder.item().of(itemRegistry, ItemRegistry.BUTTERFLY_BOOK.get())
-                .hasComponents(DataComponentPredicate.builder()
-                        .expect(DataComponents.CUSTOM_DATA, CustomData.of(filledMoth)).build());
+        ItemPredicate.Builder fullMothBook = ItemPredicate.Builder.item()
+                .of(itemRegistry, ItemRegistry.BUTTERFLY_BOOK.get())
+                .withComponents(DataComponentMatchers.Builder.components()
+                        .exact(DataComponentExactPredicate.expect(
+                                DataComponents.CUSTOM_DATA, CustomData.of(filledMoth)))
+                        .build());
 
         Advancement.Builder fillButterflyBookBuilder = challenge(ItemRegistry.BUTTERFLY_BOOK.get(), "fill_butterfly_book", 200);
         fillButterflyBookBuilder.addCriterion("butterflies", InventoryChangeTrigger.TriggerInstance.hasItems(fullButterflyBook));
@@ -163,11 +170,12 @@ public class ModAdvancementGenerator implements AdvancementSubProvider {
         int peacemakerIndex = ButterflyRegistry.getButterflyIndex("peacemaker");
 
         // Root - What's Project Butterfly?
+        ClientAsset clientAsset = new ClientAsset(ResourceLocation.withDefaultNamespace("gui/advancements/backgrounds/stone.png"));
         Advancement.Builder rootBuilder = Advancement.Builder.advancement()
                 .display(new DisplayInfo(new ItemStack(SpawnEggRegistry.PEACEMAKER_BUTTERFLY_SPAWN_EGG.get()),
                         createTitleString("peacemaker_root"),
                         createDescriptionString("peacemaker_root"),
-                        Optional.of(ResourceLocation.withDefaultNamespace("textures/gui/advancements/backgrounds/stone.png")),
+                        Optional.of(clientAsset),
                         AdvancementType.TASK,
                         false,  // Show Toast
                         false,  // Announce Chat
@@ -243,7 +251,7 @@ public class ModAdvancementGenerator implements AdvancementSubProvider {
      * @param item The item to add.
      */
     public void addItemCriterion(Advancement.Builder builder,
-                                 DeferredHolder<Item, Item> item) {
+                                 DeferredItem<Item> item) {
         builder.addCriterion(
                 Objects.requireNonNull(item.getKey()).location().getPath(),
                 InventoryChangeTrigger.TriggerInstance.hasItems(item.get()));
@@ -386,7 +394,7 @@ public class ModAdvancementGenerator implements AdvancementSubProvider {
     private void singleItemGoal(@NotNull Consumer<AdvancementHolder> saver,
                                 Item iconItem,
                                 String localization,
-                                DeferredHolder<Item, Item> collectItem,
+                                DeferredItem<Item> collectItem,
                                 AdvancementHolder parent,
                                 int xpReward) {
         Advancement.Builder builder = goal(iconItem, localization, xpReward);
@@ -407,8 +415,8 @@ public class ModAdvancementGenerator implements AdvancementSubProvider {
     private void dualItemGoal(@NotNull Consumer<AdvancementHolder> saver,
                               Item iconItem,
                               String localization,
-                              DeferredHolder<Item, Item> collectItem1,
-                              DeferredHolder<Item, Item> collectItem2,
+                              DeferredItem<Item> collectItem1,
+                              DeferredItem<Item> collectItem2,
                               AdvancementHolder parent,
                               int xpReward) {
         if (collectItem1 == collectItem2) {

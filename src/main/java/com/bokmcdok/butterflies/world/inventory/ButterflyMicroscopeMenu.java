@@ -113,7 +113,7 @@ public class ButterflyMicroscopeMenu extends AbstractContainerMenu {
             result = slotItem.copy();
             if (slotIndex == RESULT_SLOT) {
                 this.containerLevelAccess.execute((level, blockPos) ->
-                        slotItem.getItem().onCraftedBy(slotItem, level, player));
+                        slotItem.getItem().onCraftedBy(slotItem, player));
                 if (!this.moveItemStackTo(slotItem, INV_SLOT_START, USE_ROW_SLOT_END, true)) {
                     return ItemStack.EMPTY;
                 }

@@ -14,12 +14,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.List;
+import java.util.function.Consumer;
 
 /**
  * An item that allows players to catch butterflies.
@@ -61,14 +60,16 @@ public class ButterflyNetItem extends Item implements ButterflyContainerItem {
      * @param components The current text components.
      * @param tooltipFlag Is this a tooltip?
      */
+    @SuppressWarnings("deprecation")
     @Override
     public void appendHoverText(@NotNull ItemStack stack,
                                 @NotNull Item.TooltipContext context,
-                                @NotNull List<Component> components,
+                                @NotNull TooltipDisplay display,
+                                @NotNull Consumer<Component> components,
                                 @NotNull TooltipFlag tooltipFlag) {
         appendButterflyNameToHoverText(stack, components);
-        components.add(helperTooltip(butterflyIndex < 0 ? EMPTY_NET_HELP_TEXT : FULL_NET_HELP_TEXT));
-        super.appendHoverText(stack, context, components, tooltipFlag);
+        components.accept(helperTooltip(butterflyIndex < 0 ? EMPTY_NET_HELP_TEXT : FULL_NET_HELP_TEXT));
+        super.appendHoverText(stack, context, display, components, tooltipFlag);
     }
 
     /**
@@ -115,9 +116,9 @@ public class ButterflyNetItem extends Item implements ButterflyContainerItem {
      * @return TRUE if the left-click action is consumed.
      */
     @Override
-    public boolean onLeftClickEntity(ItemStack stack,
-                                     Player player,
-                                     Entity target) {
+    public boolean onLeftClickEntity(@NotNull ItemStack stack,
+                                     @NotNull Player player,
+                                     @NotNull Entity target) {
         if (!isEmptyNet(stack)) {
             return false;
         }

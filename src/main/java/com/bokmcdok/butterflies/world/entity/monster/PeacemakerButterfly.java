@@ -15,7 +15,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -64,7 +63,7 @@ public class PeacemakerButterfly
     // Data accessors
     protected static final EntityDataAccessor<String> DATA_DEBUG_INFO =
             SynchedEntityData.defineId(PeacemakerButterfly.class, EntityDataSerializers.STRING);
-    protected static final EntityDataAccessor<Optional<UUID>> DATA_FRIEND_UUID;
+    protected static final EntityDataAccessor<Optional<EntityReference<LivingEntity>>> DATA_FRIEND;
 
 
     // Constants for Peacemaker Butterfly attributes.
@@ -199,7 +198,7 @@ public class PeacemakerButterfly
      * @return Always false, as no damage is applied.
      */
     @Override
-    public boolean causeFallDamage(float fallDistance,
+    public boolean causeFallDamage(double fallDistance,
                                    float blockModifier,
                                    @NotNull DamageSource damageSource) {
         return false;
@@ -400,7 +399,7 @@ public class PeacemakerButterfly
     protected void defineSynchedData(@NotNull SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(DATA_DEBUG_INFO, "");
-        builder.define(DATA_FRIEND_UUID, Optional.empty());
+        builder.define(DATA_FRIEND, Optional.empty());
     }
 
     /**
@@ -409,7 +408,9 @@ public class PeacemakerButterfly
      */
     @Nullable
     public UUID getFriendUUID() {
-        return this.entityData.get(DATA_FRIEND_UUID).orElse(null);
+        return this.entityData.get(DATA_FRIEND)
+                .map(EntityReference::getUUID)
+                .orElse(null);
     }
 
     /**
@@ -475,7 +476,7 @@ public class PeacemakerButterfly
                 EntitySpawnReason.CONVERSION,
                 null);
 
-        possessed.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0));
+        possessed.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 200, 0));
 
         EventHooks.onLivingConvert(unpossessed, possessed);
 
@@ -567,7 +568,7 @@ public class PeacemakerButterfly
                     PeacemakerVillager peacemakerVillager = MobSpawnEventListener.tryConvertMob(level, villager, entityType, true);
                     if (peacemakerVillager != null) {
                         peacemakerVillager.setVillagerData(villager.getVillagerData());
-                        peacemakerVillager.setGossips(villager.getGossips().store(NbtOps.INSTANCE));
+                        peacemakerVillager.setGossips(villager.getGossips());
                         peacemakerVillager.setOffers(villager.getOffers());
                         peacemakerVillager.setVillagerXp(villager.getVillagerXp());
 
@@ -670,7 +671,8 @@ public class PeacemakerButterfly
      * @param uuid The UUID of the friend.
      */
     private void setFriendUUID(@Nullable UUID uuid) {
-        this.entityData.set(DATA_FRIEND_UUID, Optional.ofNullable(uuid));
+        this.entityData.set(DATA_FRIEND,
+                Optional.ofNullable(uuid).map(EntityReference<LivingEntity>::new));
     }
 
     /**
@@ -704,6 +706,6 @@ public class PeacemakerButterfly
       Static initialisation.
      */
     static {
-        DATA_FRIEND_UUID = SynchedEntityData.defineId(PeacemakerButterfly.class, EntityDataSerializers.OPTIONAL_UUID);
+        DATA_FRIEND = SynchedEntityData.defineId(PeacemakerButterfly.class, EntityDataSerializers.OPTIONAL_LIVING_ENTITY_REFERENCE);
     }
 }

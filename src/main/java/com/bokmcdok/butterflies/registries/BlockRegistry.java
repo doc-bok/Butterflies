@@ -3,10 +3,8 @@ package com.bokmcdok.butterflies.registries;
 import com.bokmcdok.butterflies.ButterfliesMod;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyInfo;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyModelType;
-import com.bokmcdok.butterflies.butterfly_data.ButterflyTrait;
 import com.bokmcdok.butterflies.world.block.*;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -17,11 +15,10 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -31,37 +28,37 @@ import java.util.List;
 public class BlockRegistry {
 
     // An instance of a deferred registry we use to register blocks.
-    public static final DeferredRegister<Block> BLOCKS;
+    public static final DeferredRegister.Blocks BLOCKS;
 
     // Bottled creatures.
-    public static final List<DeferredHolder<Block, Block>> BOTTLED_BUTTERFLY_BLOCKS;
-    public static final List<DeferredHolder<Block, Block>> BOTTLED_CATERPILLAR_BLOCKS;
+    public static final List<DeferredBlock<Block>> BOTTLED_BUTTERFLY_BLOCKS;
+    public static final List<DeferredBlock<Block>> BOTTLED_CATERPILLAR_BLOCKS;
 
     // Butterfly Feeder
-    public static final DeferredHolder<Block, Block> BUTTERFLY_FEEDER;
+    public static final DeferredBlock<Block> BUTTERFLY_FEEDER;
 
     // Butterfly Microscope
-    public static final DeferredHolder<Block, Block> BUTTERFLY_MICROSCOPE;
+    public static final DeferredBlock<Block> BUTTERFLY_MICROSCOPE;
 
     // Flower Buds
-    public static final DeferredHolder<Block, Block> ALLIUM_BUD;
-    public static final DeferredHolder<Block, Block> AZURE_BLUET_BUD;
-    public static final DeferredHolder<Block, Block> BLUE_ORCHID_BUD;
-    public static final DeferredHolder<Block, Block> CORNFLOWER_BUD;
-    public static final DeferredHolder<Block, Block> DANDELION_BUD;
-    public static final DeferredHolder<Block, Block> LILY_OF_THE_VALLEY_BUD;
-    public static final DeferredHolder<Block, Block> ORANGE_TULIP_BUD;
-    public static final DeferredHolder<Block, Block> OXEYE_DAISY_BUD;
-    public static final DeferredHolder<Block, Block> PINK_TULIP_BUD;
-    public static final DeferredHolder<Block, Block> POPPY_BUD;
-    public static final DeferredHolder<Block, Block> RED_TULIP_BUD;
-    public static final DeferredHolder<Block, Block> WHITE_TULIP_BUD;
-    public static final DeferredHolder<Block, Block> WITHER_ROSE_BUD;
+    public static final DeferredBlock<Block> ALLIUM_BUD;
+    public static final DeferredBlock<Block> AZURE_BLUET_BUD;
+    public static final DeferredBlock<Block> BLUE_ORCHID_BUD;
+    public static final DeferredBlock<Block> CORNFLOWER_BUD;
+    public static final DeferredBlock<Block> DANDELION_BUD;
+    public static final DeferredBlock<Block> LILY_OF_THE_VALLEY_BUD;
+    public static final DeferredBlock<Block> ORANGE_TULIP_BUD;
+    public static final DeferredBlock<Block> OXEYE_DAISY_BUD;
+    public static final DeferredBlock<Block> PINK_TULIP_BUD;
+    public static final DeferredBlock<Block> POPPY_BUD;
+    public static final DeferredBlock<Block> RED_TULIP_BUD;
+    public static final DeferredBlock<Block> WHITE_TULIP_BUD;
+    public static final DeferredBlock<Block> WITHER_ROSE_BUD;
 
-    public static final List<DeferredHolder<Block, Block>> FLOWER_BUDS;
+    public static final List<DeferredBlock<Block>> FLOWER_BUDS;
 
     // Origami
-    public static final List<DeferredHolder<Block, Block>> BUTTERFLY_ORIGAMI;
+    public static final List<DeferredBlock<Block>> BUTTERFLY_ORIGAMI;
 
     // A list of Butterfly Origami IDs used by the registry.
     private static final String[] ORIGAMI_IDS = {
@@ -143,7 +140,7 @@ public class BlockRegistry {
      * @param butterflyIndex The butterfly index to register for.
      * @return The registry object.
      */
-    private static DeferredHolder<Block, Block> registerBottledButterfly(int butterflyIndex, boolean isGlowing) {
+    private static DeferredBlock<Block> registerBottledButterfly(int butterflyIndex, boolean isGlowing) {
         String registryId = getBottledButterflyRegistryId(butterflyIndex);
         BlockBehaviour.Properties properties = createPropertiesWithKey(registryId, BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS)
                 .isRedstoneConductor(BlockRegistry::alwaysFalse)
@@ -167,7 +164,7 @@ public class BlockRegistry {
      * @param butterflyIndex The butterfly index to register for.
      * @return The registry object.
      */
-    private static DeferredHolder<Block, Block> registerBottledCaterpillar(int butterflyIndex) {
+    private static DeferredBlock<Block> registerBottledCaterpillar(int butterflyIndex) {
         String registryId = getBottledCaterpillarRegistryId(butterflyIndex);
         BlockBehaviour.Properties properties = createPropertiesWithKey(registryId, BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS)
                 .isRedstoneConductor(BlockRegistry::alwaysFalse)
@@ -186,7 +183,7 @@ public class BlockRegistry {
      * @param block The flower block it is based on.
      * @return The flower bud block entry.
      */
-    private static DeferredHolder<Block, Block> registerFlowerBudBlock(String registryId,
+    private static DeferredBlock<Block> registerFlowerBudBlock(String registryId,
                                                                        Block block) {
         BlockBehaviour.Properties properties = createPropertiesWithKey(registryId, BlockBehaviour.Properties.ofFullCopy(block));
         return BLOCKS.register(registryId, () -> new FlowerCropBlock(block, properties));
@@ -197,7 +194,7 @@ public class BlockRegistry {
      * @param registryId The ID to use to register the block.
      * @return The origami block entry.
      */
-    private static DeferredHolder<Block, Block> registerButterflyOrigami(String registryId) {
+    private static DeferredBlock<Block> registerButterflyOrigami(String registryId) {
         BlockBehaviour.Properties properties = createPropertiesWithKey(registryId, BlockBehaviour.Properties.of()
                 .noCollission()
                 .strength(0.5F, 2.5F)
@@ -206,16 +203,14 @@ public class BlockRegistry {
     }
 
     static {
-        BLOCKS = DeferredRegister.create(BuiltInRegistries.BLOCK, ButterfliesMod.MOD_ID);
+        BLOCKS = DeferredRegister.createBlocks(ButterfliesMod.MOD_ID);
 
         // Bottled butterflies.
-        List<DeferredHolder<Block, Block>> bottledButterflyBlocks = new ArrayList<>();
+        List<DeferredBlock<Block>> bottledButterflyBlocks = new ArrayList<>();
         for (int i = 0; i < ButterflyInfo.SPECIES.length; ++i) {
 
-            String registryId = getBottledButterflyRegistryId(i);
-
             // Glowing Butterflies act as a light source when they are in a bottle.
-            DeferredHolder<Block, Block> newBlock;
+            DeferredBlock<Block> newBlock;
             newBlock = registerBottledButterfly(i, ButterflyInfo.MODEL_TYPES[i] == ButterflyModelType.GLOW);
             bottledButterflyBlocks.add(newBlock);
         }
@@ -223,7 +218,7 @@ public class BlockRegistry {
         BOTTLED_BUTTERFLY_BLOCKS = Collections.unmodifiableList(bottledButterflyBlocks);
 
         // Bottled caterpillars.
-        List<DeferredHolder<Block, Block>> bottledCaterpillarBlocks = new ArrayList<>();
+        List<DeferredBlock<Block>> bottledCaterpillarBlocks = new ArrayList<>();
         for (int i = 0; i < ButterflyInfo.SPECIES.length; ++i) {
             bottledCaterpillarBlocks.add(registerBottledCaterpillar(i));
         }
@@ -266,7 +261,7 @@ public class BlockRegistry {
         BUTTERFLY_MICROSCOPE = BLOCKS.register( ButterflyMicroscopeBlock.ID, ButterflyMicroscopeBlock::new);
 
         // Origami
-        List<DeferredHolder<Block, Block>> butterflyOrigami = new ArrayList<>();
+        List<DeferredBlock<Block>> butterflyOrigami = new ArrayList<>();
         for(String id : ORIGAMI_IDS) {
             butterflyOrigami.add(registerButterflyOrigami(id));
         }

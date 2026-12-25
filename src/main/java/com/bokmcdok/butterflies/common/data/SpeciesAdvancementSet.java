@@ -7,6 +7,7 @@ import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.EnumMap;
@@ -97,7 +98,7 @@ public class SpeciesAdvancementSet {
     }
 
     private void addCriterion(ActionType type,
-                              DeferredHolder<Item, Item> item) {
+                              DeferredItem<Item> item) {
         ActionDefinition def = actions.get(type);
         generator.addItemCriterion(def.oneBuilder(), item);
         generator.addItemCriterion(def.allBuilder(), item);

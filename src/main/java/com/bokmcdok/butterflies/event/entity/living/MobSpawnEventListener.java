@@ -138,7 +138,7 @@ public class MobSpawnEventListener {
                         ItemStack itemstack = from.getItemBySlot(equipmentslot);
                         if (!itemstack.isEmpty()) {
                             converted.setItemSlot(equipmentslot, itemstack.copy());
-                            converted.setDropChance(equipmentslot, from.getEquipmentDropChance(equipmentslot));
+                            converted.setDropChance(equipmentslot, from.getDropChances().byEquipment(equipmentslot));
                         }
                     }
                 }

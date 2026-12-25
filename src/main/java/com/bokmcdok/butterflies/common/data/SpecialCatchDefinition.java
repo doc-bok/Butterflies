@@ -4,6 +4,7 @@ import com.bokmcdok.butterflies.butterfly_data.ButterflyRegistry;
 import com.bokmcdok.butterflies.registries.ItemRegistry;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
  * Holds information on special catch advancements.
@@ -38,7 +39,7 @@ public record SpecialCatchDefinition(String species,
      * Returns the item to collect for the advancement.
      * @return The correct net item.
      */
-    DeferredHolder<Item, Item> collectItem() {
+    DeferredItem<Item> collectItem() {
         if (usesBurntNet) {
             return ItemRegistry.BURNT_BUTTERFLY_NET;
         }
@@ -55,7 +56,7 @@ public record SpecialCatchDefinition(String species,
      * Returns the item to collect for the advancement.
      * @return The correct net item.
      */
-    DeferredHolder<Item, Item> fireproofCollectItem() {
+    DeferredItem<Item> fireproofCollectItem() {
         if (usesBurntNet) {
             return ItemRegistry.BURNT_BUTTERFLY_NET;
         }

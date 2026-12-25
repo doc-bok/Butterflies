@@ -372,7 +372,7 @@ public class PeacemakerLair extends Feature<NoneFeatureConfiguration> {
         Entity entity = entityType.create(level.getLevel(), EntitySpawnReason.CHUNK_GENERATION);
         if (entity instanceof PeacemakerCow cow) {
 
-            cow.moveTo(origin.getX(), origin.getY(), origin.getZ(), 0.0F, 0.0F);
+            cow.snapTo(origin.getX(), origin.getY(), origin.getZ(), 0.0F, 0.0F);
             cow.setPersistenceRequired();
             cow.finalizeSpawn(level,
                     level.getCurrentDifficultyAt(origin),
@@ -400,7 +400,7 @@ public class PeacemakerLair extends Feature<NoneFeatureConfiguration> {
                 int x = origin.getX() + (random.nextBoolean() ? 4 + random.nextInt(roomBounds.maxX - 4) : -4 - random.nextInt(-roomBounds.minX + 4));
                 int z = origin.getZ() + (random.nextBoolean() ? 4 + random.nextInt(roomBounds.maxZ - 4) : -4 - random.nextInt(-roomBounds.minZ + 4));
 
-                butterfly.moveTo(x, origin.getY(), z, 0.0F, 0.0F);
+                butterfly.snapTo(x, origin.getY(), z, 0.0F, 0.0F);
                 butterfly.setPersistenceRequired();
                 butterfly.finalizeSpawn(level,
                         level.getCurrentDifficultyAt(origin),

@@ -154,7 +154,7 @@ public abstract class DirectionalCreature extends Animal {
                             case EAST -> x = Math.floor(position.x()) + 1.0d;
                         }
 
-                        this.moveTo(x, y, z, 0.0F, 0.0F);
+                        this.snapTo(x, y, z, 0.0F, 0.0F);
 
                         break;
                     }
@@ -196,13 +196,12 @@ public abstract class DirectionalCreature extends Animal {
         super.readAdditionalSaveData(tag);
 
         // Get the direction
-        if (tag.contains(DIRECTION)) {
-            String name = tag.getString(DIRECTION);
-            Direction direction = Direction.byName(name);
+        tag.getString(DIRECTION).ifPresent((x) -> {
+            Direction direction = Direction.byName(x);
             if (direction != null) {
                 this.entityData.set(DATA_DIRECTION, direction);
             }
-        }
+        });
     }
 
     /**

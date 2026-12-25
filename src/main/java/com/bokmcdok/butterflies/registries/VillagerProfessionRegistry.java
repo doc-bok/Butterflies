@@ -4,6 +4,7 @@ import com.bokmcdok.butterflies.ButterfliesMod;
 import com.google.common.collect.ImmutableSet;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Holder;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.entity.npc.VillagerProfession;
@@ -30,7 +31,7 @@ public class VillagerProfessionRegistry {
         Predicate<Holder<PoiType>> jobSite = x -> x.value() == PoiTypeRegistry.LEPIDOPTERIST.get();
         LEPIDOPTERIST = VILLAGER_PROFESSIONS.register(lepidopteristId,
                 () -> new VillagerProfession(
-                        lepidopteristId,
+                        Component.translatable("entity." + ButterfliesMod.MOD_ID + ".villager." + lepidopteristId),
                         jobSite,
                         jobSite,
                         ImmutableSet.of(),

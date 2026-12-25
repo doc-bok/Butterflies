@@ -57,7 +57,7 @@ public class ButterflyEgg extends DirectionalCreature {
                     case SOUTH -> z = spawnBlock.getZ() + 1.0d;
                 }
 
-                egg.moveTo(x, y, z, 0.0F, 0.0F);
+                egg.snapTo(x, y, z, 0.0F, 0.0F);
                 egg.setSurfaceDirection(surfaceDirection);
 
                 egg.finalizeSpawn(level,

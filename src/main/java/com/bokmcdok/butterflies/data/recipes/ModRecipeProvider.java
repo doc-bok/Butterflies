@@ -13,6 +13,7 @@ import net.minecraft.data.recipes.*;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -187,8 +188,8 @@ public class ModRecipeProvider extends RecipeProvider {
      */
     private void addBottleRecipe(HolderGetter<Item> itemRegistry,
                                  @NotNull RecipeOutput output,
-                                 List<DeferredHolder<Item, Item>> baseItems,
-                                 List<DeferredHolder<Item, Item>> outputItems,
+                                 List<DeferredItem<Item>> baseItems,
+                                 List<DeferredItem<Item>> outputItems,
                                  String keySuffix,
                                  String groupName,
                                  int butterflyIndex) {
@@ -212,7 +213,7 @@ public class ModRecipeProvider extends RecipeProvider {
      */
     private void addScrollRecipe(HolderGetter<Item> itemRegistry,
                                  @NotNull RecipeOutput output,
-                                 List<DeferredHolder<Item, Item>> baseItems,
+                                 List<DeferredItem<Item>> baseItems,
                                  String keySuffix,
                                  String groupName,
                                  int butterflyIndex) {

@@ -257,7 +257,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
      * @return Always false, as no damage is applied.
      */
     @Override
-    public boolean causeFallDamage(float fallDistance,
+    public boolean causeFallDamage(double fallDistance,
                                    float blockModifier,
                                    @NotNull DamageSource damageSource) {
         return false;
@@ -336,9 +336,9 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
     public boolean getIsActive() {
         Level level = level();
         return switch (getData().diurnality()) {
-            case DIURNAL -> level.isDay();
+            case DIURNAL -> level.isBrightOutside();
 
-            case NOCTURNAL -> level.isNight();
+            case NOCTURNAL -> level.isDarkOutside();
 
             case CREPUSCULAR -> !level.dimensionType().hasFixedTime() &&
                                 level.getSkyDarken() == 4;
@@ -606,7 +606,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
         // Get the landing direction
         if (tag.contains(DIRECTION)) {
-            String name = tag.getString(DIRECTION);
+            String name = String.valueOf(tag.getString(DIRECTION));
             Direction direction = Direction.byName(name);
             if (direction != null) {
                 this.entityData.set(DATA_DIRECTION, direction);
@@ -615,17 +615,17 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
         // Get the fertile state.
         if (tag.contains(IS_FERTILE)) {
-            this.entityData.set(DATA_IS_FERTILE, tag.getBoolean(IS_FERTILE));
+            tag.getBoolean(IS_FERTILE).ifPresent(x -> this.entityData.set(DATA_IS_FERTILE, x));
         }
 
         // Get the landed state.
         if (tag.contains(LANDED)) {
-            this.entityData.set(DATA_LANDED, tag.getBoolean(LANDED));
+            tag.getBoolean(LANDED).ifPresent(x -> this.entityData.set(DATA_LANDED, x));
         }
 
         // Get the number of remaining eggs.
         if (tag.contains(NUM_EGGS)) {
-            this.entityData.set(DATA_NUM_EGGS, tag.getInt(NUM_EGGS));
+            tag.getInt(NUM_EGGS).ifPresent(x -> this.entityData.set(DATA_NUM_EGGS, x));
         }
     }
 
@@ -1038,7 +1038,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
             return;
         }
 
-        butterfly.moveTo(
+        butterfly.snapTo(
                 position.getX() + 0.45D,
                 position.getY() + 0.2D,
                 position.getZ() + 0.5D,

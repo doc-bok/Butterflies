@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -36,12 +37,13 @@ public class ButterflyFeederEntityRenderer implements BlockEntityRenderer<Butter
      * @param unknown2 Unknown.
      */
     @Override
-    public void render(@NotNull ButterflyFeederEntity butterflyFeederEntity,
+    public void render(ButterflyFeederEntity butterflyFeederEntity,
                        float v,
                        @NotNull PoseStack poseStack,
                        @NotNull MultiBufferSource multiBufferSource,
                        int unknown1,
-                       int unknown2) {
+                       int unknown2,
+                       @NotNull Vec3 unknown3) {
 
         if (!butterflyFeederEntity.isEmpty()) {
             ItemStack itemStack = butterflyFeederEntity.getItem(0);

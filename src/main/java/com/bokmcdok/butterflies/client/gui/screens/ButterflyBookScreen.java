@@ -106,18 +106,11 @@ public class ButterflyBookScreen extends Screen {
             ClickEvent clickEvent = style.getClickEvent();
             if (clickEvent == null) {
                 return false;
-            } else if (clickEvent.getAction() == ClickEvent.Action.CHANGE_PAGE) {
-                String clickEventValue = clickEvent.getValue();
-
-                try {
-                    int page = Integer.parseInt(clickEventValue) - 1;
-                    return this.forcePage(page);
-                } catch (Exception exception) {
-                    return false;
-                }
+            } else if (clickEvent instanceof ClickEvent.ChangePage(int page)) {
+                return this.forcePage(page -1 );
             } else {
                 boolean flag = super.handleComponentClicked(style);
-                if (flag && clickEvent.getAction() == ClickEvent.Action.RUN_COMMAND) {
+                if (flag && clickEvent.action() == ClickEvent.Action.RUN_COMMAND) {
                     this.closeScreen();
                 }
 

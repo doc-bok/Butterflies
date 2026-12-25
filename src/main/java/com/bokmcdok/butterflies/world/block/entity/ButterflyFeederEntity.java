@@ -11,7 +11,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
@@ -142,6 +144,9 @@ public class ButterflyFeederEntity extends RandomizableContainerBlockEntity {
         }
     }
 
+    /**
+     * Sets that the block entity has changed.
+     */
     @Override
     public void setChanged() {
         super.setChanged();
@@ -149,5 +154,15 @@ public class ButterflyFeederEntity extends RandomizableContainerBlockEntity {
         if (this.level != null) {
             this.level.sendBlockUpdated(this.getBlockPos(), this.getBlockState(), this.getBlockState(), 2);
         }
+    }
+
+    @Override
+    public void preRemoveSideEffects(@NotNull BlockPos blockPos,
+                                     @NotNull BlockState state) {
+        if (this.level != null) {
+            Containers.dropContents(level, blockPos, this);
+        }
+
+        super.preRemoveSideEffects(blockPos, state);
     }
 }

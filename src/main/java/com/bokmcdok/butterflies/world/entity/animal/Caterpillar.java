@@ -98,7 +98,7 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
                     }
                 }
 
-                caterpillar.moveTo(x, y, z, 0.0F, 0.0F);
+                caterpillar.snapTo(x, y, z, 0.0F, 0.0F);
                 caterpillar.setSurfaceDirection(direction);
 
                 caterpillar.finalizeSpawn(level,
@@ -226,9 +226,7 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
         super.readAdditionalSaveData(tag);
 
         // Get the bottle state
-        if (tag.contains(IS_BOTTLED)) {
-            this.entityData.set(DATA_IS_BOTTLED, tag.getBoolean(IS_BOTTLED));
-        }
+        tag.getBoolean(IS_BOTTLED).ifPresent((x) -> this.entityData.set(DATA_IS_BOTTLED, x));
     }
 
     /**
@@ -465,7 +463,7 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
      * @return A double value between 0.05 and 0.95.
      */
     private double clampedDouble(double x) {
-        return Math.max(0.05, Math.min(0.95, x));
+        return Math.clamp(x, 0.05, 0.95);
     }
 
     /**

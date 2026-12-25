@@ -30,4 +30,4 @@ jobs:
         run: ./gradlew runData
 
       - name: Build with Gradle
-        run: ./gradlew build --info
+        run: ./gradlew build

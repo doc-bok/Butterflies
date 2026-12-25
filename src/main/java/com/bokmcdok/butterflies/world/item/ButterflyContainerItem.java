@@ -21,6 +21,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
+import java.util.function.Consumer;
 
 /**
  * Holds code common to all butterfly container items.
@@ -39,7 +40,7 @@ public interface ButterflyContainerItem {
      * @param components The current text components.
      */
     default void appendButterflyNameToHoverText(@NotNull ItemStack stack,
-                                                @NotNull List<Component> components) {
+                                                @NotNull Consumer<Component> components) {
         String translatable = "item.butterflies.empty";
         ResourceLocation entity = getContainedButterflyEntityId(stack);
 
@@ -51,7 +52,7 @@ public interface ButterflyContainerItem {
         Style style = newComponent.getStyle().withColor(TextColor.fromLegacyFormat(ChatFormatting.DARK_RED))
                 .withItalic(true);
         newComponent.setStyle(style);
-        components.add(newComponent);
+        components.accept(newComponent);
     }
 
     /**

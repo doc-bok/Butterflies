@@ -5,6 +5,7 @@ import com.bokmcdok.butterflies.world.entity.monster.PeacemakerButterfly;
 import com.google.common.collect.ImmutableSet;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Dynamic;
+import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
@@ -91,7 +92,7 @@ public class PeacemakerVillager extends Villager implements PeacemakerEntity {
      * @param brain The brain to create a new one from.
      */
     private void registerBrainGoals(Brain<Villager> brain) {
-        VillagerProfession villagerprofession = this.getVillagerData().getProfession();
+        Holder<VillagerProfession> villagerprofession = this.getVillagerData().profession();
         if (this.isBaby()) {
             brain.setSchedule(Schedule.VILLAGER_BABY);
             brain.addActivity(Activity.PLAY, VillagerGoalPackages.getPlayPackage(0.5F));
