@@ -1,5 +1,6 @@
 package com.bokmcdok.butterflies.event.network;
 
+import com.bokmcdok.butterflies.ButterfliesMod;
 import com.bokmcdok.butterflies.butterfly_data.*;
 import com.bokmcdok.butterflies.network.protocol.common.custom.ClientBoundButterflyDataPacket;
 import com.mojang.logging.LogUtils;
@@ -9,7 +10,8 @@ import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.OnDatapackSyncEvent;
 import net.minecraftforge.event.network.CustomPayloadEvent;
-import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -20,25 +22,16 @@ import java.util.zip.DataFormatException;
 /**
  * Listens for network-based events.
  */
+@Mod.EventBusSubscriber(modid = ButterfliesMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class NetworkEventListener {
-
-    /**
-     * Construction
-     * @param forgeEventBus The event bus to register with.
-     */
-    public NetworkEventListener(IEventBus forgeEventBus) {
-        forgeEventBus.register(this);
-        forgeEventBus.addListener(this::onDatapackSync);
-        forgeEventBus.addListener(this::onCustomPayload);
-
-    }
 
     /**
      * Called when there is a datapack sync requested. Used to send butterfly
      * data to the clients.
      * @param event The sync event.
      */
-    private void onDatapackSync(OnDatapackSyncEvent event) {
+    @SubscribeEvent
+    public static void onDatapackSync(OnDatapackSyncEvent event) {
 
         // Get the butterfly data collection.
         Collection<ButterflyData> butterflyDataCollection = new ArrayList<>(ButterflyRegistry.getButterflyDataCollection());
@@ -66,7 +59,8 @@ public class NetworkEventListener {
      * Called when a custom payload is received.
      * @param event The payload event.
      */
-    private void onCustomPayload(CustomPayloadEvent event) {
+    @SubscribeEvent
+    public static void onCustomPayload(CustomPayloadEvent event) {
 
         // Handle a butterfly data collection.
         if (event.getChannel().compareTo(ClientBoundButterflyDataPacket.ID) == 0) {
