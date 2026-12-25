@@ -3,7 +3,6 @@ package com.bokmcdok.butterflies.registries;
 import com.bokmcdok.butterflies.ButterfliesMod;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyInfo;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyModelType;
-import com.bokmcdok.butterflies.butterfly_data.ButterflyTrait;
 import com.bokmcdok.butterflies.world.block.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntityType;
@@ -18,7 +17,6 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -81,7 +79,7 @@ public class BlockRegistry {
     };
 
     // The base properties for bottled butterflies.
-    private static final BlockBehaviour.Properties BOTTLED_BUTTERFLY_PROPERTIES =
+    private static final BlockBehaviour.Properties BOTTLED_ENTITY_PROPERTIES =
             BlockBehaviour.Properties.copy(Blocks.GLASS)
                     .isRedstoneConductor(BlockRegistry::alwaysFalse)
                     .isSuffocating(BlockRegistry::alwaysFalse)
@@ -91,7 +89,7 @@ public class BlockRegistry {
                     .sound(SoundType.GLASS)
                     .strength(0.3F);
 
-    private static final BlockBehaviour.Properties GLOWING_BOTTLED_BUTTERFLY_PROPERTIES =
+    private static final BlockBehaviour.Properties GLOWING_BOTTLED_ENTITY_PROPERTIES =
             BlockBehaviour.Properties.copy(Blocks.GLASS)
                     .isRedstoneConductor(BlockRegistry::alwaysFalse)
                     .isSuffocating(BlockRegistry::alwaysFalse)
@@ -162,9 +160,9 @@ public class BlockRegistry {
             RegistryObject<Block> newBlock;
             int butterflyIndex = i;
             if (ButterflyInfo.MODEL_TYPES[i] == ButterflyModelType.GLOW) {
-                newBlock = BLOCKS.register(registryId, () -> new BottledButterflyBlock(GLOWING_BOTTLED_BUTTERFLY_PROPERTIES, butterflyIndex));
+                newBlock = BLOCKS.register(registryId, () -> new BottledButterflyBlock(GLOWING_BOTTLED_ENTITY_PROPERTIES, butterflyIndex));
             } else {
-                newBlock = BLOCKS.register(registryId, () -> new BottledButterflyBlock(BOTTLED_BUTTERFLY_PROPERTIES, butterflyIndex));
+                newBlock = BLOCKS.register(registryId, () -> new BottledButterflyBlock(BOTTLED_ENTITY_PROPERTIES, butterflyIndex));
             }
 
             bottledButterflyBlocks.add(newBlock);
@@ -175,7 +173,8 @@ public class BlockRegistry {
         // Bottled caterpillars.
         List<RegistryObject<Block>> bottledCaterpillarBlocks = new ArrayList<>();
         for (int i = 0; i < ButterflyInfo.SPECIES.length; ++i) {
-            RegistryObject<Block> newBlock = BLOCKS.register(getBottledCaterpillarRegistryId(i), BottledCaterpillarBlock::new);
+            int butterflyIndex = i;
+            RegistryObject<Block> newBlock = BLOCKS.register(getBottledCaterpillarRegistryId(i), () -> new BottledCaterpillarBlock(BOTTLED_ENTITY_PROPERTIES, butterflyIndex));
             bottledCaterpillarBlocks.add(newBlock);
         }
 
