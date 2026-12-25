@@ -2,14 +2,12 @@ package com.bokmcdok.butterflies.world.block;
 
 import com.bokmcdok.butterflies.world.entity.animal.Butterfly;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -19,52 +17,51 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
-public class BottledButterflyBlock extends Block {
+/**
+ * A Bottled Butterfly block that holds a butterfly.
+ */
+public class BottledButterflyBlock extends Block implements ButterflyContainer {
 
     private static final String NAME = "block.butterflies.bottled_butterfly";
 
     //  The bottle's "model".
     private static final VoxelShape SHAPE = Shapes.or(
             Block.box(5.0, 0.0, 5.0, 10.0, 1.0, 10.0),
-            Block.box(4.0, 1.0, 4.D, 11.0, 2.0, 11.0),
+            Block.box(4.0, 1.0, 4.0, 11.0, 2.0, 11.0),
             Block.box(3.0, 2.0, 3.0, 12.0, 6.0, 12.0),
-            Block.box(4.0, 6.0, 4.D, 11.0, 7.0, 11.0),
+            Block.box(4.0, 6.0, 4.0, 11.0, 7.0, 11.0),
             Block.box(5.0, 7.0, 5.0, 10.0, 8.0, 10.0),
             Block.box(6.0, 8.0, 6.0, 9.0, 10.0, 9.0),
             Block.box(5.0, 10.0, 5.0, 10.0, 12.0, 10.0),
             Block.box(6.0, 12.0, 6.0, 9.0, 13.0, 9.0));
 
+    //  The index of the butterfly species.
+    private final int butterflyIndex;
+
     /**
      * Create a butterfly block
      */
-    public BottledButterflyBlock(Properties properties) {
+    public BottledButterflyBlock(Properties properties,
+                                 int butterflyIndex) {
         super(properties);
+
+        this.butterflyIndex = butterflyIndex;
     }
 
-    /**
-     * Ensure we remove the butterfly when the block is destroyed.
-     * @param level Allow access to the current level.
-     * @param position The position of the block.
-     * @param state The current block state.
-     */
     @Override
-    public void destroy(@NotNull LevelAccessor level,
-                        @NotNull BlockPos position,
-                        @NotNull BlockState state) {
-        super.destroy(level, position, state);
-
-        removeButterfly(level, position, Entity.RemovalReason.DISCARDED);
+    public int getButterflyIndex() {
+        return butterflyIndex;
     }
 
     /**
-     * Overridden so we can use a single localisation string for all instances.
-     * @return The description ID, which is a reference to the localisation
+     * Overridden so we can use a single localization string for all instances.
+     * @return The description ID, which is a reference to the localization
      *         string.
      */
     @NotNull
     @Override
-    public MutableComponent getName() {
-        return Component.translatable(NAME);
+    public String getDescriptionId() {
+        return NAME;
     }
 
     /**
@@ -86,48 +83,66 @@ public class BottledButterflyBlock extends Block {
     }
 
     /**
-     * Tell this block to render as a normal block.
-     * @param blockState The current block state.
-     * @return Always MODEL.
+     * Called when the block is replaced with another block
+     * @param newState The new block state.
+     * @param level The current level.
+     * @param position The block's position.
+     * @param oldState The original block state.
+     * @param isMoving True if the block is moving.
      */
-    @Override
-    @NotNull
     @SuppressWarnings("deprecation")
-    public RenderShape getRenderShape(@NotNull BlockState blockState) {
-        return RenderShape.MODEL;
+    @Override
+    public void onPlace(@NotNull BlockState newState,
+                        @NotNull Level level,
+                        @NotNull BlockPos position,
+                        @NotNull BlockState oldState,
+                        boolean isMoving) {
+
+        super.onPlace(newState, level, position, oldState, isMoving);
+
+        if (level.isClientSide || oldState.is(newState.getBlock())) {
+            return;
+        }
+
+        ResourceLocation entity = getContainedButterflyEntityId();
+        if (entity != null) {
+            Butterfly.spawnBottled(level, entity, position);
+        }
     }
 
     /**
      * Called when the block is replaced with another block
-     * @param oldBlockState The original block state.
+     * @param oldState The original block state.
      * @param level The current level.
      * @param position The block's position.
-     * @param newBlockState The new block state.
-     * @param flag Unknown.
+     * @param newState The new block state.
+     * @param isMoving True if the block is moving.
      */
     @Override
     @SuppressWarnings("deprecation")
-    public void onRemove(@NotNull BlockState oldBlockState,
+    public void onRemove(@NotNull BlockState oldState,
                          @NotNull Level level,
                          @NotNull BlockPos position,
-                         @NotNull BlockState newBlockState,
-                         boolean flag) {
-        super.onRemove(oldBlockState, level, position, newBlockState,flag);
+                         @NotNull BlockState newState,
+                         boolean isMoving) {
 
-        removeButterfly(level, position, Entity.RemovalReason.KILLED);
+        if (!level.isClientSide && !oldState.is(newState.getBlock())) {
+            removeButterfly(level, position);
+        }
+
+        super.onRemove(oldState, level, position, newState,isMoving);
     }
 
     /**
      * Removes a butterfly for the specified reason.
      * @param level The current level.
      * @param position The block's position.
-     * @param reason The removal reason.
      */
-    private void removeButterfly(LevelAccessor level, BlockPos position, Entity.RemovalReason reason) {
+    private void removeButterfly(LevelAccessor level, BlockPos position) {
         AABB aabb = new AABB(position);
         List<Butterfly> butterflies = level.getEntitiesOfClass(Butterfly.class, aabb);
         for(Butterfly i : butterflies) {
-            i.remove(reason);
+            i.remove(Entity.RemovalReason.DISCARDED);
         }
     }
 }

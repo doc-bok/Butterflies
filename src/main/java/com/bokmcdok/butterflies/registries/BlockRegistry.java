@@ -160,10 +160,11 @@ public class BlockRegistry {
 
             // Glowing Butterflies act as a light source when they are in a bottle.
             RegistryObject<Block> newBlock;
+            int butterflyIndex = i;
             if (ButterflyInfo.MODEL_TYPES[i] == ButterflyModelType.GLOW) {
-                newBlock = BLOCKS.register(registryId, () -> new BottledButterflyBlock(GLOWING_BOTTLED_BUTTERFLY_PROPERTIES));
+                newBlock = BLOCKS.register(registryId, () -> new BottledButterflyBlock(GLOWING_BOTTLED_BUTTERFLY_PROPERTIES, butterflyIndex));
             } else {
-                newBlock = BLOCKS.register(registryId, () -> new BottledButterflyBlock(BOTTLED_BUTTERFLY_PROPERTIES));
+                newBlock = BLOCKS.register(registryId, () -> new BottledButterflyBlock(BOTTLED_BUTTERFLY_PROPERTIES, butterflyIndex));
             }
 
             bottledButterflyBlocks.add(newBlock);
