@@ -34,7 +34,16 @@ public class ButterflyMicroscopeBlock extends Block {
             Component.translatable("container.butterfly_microscope");
 
     // The shape of the block.
-    private static final VoxelShape SHAPE;
+    private static final VoxelShape SHAPE = Shapes.or(
+            Block.box( 0.0,  0.0,  0.0, 16.0,  3.0, 16.0),
+            Block.box( 2.0,  3.0,  2.0,  5.0,  9.0,  5.0),
+            Block.box( 8.0,  5.0,  8.0, 10.0, 16.0, 10.0),
+            Block.box( 3.0,  9.0,  3.0,  4.0, 10.0,  4.0),
+            Block.box( 4.0, 10.0,  4.0,  5.0, 11.0,  5.0),
+            Block.box( 5.0, 11.0,  5.0,  6.0, 12.0,  6.0),
+            Block.box( 6.0, 12.0,  6.0,  7.0, 13.0,  7.0),
+            Block.box( 7.0, 13.0,  7.0,  8.0, 14.0,  8.0)
+    );
 
     /**
      * Construction
@@ -57,7 +66,7 @@ public class ButterflyMicroscopeBlock extends Block {
      * @param blockGetter The block getter.
      * @param blockPos The block position.
      * @param collisionContext The collision context.
-     * @return The shape of the crop based on its age.
+     * @return The shape of the Butterfly Microscope block.
      */
     @NotNull
     @Override
@@ -88,12 +97,11 @@ public class ButterflyMicroscopeBlock extends Block {
                                  @NotNull Player player,
                                  @NotNull InteractionHand interactionHand,
                                  @NotNull BlockHitResult blockHitResult) {
-        if (level.isClientSide) {
-            return InteractionResult.SUCCESS;
-        } else {
+        if (!level.isClientSide) {
             player.openMenu(blockState.getMenuProvider(level, blockPos));
-            return InteractionResult.CONSUME;
         }
+
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     /**
@@ -111,25 +119,7 @@ public class ButterflyMicroscopeBlock extends Block {
         return new SimpleMenuProvider((containerId,
                                        inventory,
                                        title) ->
-                new ButterflyMicroscopeMenu(
-                        MenuTypeRegistry.BUTTERFLY_MICROSCOPE_MENU.get(),
-                        containerId,
-                        inventory,
-                        ContainerLevelAccess.create(level, blockPos)),
+                new ButterflyMicroscopeMenu(containerId, inventory, ContainerLevelAccess.create(level, blockPos)),
                 CONTAINER_TITLE);
-    }
-
-    // Defines the shape of the block.
-    static {
-        SHAPE = Shapes.or(
-                Block.box( 0.0,  0.0,  0.0, 16.0,  3.0, 16.0),
-                Block.box( 2.0,  3.0,  2.0,  5.0,  9.0,  5.0),
-                Block.box( 8.0,  5.0,  8.0, 10.0, 16.0, 10.0),
-                Block.box( 3.0,  9.0,  3.0,  4.0, 10.0,  4.0),
-                Block.box( 4.0, 10.0,  4.0,  5.0, 11.0,  5.0),
-                Block.box( 5.0, 11.0,  5.0,  6.0, 12.0,  6.0),
-                Block.box( 6.0, 12.0,  6.0,  7.0, 13.0,  7.0),
-                Block.box( 7.0, 13.0,  7.0,  8.0, 14.0,  8.0)
-        );
     }
 }

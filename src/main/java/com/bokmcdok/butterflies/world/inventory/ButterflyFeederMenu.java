@@ -1,6 +1,7 @@
 package com.bokmcdok.butterflies.world.inventory;
 
 import com.bokmcdok.butterflies.registries.MenuTypeRegistry;
+import com.bokmcdok.butterflies.registries.TagRegistry;
 import com.bokmcdok.butterflies.world.block.entity.ButterflyFeederEntity;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -58,7 +59,7 @@ public class ButterflyFeederMenu extends AbstractContainerMenu {
         this.feeder = container;
         container.startOpen(playerInventory.player);
 
-        this.addSlot(new ButterflyFeederSlot(container, 0, FEEDER_SLOT_X, FEEDER_SLOT_Y));
+        this.addSlot(new FilteredSlot(container, 0, FEEDER_SLOT_X, FEEDER_SLOT_Y, (s) -> s.is(TagRegistry.BUTTERFLY_FOOD)));
 
         for(int row = 0; row < 3; ++row) {
             for(int column = 0; column < 9; ++column) {
