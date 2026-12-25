@@ -64,7 +64,7 @@ public class ButterflyNetItem extends Item implements ButterflyContainerItem {
                                 @Nullable Level level,
                                 @NotNull List<Component> components,
                                 @NotNull TooltipFlag tooltipFlag) {
-        appendButterflyNameToHoverText(stack, components);
+        appendButterflyNameToHoverText(components);
         components.add(helperTooltip(butterflyIndex < 0 ? EMPTY_NET_HELP_TEXT : FULL_NET_HELP_TEXT));
         super.appendHoverText(stack, level, components, tooltipFlag);
     }
