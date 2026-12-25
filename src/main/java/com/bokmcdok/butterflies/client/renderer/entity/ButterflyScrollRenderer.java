@@ -6,10 +6,12 @@ import com.bokmcdok.butterflies.world.entity.decoration.ButterflyScroll;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -85,13 +87,13 @@ public class ButterflyScrollRenderer extends EntityRenderer<ButterflyScroll, But
      * @param renderState The current render state.
      * @param poseStack The matrix stack.
      * @param buffers The render buffers.
-     * @param overlay The overlay.
+     * @param packedLight The packed light.
      */
     @Override
     public void render(@NotNull ButterflyScrollRenderState renderState,
                        @NotNull PoseStack poseStack,
                        @NotNull MultiBufferSource buffers,
-                       int overlay)
+                       int packedLight)
     {
         poseStack.pushPose();
         poseStack.mulPose(Axis.YP.rotationDegrees(renderState.direction.get2DDataValue() * -90));
@@ -102,7 +104,7 @@ public class ButterflyScrollRenderer extends EntityRenderer<ButterflyScroll, But
 
         RenderType renderType = RenderType.entitySmoothCutout(getTextureLocation(renderState));
         VertexConsumer vertexConsumer = buffers.getBuffer(renderType);
-        model.renderToBuffer(poseStack, vertexConsumer, overlay, 0);
+        model.renderToBuffer(poseStack, vertexConsumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
         poseStack.popPose();
     }
 }
