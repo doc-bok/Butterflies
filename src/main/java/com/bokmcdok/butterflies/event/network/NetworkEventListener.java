@@ -1,12 +1,13 @@
 package com.bokmcdok.butterflies.event.network;
 
+import com.bokmcdok.butterflies.ButterfliesMod;
 import com.bokmcdok.butterflies.butterfly_data.*;
 import com.bokmcdok.butterflies.network.protocol.common.custom.ClientBoundButterflyDataPacket;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 
 import java.util.ArrayList;
@@ -15,16 +16,8 @@ import java.util.List;
 /**
  * Listens for network-based events.
  */
+@Mod.EventBusSubscriber(modid = ButterfliesMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class NetworkEventListener {
-
-    /**
-     * Construction
-     * @param forgeEventBus The event bus to register with.
-     */
-    public NetworkEventListener(IEventBus forgeEventBus) {
-        forgeEventBus.register(this);
-
-    }
 
     /**
      * Called when there is a datapack sync requested. Used to send butterfly
@@ -32,7 +25,7 @@ public class NetworkEventListener {
      * @param event The sync event.
      */
     @SubscribeEvent
-    private void onDatapackSync(OnDatapackSyncEvent event) {
+    public static void onDatapackSync(OnDatapackSyncEvent event) {
 
         // Get the butterfly data collection.
         List<ButterflyData> butterflyDataCollection = new ArrayList<>(ButterflyRegistry.getButterflyDataList());

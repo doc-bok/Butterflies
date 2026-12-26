@@ -4,12 +4,8 @@ import com.bokmcdok.butterflies.butterfly_data.ButterflyData;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyInfo;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyRegistry;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyType;
-import com.bokmcdok.butterflies.world.entity.animal.Butterfly;
-import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
@@ -63,9 +59,9 @@ public class BottledButterflyItem extends BlockItem implements ButterflyContaine
                                 @NotNull Item.TooltipContext context,
                                 @NotNull List<Component> tooltipComponents,
                                 @NotNull TooltipFlag tooltipFlag) {
-        appendButterflyNameToHoverText(stack, tooltipComponents);
-        tooltipComponents.add(helperTooltip("tooltip.butterflies.release_butterfly"));
-        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
+        appendButterflyNameToHoverText(components);
+        components.add(helperTooltip("tooltip.butterflies.release_butterfly"));
+        super.appendHoverText(stack, level, components, tooltipFlag);
     }
 
     /**
@@ -107,32 +103,5 @@ public class BottledButterflyItem extends BlockItem implements ButterflyContaine
                                                   @NotNull Player player,
                                                   @NotNull InteractionHand hand) {
         return releaseButterfly(level, player, hand, Items.GLASS_BOTTLE);
-    }
-
-    /**
-     * Placing the item will create an in-world bottle with a butterfly inside.
-     * @param context The context in which the block is being placed.
-     * @return The interaction result.
-     */
-    @Override
-    @NotNull
-    public InteractionResult place(@NotNull BlockPlaceContext context) {
-
-        InteractionResult result = super.place(context);
-        if (result == InteractionResult.CONSUME) {
-
-            Player player = context.getPlayer();
-            if (player != null) {
-                ItemStack stack = player.getItemInHand(context.getHand());
-                ResourceLocation entity = getContainedButterflyEntityId(stack);
-
-                if (entity != null) {
-                    BlockPos position = context.getClickedPos();
-                    Butterfly.spawnBottled(player.level(), entity, position);
-                }
-            }
-        }
-
-        return result;
     }
 }

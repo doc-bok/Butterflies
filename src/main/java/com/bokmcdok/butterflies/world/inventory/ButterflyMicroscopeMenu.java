@@ -10,6 +10,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
+import net.minecraft.world.item.BookItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
@@ -23,10 +24,15 @@ public class ButterflyMicroscopeMenu extends AbstractContainerMenu {
     public static final int RESULT_SLOT = 0;
     private static final int CRAFT_SLOT_START = 1;
     private static final int CRAFT_SLOT_END = 3;
-    private static final int INV_SLOT_START = 3;
+
+    private static final int INV_SLOT_START = CRAFT_SLOT_END;
     private static final int INV_SLOT_END = 30;
-    private static final int USE_ROW_SLOT_START = 30;
+
+    private static final int USE_ROW_SLOT_START = INV_SLOT_END;
     private static final int USE_ROW_SLOT_END = 39;
+
+    // Constant for there being no scroll.
+    private static final int NO_SCROLL = -1;
 
     // The crafting slot container.
     private final CraftingContainer craftingContainer;
@@ -44,29 +50,31 @@ public class ButterflyMicroscopeMenu extends AbstractContainerMenu {
      */
     public ButterflyMicroscopeMenu(int containerId,
                                    Inventory playerInventory) {
-        this(MenuTypeRegistry.BUTTERFLY_MICROSCOPE_MENU.get(), containerId, playerInventory, ContainerLevelAccess.NULL);
+        this(containerId, playerInventory, ContainerLevelAccess.NULL);
     }
 
     /**
      * Server constructor.
-     * @param menuType The type of this menu.
      * @param containerId The ID of the container.
      * @param playerInventory The player's inventory.
-     * @param container The container for the feeder.
+     * @param container The container for the microscope.
      */
-    public ButterflyMicroscopeMenu(MenuType<?> menuType,
-                                   int containerId,
+    public ButterflyMicroscopeMenu(int containerId,
                                    Inventory playerInventory,
                                    ContainerLevelAccess container) {
-        super(menuType, containerId);
+        super(MenuTypeRegistry.BUTTERFLY_MICROSCOPE_MENU.get(), containerId);
 
         this.craftingContainer = new TransientCraftingContainer(this, 2, 1);
         this.resultContainer = new ResultContainer();
         this.containerLevelAccess = container;
+        this.addSlot(new ButterflyBookResultSlot(this.craftSlots, this.resultSlots, 0, 204, 17));
 
-        this.addSlot(new ButterflyBookResultSlot(this.craftingContainer, this.resultContainer, 0, 204, 17));
-        this.addSlot(new ButterflyBookSlot(craftingContainer, 0, 132, 17));
-        this.addSlot(new ButterflyScrollSlot(craftingContainer, 1, 150, 17));
+        this.addSlot(new FilteredSlot(craftSlots, 0, 132, 17, (s) ->
+                s.getItem() instanceof ButterflyBookItem ||
+                s.getItem() instanceof BookItem));
+
+        this.addSlot(new FilteredSlot(craftSlots, 1, 150, 17, (s) ->
+                s.getItem() instanceof ButterflyScrollItem));
 
         for(int i = 0; i < 3; ++i) {
             for(int j = 0; j < 9; ++j) {
@@ -80,19 +88,31 @@ public class ButterflyMicroscopeMenu extends AbstractContainerMenu {
     }
 
     /**
+     * Prevents double-click collect all from working on the result slot.
+     * @param stack The item stack to take.
+     * @param slot The slot to take from.
+     * @return False if this is the result slot.
+     */
+    @Override
+    public boolean canTakeItemForPickAll(@NotNull ItemStack stack,
+                                         @NotNull Slot slot) {
+        return slot.container != this.resultSlots && super.canTakeItemForPickAll(stack, slot);
+    }
+
+    /**
      * Get the butterfly index of the current scroll. Used to render the
      * correct scroll.
      * @return The butterfly index.
      */
     public int getButterflyScrollIndex() {
-        ItemStack scroll = this.craftingContainer.getItem(1);
-        if (scroll != ItemStack.EMPTY) {
+        ItemStack scroll = this.craftSlots.getItem(1);
+        if (!scroll.isEmpty()) {
             if (scroll.getItem() instanceof ButterflyScrollItem scrollItem) {
                 return scrollItem.getButterflyIndex();
             }
         }
 
-        return -1;
+        return NO_SCROLL;
     }
 
     /**
@@ -191,39 +211,29 @@ public class ButterflyMicroscopeMenu extends AbstractContainerMenu {
     /**
      * Update the resulting book if there is a valid recipe.
      * @param level The current level.
-     * @param craftingContainer The crafting slots.
-     * @param resultContainer The result slots.
      */
-    private void onCraftingGridSlotChanged(Level level,
-                                           CraftingContainer craftingContainer,
-                                           ResultContainer resultContainer) {
+    private void onCraftingGridSlotChanged(Level level) {
         if (!level.isClientSide) {
-            ItemStack result = ItemStack.EMPTY;
-            ItemStack book = craftingContainer.getItem(0);
-
-            // Get a new book, if any.
-            if (!book.isEmpty()) {
-                ItemStack scroll = craftingContainer.getItem(1);
-                if (scroll != ItemStack.EMPTY) {
-                    if (scroll.getItem() instanceof ButterflyScrollItem scrollItem) {
-                        result = new ItemStack(ItemRegistry.BUTTERFLY_BOOK.get());
-
-                        if (book.is(ItemRegistry.BUTTERFLY_BOOK.get())) {
-                            List<Integer> pages = book.get(DataComponentRegistry.BUTTERFLY_BOOK_PAGES);
-                            if (pages != null) {
-                                result.set(DataComponentRegistry.BUTTERFLY_BOOK_PAGES,
-                                        new ArrayList<>(pages));
-                            }
-                        }
-
-                        if (!ButterflyBookItem.addPage(result, scrollItem.getButterflyIndex())) {
-                            result = ItemStack.EMPTY;
-                        }
-                    }
-                }
-            }
-
-            resultContainer.setItem(0, result);
+            ServerPlayer serverPlayer = (ServerPlayer)player;
+            ItemStack result = computeResult();
+            this.resultSlots.setItem(0, result);
+            this.setRemoteSlot(0, result);
+            serverPlayer.connection.send(new ClientboundContainerSetSlotPacket(this.containerId, this.incrementStateId(), 0, result));
         }
+    }
+
+    private ItemStack computeResult() {
+        ItemStack book = craftSlots.getItem(0);
+        ItemStack scroll = craftSlots.getItem(1);
+        if (book.isEmpty() || !(scroll.getItem() instanceof ButterflyScrollItem scrollItem)) {
+            return ItemStack.EMPTY;
+        }
+
+        ItemStack result = book.is(ItemRegistry.BUTTERFLY_BOOK.get())
+                ? book.copyWithCount(1)
+                : new ItemStack(ItemRegistry.BUTTERFLY_BOOK.get());
+
+        return ButterflyBookItem.addPage(result, scrollItem.getButterflyIndex())
+                ? result : ItemStack.EMPTY;
     }
 }

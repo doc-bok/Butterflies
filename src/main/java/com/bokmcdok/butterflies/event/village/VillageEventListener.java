@@ -1,5 +1,6 @@
 package com.bokmcdok.butterflies.event.village;
 
+import com.bokmcdok.butterflies.ButterfliesMod;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyRegistry;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyType;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyRarity;
@@ -12,8 +13,8 @@ import com.bokmcdok.butterflies.world.entity.npc.SellingItemTrade;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.item.Item;
-import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.event.village.VillagerTradesEvent;
 import net.neoforged.neoforge.event.village.WandererTradesEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -24,24 +25,15 @@ import java.util.Objects;
 /**
  * Listens for events based around villagers.
  */
+@Mod.EventBusSubscriber(modid = ButterfliesMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class VillageEventListener {
-
-    /**
-     * Construction
-     * @param forgeEventBus The event bus to register with.
-     */
-    public VillageEventListener(IEventBus forgeEventBus) {
-        forgeEventBus.register(this);
-        forgeEventBus.addListener(this::onVillagerTrades);
-        forgeEventBus.addListener(this::onWandererTrades);
-    }
 
     /**
      * Used to add/modify trades to professions.
      * @param event The event information.
      */
     @SubscribeEvent
-    private void onVillagerTrades(VillagerTradesEvent event) {
+    public static void onVillagerTrades(VillagerTradesEvent event) {
         if (event.getType() == VillagerProfessionRegistry.LEPIDOPTERIST.get()) {
             Int2ObjectMap<List<VillagerTrades.ItemListing>> trades = event.getTrades();
 
@@ -111,7 +103,7 @@ public class VillageEventListener {
      * @param event The event information.
      */
     @SubscribeEvent
-    private void onWandererTrades(WandererTradesEvent event) {
+    public static void onWandererTrades(WandererTradesEvent event) {
         List<VillagerTrades.ItemListing> genericTrades = event.getGenericTrades();
         List<DeferredHolder<Item, Item>> bottledButterflies = ItemRegistry.BOTTLED_BUTTERFLIES;
 

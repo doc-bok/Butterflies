@@ -1,6 +1,6 @@
 package com.bokmcdok.butterflies.event.entity;
 
-import com.bokmcdok.butterflies.butterfly_data.ButterflyTrait;
+import com.bokmcdok.butterflies.ButterfliesMod;
 import com.bokmcdok.butterflies.registries.ButterflyEntityTypeRegistry;
 import com.bokmcdok.butterflies.registries.EntityTypeRegistry;
 import com.bokmcdok.butterflies.registries.PeacemakerEntityTypeRegistry;
@@ -14,8 +14,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.*;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -23,34 +23,14 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 /**
  * Holds event listeners for entities.
  */
-public class ModEntityEventListener {
-
-    /**
-     * Construction
-     * @param modEventBus The event bus to register with.
-     */
-    public ModEntityEventListener(IEventBus modEventBus) {
-        modEventBus.register(this);
-    }
-
-    /**
-     * Used to stop cats from attacking forester butterflies.
-     * @param entity The entity the cat wants to target.
-     * @return TRUE if the entity is any butterfly except for a Forester.
-     */
-    private static boolean isButterflyAttackableByCat(LivingEntity entity) {
-        if (entity instanceof Butterfly butterfly) {
-            return butterfly.getData().hasTrait(ButterflyTrait.CATFRIEND);
-        }
-
-        return false;
-    }
+@Mod.EventBusSubscriber(modid = ButterfliesMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+public class EntityModEventListener {
 
     /**
      * Register the attributes for living entities
      */
     @SubscribeEvent
-    private void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
+    public static void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
         for (int i = 0; i < ButterflyEntityTypeRegistry.BUTTERFLIES.size(); ++i) {
             event.put(ButterflyEntityTypeRegistry.BUTTERFLIES.get(i).get(), Butterfly.createAttributes(i).build());
         }
@@ -84,7 +64,7 @@ public class ModEntityEventListener {
      * @param event The event information
      */
     @SubscribeEvent
-    private void onSpawnPlacementRegister(RegisterSpawnPlacementsEvent event) {
+    public static void onSpawnPlacementRegister(SpawnPlacementRegisterEvent event) {
         for (DeferredHolder<EntityType<?>, EntityType<Butterfly>> i : ButterflyEntityTypeRegistry.BUTTERFLIES) {
             event.register(i.get(),
                     SpawnPlacementTypes.NO_RESTRICTIONS,

@@ -35,13 +35,11 @@ public interface ButterflyContainerItem {
 
     /**
      * Adds some helper text that tells us what butterfly is in the net (if any).
-     * @param stack The item stack.
      * @param components The current text components.
      */
-    default void appendButterflyNameToHoverText(@NotNull ItemStack stack,
-                                                @NotNull List<Component> components) {
+    default void appendButterflyNameToHoverText(@NotNull List<Component> components) {
         String translatable = "item.butterflies.empty";
-        ResourceLocation entity = getContainedButterflyEntityId(stack);
+        ResourceLocation entity = getContainedButterflyEntityId();
 
         if (entity != null) {
             translatable = "entity." + entity.toString().replace(':', '.');
@@ -56,29 +54,16 @@ public interface ButterflyContainerItem {
 
     /**
      * Helper method to get the entity from an item stack
-     * @param stack The item stack.
      * @return The entity held in this item, if any.
      */
-    default ResourceLocation getContainedButterflyEntityId(ItemStack stack) {
-        ResourceLocation entity = null;
+    default ResourceLocation getContainedButterflyEntityId() {
 
-        //  TODO: Compound tags are checked for backwards compatibility. This
-        //        code should be removed in a future version.
-        if (stack != null) {
-            String entityId = stack.get(DataComponentRegistry.BUTTERFLY_ENTITY_ID);
-            if (entityId != null) {
-                entity = ResourceLocation.withDefaultNamespace(entityId);
-            }
+        ButterflyData data = ButterflyRegistry.getEntry(getButterflyIndex());
+        if (data != null) {
+            return data.getButterflyEntity();
         }
 
-        if (entity == null) {
-            ButterflyData data = ButterflyRegistry.getEntry(getButterflyIndex());
-            if (data != null) {
-                entity = data.getButterflyEntity();
-            }
-        }
-
-        return entity;
+        return null;
     }
 
     /**
@@ -105,7 +90,7 @@ public interface ButterflyContainerItem {
                                                                 @NotNull InteractionHand hand,
                                                                 Item itemLeftInHand) {
         ItemStack stack = player.getItemInHand(hand);
-        ResourceLocation entityId = getContainedButterflyEntityId(stack);
+        ResourceLocation entityId = getContainedButterflyEntityId();
 
         if (entityId == null) {
             return InteractionResultHolder.pass(stack);

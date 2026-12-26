@@ -37,8 +37,6 @@ class SpawnEggTextureGenerator:
             if f.suffix == ".png"
         ]
 
-        self.logger.info(egg_item_textures)
-
         for texture in egg_item_textures:
             overlay_image = self.image_file_handler.load_image(texture)
             overlay_image = self.image_file_handler.resize_image(overlay_image, int(egg_image.width * 0.8), int(egg_image.height * 0.8), Image.Resampling.LANCZOS)

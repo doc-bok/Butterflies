@@ -1,11 +1,9 @@
 package com.bokmcdok.butterflies.event;
 
 import com.bokmcdok.butterflies.ButterfliesMod;
-import com.bokmcdok.butterflies.network.protocol.common.custom.ClientBoundButterflyDataPacket;
-import com.bokmcdok.butterflies.network.protocol.common.custom.ClientPayloadHandler;
 import com.bokmcdok.butterflies.registries.ItemRegistry;
-import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
@@ -18,22 +16,15 @@ import java.util.Objects;
 /**
  * Handles creative tab content building for Butterflies Mod
  */
+@Mod.EventBusSubscriber(modid = ButterfliesMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ModEventListener {
-
-    /**
-     * Construction
-     * @param modEventBus The event bus to register with.
-     */
-    public ModEventListener(@NotNull IEventBus modEventBus) {
-        modEventBus.register(this);
-    }
 
     /**
      * Registers items with the relevant creative tab
      * @param event The event information
      */
     @SubscribeEvent
-    public void onBuildCreativeModeTabContents(@NotNull BuildCreativeModeTabContentsEvent event) {
+    public static void onBuildCreativeModeTabContents(@NotNull BuildCreativeModeTabContentsEvent event) {
 
         if (!Objects.equals(event.getTabKey(), CreativeTabRegistry.BUTTERFLY_CREATIVE_TAB.getKey())) {
             return;

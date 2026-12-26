@@ -66,7 +66,7 @@ public class ButterflyScrollItem extends Item implements ButterflyContainerItem 
                                 @NotNull Item.TooltipContext context,
                                 @NotNull List<Component> components,
                                 @NotNull TooltipFlag tooltipFlag) {
-        appendButterflyNameToHoverText(stack, components);
+        appendButterflyNameToHoverText(components);
         components.add(helperTooltip("tooltip.butterflies.scroll"));
         super.appendHoverText(stack, context, components, tooltipFlag);
     }

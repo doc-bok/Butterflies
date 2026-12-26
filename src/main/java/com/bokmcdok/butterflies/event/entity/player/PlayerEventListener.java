@@ -9,29 +9,22 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.NameTagItem;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.bus.api.SubscribeEvent;
 
 /**
  * Holds event listeners for player actions.
  */
+@Mod.EventBusSubscriber(modid = ButterfliesMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class PlayerEventListener {
-
-    /**
-     * Construction
-     * @param forgeEventBus The event bus to register with.
-     */
-    public PlayerEventListener(IEventBus forgeEventBus) {
-        forgeEventBus.register(this);
-    }
 
     /**
      * Called when a player interacts with an entity.
      * @param event The interaction event
      */
     @SubscribeEvent
-    private void onEntityInteractEvent(PlayerInteractEvent.EntityInteract event) {
+    public static void onEntityInteractEvent(PlayerInteractEvent.EntityInteract event) {
         if (event.getTarget() instanceof Cat cat) {
             Player player = event.getEntity();
             InteractionHand hand = event.getHand();
