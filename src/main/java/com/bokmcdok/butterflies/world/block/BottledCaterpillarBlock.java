@@ -13,7 +13,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class BottledCaterpillarBlock extends BottledEntityBlock<Caterpillar> {
 
-    private static final String NAME = "block.butterflies.bottled_caterpillar";
+    public static final String NAME = "block.butterflies.bottled_caterpillar";
 
     /**
      * Create a butterfly block
@@ -21,17 +21,6 @@ public class BottledCaterpillarBlock extends BottledEntityBlock<Caterpillar> {
     public BottledCaterpillarBlock(Properties properties,
                                    int butterflyIndex) {
         super(properties, butterflyIndex, Caterpillar.class);
-    }
-
-    /**
-     * Overridden so we can use a single localization string for all instances.
-     * @return The description ID, which is a reference to the localization
-     *         string.
-     */
-    @NotNull
-    @Override
-    public String getDescriptionId() {
-        return NAME;
     }
 
     /**

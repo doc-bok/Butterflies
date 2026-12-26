@@ -9,15 +9,12 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
-import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
@@ -49,13 +46,8 @@ public class ButterflyOrigamiBlock extends Block {
     /**
      * Construction
      */
-    public ButterflyOrigamiBlock() {
-        super(Properties.of()
-                .ignitedByLava()
-                .noCollission()
-                .pushReaction(PushReaction.DESTROY)
-                .strength(0.5F, 2.5F)
-                .sound(SoundType.PINK_PETALS));
+    public ButterflyOrigamiBlock(BlockBehaviour.Properties properties) {
+        super(properties);
 
         this.registerDefaultState(this.defaultBlockState().setValue(ORIENTATION, FrontAndTop.NORTH_UP));
     }
@@ -68,7 +60,6 @@ public class ButterflyOrigamiBlock extends Block {
      * @return TRUE if the block can survive, FALSE otherwise.
      */
     @Override
-    @SuppressWarnings("deprecation")
     public boolean canSurvive(@NotNull BlockState blockState,
                               @NotNull LevelReader levelReader,
                               @NotNull BlockPos pos) {
@@ -118,7 +109,6 @@ public class ButterflyOrigamiBlock extends Block {
      */
     @NotNull
     @Override
-    @SuppressWarnings("deprecation")
     public BlockState mirror(@NotNull BlockState state,
                              @NotNull Mirror mirror) {
         return state.setValue(ORIENTATION, mirror.rotation().rotate(state.getValue(ORIENTATION)));
@@ -132,7 +122,6 @@ public class ButterflyOrigamiBlock extends Block {
      */
     @NotNull
     @Override
-    @SuppressWarnings("deprecation")
     public BlockState rotate(@NotNull BlockState state,
                              @NotNull Rotation rotation) {
         return state.setValue(ORIENTATION, rotation.rotation().rotate(state.getValue(ORIENTATION)));
@@ -150,18 +139,20 @@ public class ButterflyOrigamiBlock extends Block {
      */
     @NotNull
     @Override
-    @SuppressWarnings("deprecation")
     public BlockState updateShape(@NotNull BlockState state,
-                                  @NotNull Direction direction,
-                                  @NotNull BlockState otherBlockState,
-                                  @NotNull LevelAccessor level,
+                                  @NotNull LevelReader level,
+                                  @NotNull ScheduledTickAccess scheduledTickAccess,
                                   @NotNull BlockPos thisPosition,
-                                  @NotNull BlockPos otherPosition) {
+                                  @NotNull Direction direction,
+                                  @NotNull BlockPos otherPosition,
+                                  @NotNull BlockState otherBlockState,
+                                  @NotNull RandomSource random) {
         if (direction.getOpposite() == state.getValue(ORIENTATION).front() && !state.canSurvive(level, thisPosition)) {
             return Blocks.AIR.defaultBlockState();
         }
 
-        return super.updateShape(state, direction, otherBlockState, level, thisPosition, otherPosition);
+        return super.updateShape(state, level,scheduledTickAccess, thisPosition,
+                direction, otherPosition, otherBlockState, random);
     }
 
     /**

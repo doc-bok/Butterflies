@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -80,27 +81,7 @@ public class BlockRegistry {
             "butterfly_origami_white",
             "butterfly_origami_yellow"
     };
-    // The base properties for bottled butterflies.
-    private static final BlockBehaviour.Properties BOTTLED_ENTITY_PROPERTIES =
-            BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS)
-                    .isRedstoneConductor(BlockRegistry::alwaysFalse)
-                    .isSuffocating(BlockRegistry::alwaysFalse)
-                    .isValidSpawn(BlockRegistry::alwaysFalse)
-                    .isViewBlocking(BlockRegistry::alwaysFalse)
-                    .noOcclusion()
-                    .sound(SoundType.GLASS)
-                    .strength(0.3F);
 
-    private static final BlockBehaviour.Properties GLOWING_BOTTLED_ENTITY_PROPERTIES =
-            BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS)
-                    .isRedstoneConductor(BlockRegistry::alwaysFalse)
-                    .isSuffocating(BlockRegistry::alwaysFalse)
-                    .isValidSpawn(BlockRegistry::alwaysFalse)
-                    .isViewBlocking(BlockRegistry::alwaysFalse)
-                    .noOcclusion()
-                    .sound(SoundType.GLASS)
-                    .strength(0.3F)
-                    .lightLevel((blockstate) -> 15);
     /**
      * Helper method for the "never" attribute. Used in block properties during
      * block construction.
@@ -131,11 +112,56 @@ public class BlockRegistry {
         return false;
     }
 
+    /**
+     * Helper to create unique properties with a specific key.
+     * @param registryId The registry ID of the block.
+     * @param baseProperties The base properties of the block.
+     * @return The new properties.
+     */
     private static BlockBehaviour.Properties createPropertiesWithKey(String registryId,
                                                                      BlockBehaviour.Properties baseProperties) {
         ResourceLocation blockId = ResourceLocation.fromNamespaceAndPath(ButterfliesMod.MOD_ID, registryId);
         ResourceKey<Block> resourceKey = ResourceKey.create(Registries.BLOCK, blockId);
         return baseProperties.setId(resourceKey);
+    }
+
+    /**
+     * Creates properties for a bottled entity.
+     * @param registryId The registry ID of the bottled entity.
+     * @param name The name to use in translation strings.
+     * @param isGlowing True if this is a glowing butterfly.
+     * @return The properties to use with the block.
+     */
+    private static BlockBehaviour.Properties createBottledEntityProperties(String registryId,
+                                                                           String name,
+                                                                           boolean isGlowing) {
+        BlockBehaviour.Properties properties =
+                BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS)
+                        .isRedstoneConductor(BlockRegistry::alwaysFalse)
+                        .isSuffocating(BlockRegistry::alwaysFalse)
+                        .isValidSpawn(BlockRegistry::alwaysFalse)
+                        .isViewBlocking(BlockRegistry::alwaysFalse)
+                        .noOcclusion()
+                        .overrideDescription(name)
+                        .sound(SoundType.GLASS)
+                        .strength(0.3F);
+
+        if (isGlowing) {
+            properties.lightLevel((blockstate) -> 15);
+        }
+
+        return createPropertiesWithKey(registryId, properties);
+    }
+
+    private static BlockBehaviour.Properties createButterflyOrigamiProperties(String registryId) {
+        BlockBehaviour.Properties properties = BlockBehaviour.Properties.of()
+                .ignitedByLava()
+                .noCollission()
+                .pushReaction(PushReaction.DESTROY)
+                .strength(0.5F, 2.5F)
+                .sound(SoundType.PINK_PETALS);
+
+        return createPropertiesWithKey(registryId, properties);
     }
 
     /**
@@ -157,48 +183,6 @@ public class BlockRegistry {
     }
 
     /**
-     * Register a bottled butterfly.
-     * @param butterflyIndex The butterfly index to register for.
-     * @return The registry object.
-     */
-    private static DeferredHolder<Block, Block> registerBottledButterfly(int butterflyIndex, boolean isGlowing) {
-        String registryId = getBottledButterflyRegistryId(butterflyIndex);
-        BlockBehaviour.Properties properties = createPropertiesWithKey(registryId, BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS)
-                .isRedstoneConductor(BlockRegistry::alwaysFalse)
-                .isSuffocating(BlockRegistry::alwaysFalse)
-                .isValidSpawn(BlockRegistry::alwaysFalse)
-                .isViewBlocking(BlockRegistry::alwaysFalse)
-                .noOcclusion()
-                .sound(SoundType.GLASS)
-                .strength(0.3F));
-
-        // Light Butterflies glow when they are in a bottle.
-        if (isGlowing) {
-            return BLOCKS.register(registryId, () -> new BottledButterflyBlock(properties.lightLevel((blockState) -> 15)));
-        }
-
-        return BLOCKS.register(registryId, () -> new BottledButterflyBlock(properties));
-    }
-
-    /**
-     * Register a bottled caterpillar.
-     * @param butterflyIndex The butterfly index to register for.
-     * @return The registry object.
-     */
-    private static DeferredHolder<Block, Block> registerBottledCaterpillar(int butterflyIndex) {
-        String registryId = getBottledCaterpillarRegistryId(butterflyIndex);
-        BlockBehaviour.Properties properties = createPropertiesWithKey(registryId, BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS)
-                .isRedstoneConductor(BlockRegistry::alwaysFalse)
-                .isSuffocating(BlockRegistry::alwaysFalse)
-                .isValidSpawn(BlockRegistry::alwaysFalse)
-                .isViewBlocking(BlockRegistry::alwaysFalse)
-                .noOcclusion()
-                .sound(SoundType.GLASS)
-                .strength(0.3F));
-        return BLOCKS.register(registryId, () -> new BottledCaterpillarBlock(properties));
-    }
-
-    /**
      * Create a flower bud block.
      * @param registryId The ID to use to register the crop.
      * @param block The flower block it is based on.
@@ -216,11 +200,7 @@ public class BlockRegistry {
      * @return The origami block entry.
      */
     private static DeferredHolder<Block, Block> registerButterflyOrigami(String registryId) {
-        BlockBehaviour.Properties properties = createPropertiesWithKey(registryId, BlockBehaviour.Properties.of()
-                .noCollission()
-                .strength(0.5F, 2.5F)
-                .sound(SoundType.PINK_PETALS));
-        return BLOCKS.register(registryId, () -> new ButterflyOrigamiBlock(properties));
+        return BLOCKS.register(registryId, () -> new ButterflyOrigamiBlock(createButterflyOrigamiProperties(registryId)));
     }
 
     static {
@@ -231,15 +211,11 @@ public class BlockRegistry {
         for (int i = 0; i < ButterflyInfo.SPECIES.length; ++i) {
 
             String registryId = getBottledButterflyRegistryId(i);
-
-            // Glowing Butterflies act as a light source when they are in a bottle.
             DeferredHolder<Block, Block> newBlock;
             int butterflyIndex = i;
-            if (ButterflyInfo.MODEL_TYPES[i] == ButterflyModelType.GLOW) {
-                newBlock = BLOCKS.register(registryId, () -> new BottledButterflyBlock(GLOWING_BOTTLED_ENTITY_PROPERTIES, butterflyIndex));
-            } else {
-                newBlock = BLOCKS.register(registryId, () -> new BottledButterflyBlock(BOTTLED_ENTITY_PROPERTIES, butterflyIndex));
-            }
+            newBlock = BLOCKS.register(registryId, () ->
+                    new BottledButterflyBlock((createBottledEntityProperties(registryId, BottledButterflyBlock.NAME,
+                            ButterflyInfo.MODEL_TYPES[butterflyIndex] == ButterflyModelType.GLOW)), butterflyIndex));
 
             bottledButterflyBlocks.add(newBlock);
         }
@@ -249,8 +225,14 @@ public class BlockRegistry {
         // Bottled caterpillars.
         List<DeferredHolder<Block, Block>> bottledCaterpillarBlocks = new ArrayList<>();
         for (int i = 0; i < ButterflyInfo.SPECIES.length; ++i) {
+
+            String registryId = getBottledCaterpillarRegistryId(i);
             int butterflyIndex = i;
-            DeferredHolder<Block, Block> newBlock = BLOCKS.register(getBottledCaterpillarRegistryId(i), () -> new BottledCaterpillarBlock(BOTTLED_ENTITY_PROPERTIES, butterflyIndex));
+
+            DeferredHolder<Block, Block> newBlock = BLOCKS.register(registryId, () ->
+                    new BottledCaterpillarBlock((createBottledEntityProperties(registryId, BottledCaterpillarBlock.NAME,
+                            false)), butterflyIndex));
+
             bottledCaterpillarBlocks.add(newBlock);
         }
 

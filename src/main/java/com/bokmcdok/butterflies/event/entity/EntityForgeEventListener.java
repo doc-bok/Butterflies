@@ -72,7 +72,8 @@ public class EntityForgeEventListener {
      * @param entity The entity the cat wants to target.
      * @return TRUE if the entity is any butterfly except for a Forester.
      */
-    private static boolean isButterflyEdible(LivingEntity entity) {
+    private static boolean isButterflyEdible(LivingEntity entity,
+                                             ServerLevel level) {
         if (entity instanceof Butterfly butterfly) {
             return !butterfly.getData().hasTrait(ButterflyTrait.INEDIBLE);
         }
@@ -85,10 +86,11 @@ public class EntityForgeEventListener {
      * @param entity The entity the cat wants to target.
      * @return TRUE if the entity is any butterfly except for a Forester.
      */
-    private static boolean isButterflyAttackableByCat(LivingEntity entity) {
+    private static boolean isButterflyAttackableByCat(LivingEntity entity,
+                                                      ServerLevel level) {
         if (entity instanceof Butterfly butterfly) {
             return !butterfly.getData().hasTrait(ButterflyTrait.CATFRIEND) &&
-                    isButterflyEdible(entity);
+                    isButterflyEdible(entity, level);
         }
 
         return false;

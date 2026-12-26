@@ -105,7 +105,6 @@ public class ButterflyFeederBlock extends BaseEntityBlock {
      * @return The redstone level.
      */
     @Override
-    @SuppressWarnings("deprecation")
     public int getAnalogOutputSignal(@NotNull BlockState state,
                                      @NotNull Level level,
                                      @NotNull BlockPos position) {
@@ -129,7 +128,6 @@ public class ButterflyFeederBlock extends BaseEntityBlock {
      * @return Always true.
      */
     @Override
-    @SuppressWarnings("deprecation")
     public boolean hasAnalogOutputSignal(@NotNull BlockState state) {
         return true;
     }
@@ -143,7 +141,6 @@ public class ButterflyFeederBlock extends BaseEntityBlock {
      * @param isMoving True if the block is moving.
      */
     @Override
-    @SuppressWarnings("deprecation")
     public void onRemove(@NotNull BlockState blockState,
                          @NotNull Level level,
                          @NotNull BlockPos blockPos,
@@ -197,6 +194,8 @@ public class ButterflyFeederBlock extends BaseEntityBlock {
             }
         }
 
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return level.isClientSide
+                ? InteractionResult.SUCCESS.withoutItem()
+                : InteractionResult.SUCCESS_SERVER.withoutItem();
     }
 }

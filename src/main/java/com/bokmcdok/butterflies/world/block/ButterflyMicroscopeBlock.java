@@ -2,7 +2,6 @@ package com.bokmcdok.butterflies.world.block;
 
 import com.bokmcdok.butterflies.ButterfliesMod;
 import com.bokmcdok.butterflies.registries.BlockRegistry;
-import com.bokmcdok.butterflies.registries.MenuTypeRegistry;
 import com.bokmcdok.butterflies.world.inventory.ButterflyMicroscopeMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -106,7 +105,9 @@ public class ButterflyMicroscopeBlock extends Block {
             player.openMenu(state.getMenuProvider(level, position));
         }
 
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return level.isClientSide
+                ? InteractionResult.SUCCESS.withoutItem()
+                : InteractionResult.SUCCESS_SERVER.withoutItem();
     }
 
     /**

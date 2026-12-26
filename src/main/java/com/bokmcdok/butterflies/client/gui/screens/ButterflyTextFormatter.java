@@ -5,7 +5,6 @@ import com.bokmcdok.butterflies.butterfly_data.ButterflyHabitat;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyRegistry;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyType;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
@@ -77,10 +76,9 @@ public final class ButterflyTextFormatter {
         // Food
         Component food = Component.translatable("gui.butterflies.preferred_flower.unknown");
 
-        @SuppressWarnings("deprecation")
         Optional<Item> item = BuiltInRegistries.ITEM.getOptional(entry.foodItem());
         if (item.isPresent()) {
-            food = item.get().getDescription();
+            food = item.get().getName();
         }
 
         component.append("\n");

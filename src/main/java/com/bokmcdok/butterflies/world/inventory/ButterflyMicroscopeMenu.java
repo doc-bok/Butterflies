@@ -9,8 +9,8 @@ import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
-import net.minecraft.world.item.BookItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
@@ -67,7 +67,7 @@ public class ButterflyMicroscopeMenu extends AbstractContainerMenu {
 
         this.addSlot(new FilteredSlot(craftSlots, 0, 132, 17, (s) ->
                 s.getItem() instanceof ButterflyBookItem ||
-                s.getItem() instanceof BookItem));
+                s.is(Items.BOOK)));
 
         this.addSlot(new FilteredSlot(craftSlots, 1, 150, 17, (s) ->
                 s.getItem() instanceof ButterflyScrollItem));

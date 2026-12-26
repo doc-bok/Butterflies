@@ -105,13 +105,14 @@ public class ButterflyMicroscopeScreen extends AbstractContainerScreen<Butterfly
                             float unknown,
                             int mouseX,
                             int mouseY) {
-        guiGraphics.blit(ButterflyTextures.MICROSCOPE, leftPos + PANEL_X, topPos, 0, 0, this.imageWidth, this.imageHeight);
+
+        guiGraphics.blit(RenderType::guiTextured, ButterflyTextures.MICROSCOPE, leftPos + PANEL_X, topPos, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
 
         int scrollX = leftPos + SCROLL_X;
         int scrollY = topPos + SCROLL_Y;
 
         ResourceLocation scrollTexture = ButterflyTextures.SCROLL;
-        guiGraphics.blit(scrollTexture, scrollX, scrollY, 0, 0, SCROLL_SIZE, SCROLL_SIZE);
+        guiGraphics.blit(RenderType::guiTextured, scrollTexture, scrollX, scrollY, 0, 0, SCROLL_SIZE, SCROLL_SIZE, 256, 256);
 
         int cachedPageSize = Math.min(128 / font.lineHeight, this.cachedPageComponents.size());
         for (int line = 0; line < cachedPageSize; ++line) {

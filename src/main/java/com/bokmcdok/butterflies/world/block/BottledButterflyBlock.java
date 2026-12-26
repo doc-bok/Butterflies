@@ -1,21 +1,11 @@
 package com.bokmcdok.butterflies.world.block;
 
-import com.bokmcdok.butterflies.registries.BlockRegistry;
+import com.bokmcdok.butterflies.butterfly_data.ButterflyData;
+import com.bokmcdok.butterflies.butterfly_data.ButterflyRegistry;
 import com.bokmcdok.butterflies.world.entity.animal.Butterfly;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
-import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -23,7 +13,7 @@ import org.jetbrains.annotations.NotNull;
  */
 public class BottledButterflyBlock extends BottledEntityBlock<Butterfly> {
 
-    private static final String NAME = "block.butterflies.bottled_butterfly";
+    public static final String NAME = "block.butterflies.bottled_butterfly";
 
     /**
      * Create a butterfly block
@@ -31,17 +21,6 @@ public class BottledButterflyBlock extends BottledEntityBlock<Butterfly> {
     public BottledButterflyBlock(Properties properties,
                                  int butterflyIndex) {
         super(properties, butterflyIndex, Butterfly.class);
-    }
-
-    /**
-     * Overridden so we can use a single localization string for all instances.
-     * @return The description ID, which is a reference to the localization
-     *         string.
-     */
-    @NotNull
-    @Override
-    public String getDescriptionId() {
-        return NAME;
     }
 
     /**
