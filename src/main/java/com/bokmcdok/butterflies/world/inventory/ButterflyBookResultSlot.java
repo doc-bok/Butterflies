@@ -5,7 +5,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.event.ForgeEventFactory;
+import net.neoforged.neoforge.event.EventHooks;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -46,7 +46,6 @@ public class ButterflyBookResultSlot extends Slot {
      * @param player The player crafting the book.
      * @param itemStack The item stack to take.
      */
-    @SuppressWarnings("UnstableApiUsage")
     @Override
     public void onTake(@NotNull Player player,
                        @NotNull ItemStack itemStack) {
@@ -54,7 +53,7 @@ public class ButterflyBookResultSlot extends Slot {
 
         for (int i = 0; i < this.craftSlots.getContainerSize(); ++i) {
             this.craftSlots.removeItem(i, 1);
-            ForgeEventFactory.firePlayerCraftingEvent(player, itemStack, craftSlots);
+            EventHooks.firePlayerCraftingEvent(player, itemStack, craftSlots);
         }
     }
 }

@@ -17,7 +17,10 @@ import com.bokmcdok.butterflies.world.entity.decoration.ButterflyScroll;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.world.entity.EntityType;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;

@@ -1,7 +1,6 @@
 package com.bokmcdok.butterflies.event.entity;
 
 import com.bokmcdok.butterflies.ButterfliesMod;
-import com.bokmcdok.butterflies.butterfly_data.ButterflyTrait;
 import com.bokmcdok.butterflies.registries.ButterflyEntityTypeRegistry;
 import com.bokmcdok.butterflies.registries.EntityTypeRegistry;
 import com.bokmcdok.butterflies.registries.PeacemakerEntityTypeRegistry;
@@ -11,13 +10,12 @@ import com.bokmcdok.butterflies.world.entity.npc.PeacemakerVillager;
 import com.bokmcdok.butterflies.world.entity.npc.PeacemakerWanderingTrader;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.*;
-import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
-import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.event.entity.SpawnPlacementRegisterEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 /**
  * Holds event listeners for entities.
@@ -34,15 +32,15 @@ public class EntityModEventListener {
             event.put(ButterflyEntityTypeRegistry.BUTTERFLIES.get(i).get(), Butterfly.createAttributes(i).build());
         }
 
-        for (RegistryObject<EntityType<Caterpillar>> i : ButterflyEntityTypeRegistry.CATERPILLARS) {
+        for (DeferredHolder<EntityType<?>, EntityType<Caterpillar>> i : ButterflyEntityTypeRegistry.CATERPILLARS) {
             event.put(i.get(), Caterpillar.createAttributes().build());
         }
 
-        for (RegistryObject<EntityType<Chrysalis>> i : ButterflyEntityTypeRegistry.CHRYSALISES) {
+        for (DeferredHolder<EntityType<?>, EntityType<Chrysalis>> i : ButterflyEntityTypeRegistry.CHRYSALISES) {
             event.put(i.get(), Chrysalis.createAttributes().build());
         }
 
-        for (RegistryObject<EntityType<ButterflyEgg>> i : ButterflyEntityTypeRegistry.BUTTERFLY_EGGS) {
+        for (DeferredHolder<EntityType<?>, EntityType<ButterflyEgg>> i : ButterflyEntityTypeRegistry.BUTTERFLY_EGGS) {
             event.put(i.get(), ButterflyEgg.createAttributes().build());
         }
 
@@ -52,8 +50,8 @@ public class EntityModEventListener {
         event.put(PeacemakerEntityTypeRegistry.PEACEMAKER_EVOKER.get(), PeacemakerEvoker.createAttributes().build());
         event.put(PeacemakerEntityTypeRegistry.PEACEMAKER_ILLUSIONER.get(), PeacemakerIllusioner.createAttributes().build());
         event.put(PeacemakerEntityTypeRegistry.PEACEMAKER_PILLAGER.get(), PeacemakerPillager.createAttributes().build());
-        event.put(PeacemakerEntityTypeRegistry.PEACEMAKER_VILLAGER.get(), PeacemakerVillager.createAttributes().build());
         event.put(PeacemakerEntityTypeRegistry.PEACEMAKER_VINDICATOR.get(), PeacemakerVindicator.createAttributes().build());
+        event.put(PeacemakerEntityTypeRegistry.PEACEMAKER_VILLAGER.get(), PeacemakerVillager.createAttributes().build());
         event.put(PeacemakerEntityTypeRegistry.PEACEMAKER_WANDERING_TRADER.get(), PeacemakerWanderingTrader.createAttributes().build());
         event.put(PeacemakerEntityTypeRegistry.PEACEMAKER_WITCH.get(), PeacemakerWitch.createAttributes().build());
     }
@@ -64,7 +62,7 @@ public class EntityModEventListener {
      */
     @SubscribeEvent
     public static void onSpawnPlacementRegister(SpawnPlacementRegisterEvent event) {
-        for (RegistryObject<EntityType<Butterfly>> i : ButterflyEntityTypeRegistry.BUTTERFLIES) {
+        for (DeferredHolder<EntityType<?>, EntityType<Butterfly>> i : ButterflyEntityTypeRegistry.BUTTERFLIES) {
             event.register(i.get(),
                     SpawnPlacements.Type.NO_RESTRICTIONS,
                     Heightmap.Types.MOTION_BLOCKING,
@@ -72,7 +70,7 @@ public class EntityModEventListener {
                     SpawnPlacementRegisterEvent.Operation.AND);
         }
 
-        for (RegistryObject<EntityType<Caterpillar>> i : ButterflyEntityTypeRegistry.CATERPILLARS) {
+        for (DeferredHolder<EntityType<?>, EntityType<Caterpillar>> i : ButterflyEntityTypeRegistry.CATERPILLARS) {
             event.register(i.get(),
                     SpawnPlacements.Type.NO_RESTRICTIONS,
                     Heightmap.Types.MOTION_BLOCKING,
@@ -80,7 +78,7 @@ public class EntityModEventListener {
                     SpawnPlacementRegisterEvent.Operation.AND);
         }
 
-        for (RegistryObject<EntityType<Chrysalis>> i : ButterflyEntityTypeRegistry.CHRYSALISES) {
+        for (DeferredHolder<EntityType<?>, EntityType<Chrysalis>> i : ButterflyEntityTypeRegistry.CHRYSALISES) {
             event.register(i.get(),
                     SpawnPlacements.Type.NO_RESTRICTIONS,
                     Heightmap.Types.MOTION_BLOCKING,
@@ -88,7 +86,7 @@ public class EntityModEventListener {
                     SpawnPlacementRegisterEvent.Operation.AND);
         }
 
-        for (RegistryObject<EntityType<ButterflyEgg>> i : ButterflyEntityTypeRegistry.BUTTERFLY_EGGS) {
+        for (DeferredHolder<EntityType<?>, EntityType<ButterflyEgg>> i : ButterflyEntityTypeRegistry.BUTTERFLY_EGGS) {
             event.register(i.get(),
                     SpawnPlacements.Type.NO_RESTRICTIONS,
                     Heightmap.Types.MOTION_BLOCKING,
@@ -101,72 +99,5 @@ public class EntityModEventListener {
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Mob::checkMobSpawnRules,
                 SpawnPlacementRegisterEvent.Operation.AND);
-
-        event.register(PeacemakerEntityTypeRegistry.PEACEMAKER_BUTTERFLY.get(),
-                SpawnPlacements.Type.ON_GROUND,
-                Heightmap.Types.MOTION_BLOCKING,
-                Monster::checkMonsterSpawnRules,
-                SpawnPlacementRegisterEvent.Operation.AND);
-
-        event.register(PeacemakerEntityTypeRegistry.PEACEMAKER_COW.get(),
-                SpawnPlacements.Type.ON_GROUND,
-                Heightmap.Types.MOTION_BLOCKING,
-                Mob::checkMobSpawnRules,
-                SpawnPlacementRegisterEvent.Operation.AND);
-
-        event.register(PeacemakerEntityTypeRegistry.PEACEMAKER_EVOKER.get(),
-                SpawnPlacements.Type.ON_GROUND,
-                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                Mob::checkMobSpawnRules,
-                SpawnPlacementRegisterEvent.Operation.AND);
-
-        event.register(PeacemakerEntityTypeRegistry.PEACEMAKER_ILLUSIONER.get(),
-                SpawnPlacements.Type.ON_GROUND,
-                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                Mob::checkMobSpawnRules,
-                SpawnPlacementRegisterEvent.Operation.AND);
-
-        event.register(PeacemakerEntityTypeRegistry.PEACEMAKER_PILLAGER.get(),
-                SpawnPlacements.Type.ON_GROUND,
-                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                Mob::checkMobSpawnRules,
-                SpawnPlacementRegisterEvent.Operation.AND);
-
-        event.register(PeacemakerEntityTypeRegistry.PEACEMAKER_VILLAGER.get(),
-                SpawnPlacements.Type.ON_GROUND,
-                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                Mob::checkMobSpawnRules,
-                SpawnPlacementRegisterEvent.Operation.AND);
-
-        event.register(PeacemakerEntityTypeRegistry.PEACEMAKER_VINDICATOR.get(),
-                SpawnPlacements.Type.ON_GROUND,
-                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                Mob::checkMobSpawnRules,
-                SpawnPlacementRegisterEvent.Operation.AND);
-
-        event.register(PeacemakerEntityTypeRegistry.PEACEMAKER_WANDERING_TRADER.get(),
-                SpawnPlacements.Type.ON_GROUND,
-                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                Mob::checkMobSpawnRules,
-                SpawnPlacementRegisterEvent.Operation.AND);
-
-        event.register(PeacemakerEntityTypeRegistry.PEACEMAKER_WITCH.get(),
-                SpawnPlacements.Type.ON_GROUND,
-                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                Mob::checkMobSpawnRules,
-                SpawnPlacementRegisterEvent.Operation.AND);
-    }
-
-    /**
-     * Used to stop entities from attacking inedible butterflies.
-     * @param entity The entity the cat wants to target.
-     * @return TRUE if the entity is any butterfly except for a Forester.
-     */
-    private static boolean isButterflyEdible(LivingEntity entity) {
-        if (entity instanceof Butterfly butterfly) {
-            return !butterfly.getData().hasTrait(ButterflyTrait.INEDIBLE);
-        }
-
-        return false;
     }
 }

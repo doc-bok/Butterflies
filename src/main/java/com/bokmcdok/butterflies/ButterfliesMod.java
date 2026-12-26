@@ -6,8 +6,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModLoadingContext;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.List;
 
@@ -44,7 +43,7 @@ public final class ButterfliesMod {
      * Initialize and configure the mod.
      */
     public ButterfliesMod() {
-        registerRegistries(FMLJavaModLoadingContext.get().getModEventBus());
+        registerRegistries(ModLoadingContext.get().getActiveContainer().getEventBus());
         registerConfigs();
     }
 
