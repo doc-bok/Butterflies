@@ -21,6 +21,7 @@ import java.util.List;
 /**
  * Registers block states.
  */
+@SuppressWarnings("removal")
 public class ModBlockStateProvider extends BlockStateProvider {
 
     /**
@@ -61,7 +62,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
         registerFlowerBud(BlockRegistry.WITHER_ROSE_BUD);
 
         // Functional Blocks
+        simpleBlock(BlockRegistry.BUTTERFLY_FEEDER.get(), models().getExistingFile(BlockRegistry.BUTTERFLY_FEEDER.getId()));
         simpleBlockItem(BlockRegistry.BUTTERFLY_FEEDER.get(), models().getExistingFile(BlockRegistry.BUTTERFLY_FEEDER.getId()));
+
+        simpleBlock(BlockRegistry.BUTTERFLY_MICROSCOPE.get(), models().getExistingFile(BlockRegistry.BUTTERFLY_MICROSCOPE.getId()));
         simpleBlockItem(BlockRegistry.BUTTERFLY_MICROSCOPE.get(), models().getExistingFile(BlockRegistry.BUTTERFLY_MICROSCOPE.getId()));
 
         // Origami
@@ -137,7 +141,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
                                                 CropBlock block,
                                                 String textureName) {
         ConfiguredModel[] models = new ConfiguredModel[1];
-        int age = Math.min(state.getValue(((FlowerCropBlock) block).getAgeProperty()), 6);
+        int age = Math.min(state.getValue((block).getAgeProperty()), 6);
         if (age < 5 && textureName.contains("tulip")) {
             textureName = "tulip";
         }
