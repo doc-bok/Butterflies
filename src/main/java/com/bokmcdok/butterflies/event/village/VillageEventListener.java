@@ -1,5 +1,6 @@
 package com.bokmcdok.butterflies.event.village;
 
+import com.bokmcdok.butterflies.ButterfliesMod;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyRegistry;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyType;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyRarity;
@@ -24,24 +25,15 @@ import java.util.Objects;
 /**
  * Listens for events based around villagers.
  */
+@Mod.EventBusSubscriber(modid = ButterfliesMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class VillageEventListener {
-
-    /**
-     * Construction
-     * @param forgeEventBus The event bus to register with.
-     */
-    public VillageEventListener(IEventBus forgeEventBus) {
-        forgeEventBus.register(this);
-        forgeEventBus.addListener(this::onVillagerTrades);
-        forgeEventBus.addListener(this::onWandererTrades);
-    }
 
     /**
      * Used to add/modify trades to professions.
      * @param event The event information.
      */
     @SubscribeEvent
-    private void onVillagerTrades(VillagerTradesEvent event) {
+    public static void onVillagerTrades(VillagerTradesEvent event) {
         if (event.getType() == VillagerProfessionRegistry.LEPIDOPTERIST.get()) {
             Int2ObjectMap<List<VillagerTrades.ItemListing>> trades = event.getTrades();
 
@@ -114,7 +106,7 @@ public class VillageEventListener {
      * @param event The event information.
      */
     @SubscribeEvent
-    private void onWandererTrades(WandererTradesEvent event) {
+    public static void onWandererTrades(WandererTradesEvent event) {
         List<VillagerTrades.ItemListing> genericTrades = event.getGenericTrades();
 
         Collection<ButterflyData> butterflies = ButterflyRegistry.getButterflyDataCollection();
