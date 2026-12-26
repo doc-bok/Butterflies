@@ -1,5 +1,6 @@
 package com.bokmcdok.butterflies.world.block;
 
+import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.FrontAndTop;
@@ -16,42 +17,47 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
-import javax.annotation.Nullable;
+import java.util.Collections;
+import java.util.EnumMap;
+import java.util.Map;
 
 /**
  * A class to represent a placed butterfly origami block.
  */
 public class ButterflyOrigamiBlock extends Block {
 
-    // The block's facing property.
-    public static final EnumProperty<FrontAndTop> ORIENTATION;
+    // The block's orientation property.
+    public static final EnumProperty<FrontAndTop> ORIENTATION = BlockStateProperties.ORIENTATION;
 
     // The various shapes.
-    private final VoxelShape northAabb;
-    private final VoxelShape southAabb;
-    private final VoxelShape eastAabb;
-    private final VoxelShape westAabb;
-    private final VoxelShape upAabb;
-    private final VoxelShape downAabb;
+    private static final Map<Direction, VoxelShape> SHAPES = Collections.unmodifiableMap(
+            Util.make(new EnumMap<>(Direction.class), map -> {
+                        map.put(Direction.UP, Block.box(1.0, 0.0, 1.0, 15.0, 4.0, 15.0));
+                        map.put(Direction.DOWN, Block.box(1.0, 12.0, 1.0, 15.0, 16.0, 15.0));
+                        map.put(Direction.NORTH, Block.box(1.0, 1.0, 12.0, 15.0, 15.0, 16.0));
+                        map.put(Direction.SOUTH, Block.box(1.0, 1.0, 0.0, 15.0, 15.0, 4.0));
+                        map.put(Direction.EAST, Block.box(0.0, 1.0, 1.0, 4.0, 15.0, 15.0));
+                        map.put(Direction.WEST, Block.box(12.0, 1.0, 1.0, 16.0, 15.0, 15.0));
+                    }));
 
     /**
      * Construction
      */
-    public ButterflyOrigamiBlock(Properties properties) {
-        super(properties);
+    public ButterflyOrigamiBlock() {
+        super(Properties.of()
+                .ignitedByLava()
+                .noCollission()
+                .pushReaction(PushReaction.DESTROY)
+                .strength(0.5F, 2.5F)
+                .sound(SoundType.PINK_PETALS));
 
         this.registerDefaultState(this.defaultBlockState().setValue(ORIENTATION, FrontAndTop.NORTH_UP));
-
-        this.upAabb = Block.box(1.0, 0.0, 1.0, 15.0, 4.0, 15.0);
-        this.downAabb = Block.box(1.0, 12.0, 1.0, 15.0, 16.0, 15.0);
-        this.northAabb = Block.box(1.0, 1.0, 12.0, 15.0, 15.0, 16.0);
-        this.southAabb = Block.box(1.0, 1.0, 0.0, 15.0, 15.0, 4.0);
-        this.eastAabb = Block.box(0.0, 1.0, 1.0, 4.0, 15.0, 15.0);
-        this.westAabb = Block.box(12.0, 1.0, 1.0, 16.0, 15.0, 15.0);
     }
 
     /**
@@ -62,9 +68,10 @@ public class ButterflyOrigamiBlock extends Block {
      * @return TRUE if the block can survive, FALSE otherwise.
      */
     @Override
-    public boolean canSurvive(BlockState blockState,
-                              LevelReader levelReader,
-                              BlockPos pos) {
+    @SuppressWarnings("deprecation")
+    public boolean canSurvive(@NotNull BlockState blockState,
+                              @NotNull LevelReader levelReader,
+                              @NotNull BlockPos pos) {
         Direction direction = blockState.getValue(ORIENTATION).front();
         BlockPos blockPos = pos.relative(direction.getOpposite());
         return levelReader.getBlockState(blockPos).isFaceSturdy(levelReader, blockPos, direction);
@@ -85,75 +92,76 @@ public class ButterflyOrigamiBlock extends Block {
                                @NotNull BlockPos pos,
                                @NotNull CollisionContext collisionContext) {
         Direction direction = blockState.getValue(ORIENTATION).front();
-        return switch (direction) {
-            case NORTH -> this.northAabb;
-            case SOUTH -> this.southAabb;
-            case EAST -> this.eastAabb;
-            case WEST -> this.westAabb;
-            case DOWN -> this.downAabb;
-            default -> this.upAabb;
-        };
+        return SHAPES.get(direction);
     }
 
     /**
      * Get the default direction depending on where the player placed the origami.
-     * @param blockPlaceContext The context for the block place action.
+     * @param context The context for the block place action.
      * @return The new block state.
      */
     @Nullable
     @Override
-    public BlockState getStateForPlacement(BlockPlaceContext blockPlaceContext) {
-        FrontAndTop orientation;
-
-        Direction direction = blockPlaceContext.getClickedFace();
-        switch (direction) {
-            case NORTH -> orientation = FrontAndTop.NORTH_UP;
-            case SOUTH -> orientation = FrontAndTop.SOUTH_UP;
-            case EAST -> orientation = FrontAndTop.EAST_UP;
-            case WEST -> orientation = FrontAndTop.WEST_UP;
-
-            default -> {
-                Direction horizontalDirection = blockPlaceContext.getHorizontalDirection();
-                switch (horizontalDirection) {
-                    case EAST -> orientation = direction == Direction.UP ? FrontAndTop.UP_EAST : FrontAndTop.DOWN_EAST;
-                    case WEST -> orientation = direction == Direction.UP ? FrontAndTop.UP_WEST : FrontAndTop.DOWN_WEST;
-
-
-                    case SOUTH -> orientation = direction == Direction.UP ? FrontAndTop.UP_SOUTH : FrontAndTop.DOWN_SOUTH;
-
-                    default -> orientation = direction == Direction.UP ? FrontAndTop.UP_NORTH : FrontAndTop.DOWN_NORTH;
-                }
-            }
-        }
-        return defaultBlockState().setValue(ORIENTATION, orientation);
+    public BlockState getStateForPlacement(@NotNull BlockPlaceContext context) {
+        Direction face = context.getClickedFace();
+        Direction top = face.getAxis() == Direction.Axis.Y
+                ? context.getHorizontalDirection()
+                : Direction.UP;
+        return defaultBlockState().setValue(ORIENTATION, FrontAndTop.fromFrontAndTop(face, top));
     }
 
     /**
-     * Called whenever a block updates.
+     * Mirrors the block. Used by /clone.
      * @param state The current block state.
-     * @param level The level accessor.
-     * @param scheduledTickAccess Access to scheduled ticks.
-     * @param pos The block's position.
-     * @param direction The direction of the block.
-     * @param neighborPos The neighbor's position.
-     * @param neighborState The neighbor's state.
-     * @param random The random number generator.
+     * @param mirror The direction to mirror.
+     * @return An updated block state.
+     */
+    @NotNull
+    @Override
+    @SuppressWarnings("deprecation")
+    public BlockState mirror(@NotNull BlockState state,
+                             @NotNull Mirror mirror) {
+        return state.setValue(ORIENTATION, mirror.rotation().rotate(state.getValue(ORIENTATION)));
+    }
+
+    /**
+     * Rotates the block. Used by /clone.
+     * @param state The current block state.
+     * @param rotation The rotation to apply.
      * @return The updated block state.
      */
     @NotNull
     @Override
+    @SuppressWarnings("deprecation")
+    public BlockState rotate(@NotNull BlockState state,
+                             @NotNull Rotation rotation) {
+        return state.setValue(ORIENTATION, rotation.rotation().rotate(state.getValue(ORIENTATION)));
+    }
+
+    /**
+     * Called on a block update.
+     * @param state The current block state.
+     * @param direction The direction of the block update.
+     * @param otherBlockState The state of the block that caused the update.
+     * @param level The current level.
+     * @param thisPosition The current block position.
+     * @param otherPosition The position of the block that caused the update.
+     * @return The updated block state.
+     */
+    @NotNull
+    @Override
+    @SuppressWarnings("deprecation")
     public BlockState updateShape(@NotNull BlockState state,
-                                  @NotNull LevelReader level,
-                                  @NotNull ScheduledTickAccess scheduledTickAccess,
-                                  @NotNull BlockPos pos,
                                   @NotNull Direction direction,
-                                  @NotNull BlockPos neighborPos,
-                                  @NotNull BlockState neighborState,
-                                  @NotNull RandomSource random) {
-        return direction.getOpposite() ==
-                state.getValue(ORIENTATION).front() && !state.canSurvive(level, pos) ?
-                Blocks.AIR.defaultBlockState() :
-                super.updateShape(state, level, scheduledTickAccess, pos, direction, neighborPos, neighborState, random);
+                                  @NotNull BlockState otherBlockState,
+                                  @NotNull LevelAccessor level,
+                                  @NotNull BlockPos thisPosition,
+                                  @NotNull BlockPos otherPosition) {
+        if (direction.getOpposite() == state.getValue(ORIENTATION).front() && !state.canSurvive(level, thisPosition)) {
+            return Blocks.AIR.defaultBlockState();
+        }
+
+        return super.updateShape(state, direction, otherBlockState, level, thisPosition, otherPosition);
     }
 
     /**
@@ -163,9 +171,5 @@ public class ButterflyOrigamiBlock extends Block {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> blockStateBuilder) {
         blockStateBuilder.add(ORIENTATION);
-    }
-
-    static {
-        ORIENTATION = BlockStateProperties.ORIENTATION;
     }
 }

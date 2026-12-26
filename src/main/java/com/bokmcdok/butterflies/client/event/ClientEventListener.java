@@ -1,5 +1,6 @@
 package com.bokmcdok.butterflies.client.event;
 
+import com.bokmcdok.butterflies.ButterfliesMod;
 import com.bokmcdok.butterflies.client.model.*;
 import com.bokmcdok.butterflies.client.renderer.blockentity.ButterflyFeederEntityRenderer;
 import com.bokmcdok.butterflies.client.renderer.entity.*;
@@ -16,9 +17,8 @@ import com.bokmcdok.butterflies.world.entity.decoration.ButterflyScroll;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.world.entity.EntityType;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.NotNull;
@@ -28,25 +28,15 @@ import java.util.List;
 /**
  * Listens for client only events.
  */
-@OnlyIn(Dist.CLIENT)
+@EventBusSubscriber(modid = ButterfliesMod.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class ClientEventListener {
-
-    /**
-     * Construction
-     * @param modEventBus The event bus to register with.
-     */
-    public ClientEventListener(IEventBus modEventBus) {
-        modEventBus.register(this);
-        modEventBus.addListener(this::onRegisterLayerDefinitions);
-        modEventBus.addListener(this::onRegisterRenderers);
-    }
 
     /**
      * Registers models to be used for rendering
      * @param event The event information
      */
     @SubscribeEvent
-    private void onRegisterLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+    public static void onRegisterLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(ButterflyModel.LAYER_LOCATION, ButterflyModel::createBodyLayer);
         event.registerLayerDefinition(ButterflyModel.DETAILED_LAYER_LOCATION, ButterflyModel::createDetailedBodyLayer);
         event.registerLayerDefinition(CaterpillarModel.LAYER_LOCATION, CaterpillarModel::createBodyLayer);
@@ -64,7 +54,7 @@ public class ClientEventListener {
      * @param event The event information
      */
     @SubscribeEvent
-    private void onRegisterRenderers(final EntityRenderersEvent.RegisterRenderers event)
+    public static void onRegisterRenderers(final EntityRenderersEvent.RegisterRenderers event)
     {
         // Register the butterfly renderers.
         List<DeferredHolder<EntityType<?>, EntityType<Butterfly>>> butterflies = ButterflyEntityTypeRegistry.BUTTERFLIES;

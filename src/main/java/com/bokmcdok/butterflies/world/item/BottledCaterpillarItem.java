@@ -112,39 +112,6 @@ public class BottledCaterpillarItem extends BlockItem {
     }
 
     /**
-     * Placing the item will create an in-world bottle with a butterfly inside.
-     * @param context The context in which the block is being placed.
-     * @return The interaction result.
-     */
-    @Override
-    @NotNull
-    public InteractionResult place(@NotNull BlockPlaceContext context) {
-
-        InteractionResult result = super.place(context);
-        if (result == InteractionResult.SUCCESS) {
-
-            Level level = context.getLevel();
-            if (level instanceof ServerLevel serverLevel) {
-
-                ButterflyData data = ButterflyRegistry.getEntry(this.butterflyIndex);
-                if (data != null) {
-                    ResourceLocation entity = data.getCaterpillarEntity();
-
-                    BlockPos position = context.getClickedPos();
-                    Caterpillar.spawn(
-                            serverLevel,
-                            entity,
-                            position,
-                            Direction.DOWN,
-                            true);
-                }
-            }
-        }
-
-        return result;
-    }
-
-    /**
      * Right-clicking with a full bottle will release the caterpillar.
      * @param level The current level.
      * @param player The player holding the net.

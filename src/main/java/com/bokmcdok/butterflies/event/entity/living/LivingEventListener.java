@@ -5,30 +5,22 @@ import com.bokmcdok.butterflies.world.entity.animal.Butterfly;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.level.Level;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.bus.api.SubscribeEvent;
 
 /**
  * Listens for events involving living entities.
  */
+@EventBusSubscriber(modid = ButterfliesMod.MOD_ID, bus = EventBusSubscriber.Bus.GAME)
 public class LivingEventListener {
-
-    /**
-     * Construction
-     *
-     * @param forgeEventBus The event bus to register with.
-     */
-    public LivingEventListener(IEventBus forgeEventBus) {
-        forgeEventBus.register(this);
-    }
 
     /**
      * Fired when a living entity dies.
      * @param event The event data.
      */
     @SubscribeEvent
-    private void onLivingDeath(LivingDeathEvent event) {
+    public static void onLivingDeath(LivingDeathEvent event) {
         Level level = event.getEntity().level();
 
         // Only do this on the server.

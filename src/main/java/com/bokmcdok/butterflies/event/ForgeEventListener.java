@@ -8,32 +8,24 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.TagsUpdatedEvent;
+import net.neoforged.bus.api.SubscribeEvent;
 
 import java.util.ArrayList;
 
 /**
  * Listens for generic events on the Forge Bus.
  */
+@EventBusSubscriber(modid = ButterfliesMod.MOD_ID, bus = EventBusSubscriber.Bus.GAME)
 public class ForgeEventListener {
-
-    /**
-     * Construction
-     * @param forgeEventBus The event bus to register with.
-     */
-    public ForgeEventListener(IEventBus forgeEventBus) {
-
-        forgeEventBus.register(this);
-    }
 
     /**
      * Add the lepidopterist's buildings to villages.
      * @param event The event we respond to in order to add the villages.
      */
     @SubscribeEvent
-    private void onTagsUpdated(TagsUpdatedEvent event)
+    public static void onTagsUpdated(TagsUpdatedEvent event)
     {
         if(event.getUpdateCause() == TagsUpdatedEvent.UpdateCause.SERVER_DATA_LOAD) {
 

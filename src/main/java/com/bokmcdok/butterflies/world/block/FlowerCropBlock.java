@@ -1,11 +1,11 @@
 package com.bokmcdok.butterflies.world.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -14,13 +14,18 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.stream.IntStream;
+
 /**
  * Represents a crop that grows into a flower.
  */
 public class FlowerCropBlock extends CropBlock {
 
     // The shape of the flower.
-    private static final VoxelShape[] SHAPE_BY_AGE;
+    //private static final VoxelShape[] SHAPE_BY_AGE;
+    private static final VoxelShape[] SHAPE_BY_AGE = IntStream.rangeClosed(0, MAX_AGE)
+            .mapToObj(age -> Block.box(5.0, 0.0, 5.0, 11.0, Math.min(2.0 + age * 2.0, 10.0), 11.0))
+            .toArray(VoxelShape[]::new);
 
     // The flower block the crop will grow into.
     private final Block flowerBlock;
@@ -87,24 +92,11 @@ public class FlowerCropBlock extends CropBlock {
     @NotNull
     @Override
     public BlockState getStateForAge(int age) {
-        return age == MAX_AGE ? this.flowerBlock.defaultBlockState() : super.getStateForAge(age);
-    }
-
-    @Override
-    public boolean canSurvive(@NotNull BlockState blockState,
-                              @NotNull LevelReader levelReader,
-                              @NotNull BlockPos blockPos) {
-
-        if (!levelReader.getBlockState(blockPos).isAir() ||
-                !levelReader.getBlockState(blockPos.below()).is(Blocks.GRASS_BLOCK)) {
-            return false;
-        }
-
-        return super.canSurvive(blockState, levelReader, blockPos);
+        return age == getMaxAge() ? this.flowerBlock.defaultBlockState() : super.getStateForAge(age);
     }
 
     /**
-     * FLower buds can be placed on grass blocks.
+     * Flower buds can be placed on any dirt block (grass, dirt, podzol, etc.).
      * @param blockState The block state.
      * @param blockGetter The block getter.
      * @param blockPos The block position.
@@ -114,20 +106,6 @@ public class FlowerCropBlock extends CropBlock {
     protected boolean mayPlaceOn(BlockState blockState,
                                  @NotNull BlockGetter blockGetter,
                                  @NotNull BlockPos blockPos) {
-        return blockState.is(Blocks.GRASS_BLOCK);
-    }
-
-    // Defines the shape of the crop for each age.
-    static {
-        SHAPE_BY_AGE = new VoxelShape[] {
-                Block.box(5.0, 0.0, 5.0, 11.0, 2.0, 11.0),
-                Block.box(5.0, 0.0, 5.0, 11.0, 4.0, 11.0),
-                Block.box(5.0, 0.0, 5.0, 11.0, 6.0, 11.0),
-                Block.box(5.0, 0.0, 5.0, 11.0, 8.0, 11.0),
-                Block.box(5.0, 0.0, 5.0, 11.0, 10.0, 11.0),
-                Block.box(5.0, 0.0, 5.0, 11.0, 10.0, 11.0),
-                Block.box(5.0, 0.0, 5.0, 11.0, 10.0, 11.0),
-                Block.box(5.0, 0.0, 5.0, 11.0, 10.0, 11.0)
-        };
+        return blockState.is(BlockTags.DIRT);
     }
 }

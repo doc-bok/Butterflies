@@ -12,6 +12,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
@@ -50,7 +51,7 @@ public class ButterflyFeederBlock extends BaseEntityBlock {
     private static final MapCodec<ButterflyFeederBlock> CODEC =
             simpleCodec((x) -> new ButterflyFeederBlock());
 
-    //  The bottle's "model".
+    //  The feeder's "model".
     private static final VoxelShape SHAPE = Shapes.or(
             Block.box(14.0,  0.0,  0.0, 16.0, 12.0,  2.0),
             Block.box(14.0,  0.0, 14.0, 16.0, 12.0, 16.0),
@@ -97,6 +98,21 @@ public class ButterflyFeederBlock extends BaseEntityBlock {
     }
 
     /**
+     * Get the redstone output level for the block.
+     * @param state The current block state.
+     * @param level The current level.
+     * @param position The block's position.
+     * @return The redstone level.
+     */
+    @Override
+    @SuppressWarnings("deprecation")
+    public int getAnalogOutputSignal(@NotNull BlockState state,
+                                     @NotNull Level level,
+                                     @NotNull BlockPos position) {
+        return AbstractContainerMenu.getRedstoneSignalFromBlockEntity(level.getBlockEntity(position));
+    }
+
+    /**
      * Tell this block to render as a normal block.
      * @param blockState The current block state.
      * @return Always MODEL.
@@ -108,19 +124,31 @@ public class ButterflyFeederBlock extends BaseEntityBlock {
     }
 
     /**
+     * Tells the game that this block outputs a redstone signal.
+     * @param state The current blockstate.
+     * @return Always true.
+     */
+    @Override
+    @SuppressWarnings("deprecation")
+    public boolean hasAnalogOutputSignal(@NotNull BlockState state) {
+        return true;
+    }
+
+    /**
      * Drop the container's items when it is destroyed.
      * @param blockState The current block state.
      * @param level The current level.
      * @param blockPos The block's position.
      * @param newBlockState The new block state.
-     * @param unknown Unknown flag.
+     * @param isMoving True if the block is moving.
      */
     @Override
-    public void onRemove(BlockState blockState,
+    @SuppressWarnings("deprecation")
+    public void onRemove(@NotNull BlockState blockState,
                          @NotNull Level level,
                          @NotNull BlockPos blockPos,
-                         BlockState newBlockState,
-                         boolean unknown) {
+                         @NotNull BlockState newBlockState,
+                         boolean isMoving) {
         if (!blockState.is(newBlockState.getBlock())) {
             BlockEntity blockEntity = level.getBlockEntity(blockPos);
             if (blockEntity instanceof Container) {
@@ -128,7 +156,7 @@ public class ButterflyFeederBlock extends BaseEntityBlock {
                 level.updateNeighbourForOutputSignal(blockPos, this);
             }
 
-            super.onRemove(blockState, level, blockPos, newBlockState, unknown);
+            super.onRemove(blockState, level, blockPos, newBlockState, isMoving);
         }
     }
 
@@ -149,7 +177,7 @@ public class ButterflyFeederBlock extends BaseEntityBlock {
      * Open the menu when the block is interacted with.
      * @param state The block's state.
      * @param level The current level.
-     * @param pos The block's position.
+     * @param position The block's position.
      * @param player The player using the block.
      * @param hitResult The result of the collision detection.
      * @return The result of the interaction (usually consumed).
@@ -158,18 +186,17 @@ public class ButterflyFeederBlock extends BaseEntityBlock {
     @Override
     public InteractionResult useWithoutItem(@NotNull BlockState state,
                                             Level level,
-                                            @NotNull BlockPos pos,
+                                            @NotNull BlockPos position,
                                             @NotNull Player player,
                                             @NotNull BlockHitResult hitResult) {
-        if (level.isClientSide) {
-            return InteractionResult.SUCCESS;
-        } else {
-            BlockEntity blockEntity = level.getBlockEntity(pos);
+
+        if (!level.isClientSide) {
+            BlockEntity blockEntity = level.getBlockEntity(position);
             if (blockEntity instanceof ButterflyFeederEntity feederEntity) {
                 player.openMenu(feederEntity);
             }
-
-            return InteractionResult.CONSUME;
         }
+
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 }

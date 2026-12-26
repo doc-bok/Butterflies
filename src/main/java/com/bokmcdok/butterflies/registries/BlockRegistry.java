@@ -3,7 +3,6 @@ package com.bokmcdok.butterflies.registries;
 import com.bokmcdok.butterflies.ButterfliesMod;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyInfo;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyModelType;
-import com.bokmcdok.butterflies.butterfly_data.ButterflyTrait;
 import com.bokmcdok.butterflies.world.block.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -21,7 +20,6 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -82,7 +80,27 @@ public class BlockRegistry {
             "butterfly_origami_white",
             "butterfly_origami_yellow"
     };
+    // The base properties for bottled butterflies.
+    private static final BlockBehaviour.Properties BOTTLED_ENTITY_PROPERTIES =
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS)
+                    .isRedstoneConductor(BlockRegistry::alwaysFalse)
+                    .isSuffocating(BlockRegistry::alwaysFalse)
+                    .isValidSpawn(BlockRegistry::alwaysFalse)
+                    .isViewBlocking(BlockRegistry::alwaysFalse)
+                    .noOcclusion()
+                    .sound(SoundType.GLASS)
+                    .strength(0.3F);
 
+    private static final BlockBehaviour.Properties GLOWING_BOTTLED_ENTITY_PROPERTIES =
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS)
+                    .isRedstoneConductor(BlockRegistry::alwaysFalse)
+                    .isSuffocating(BlockRegistry::alwaysFalse)
+                    .isValidSpawn(BlockRegistry::alwaysFalse)
+                    .isViewBlocking(BlockRegistry::alwaysFalse)
+                    .noOcclusion()
+                    .sound(SoundType.GLASS)
+                    .strength(0.3F)
+                    .lightLevel((blockstate) -> 15);
     /**
      * Helper method for the "never" attribute. Used in block properties during
      * block construction.
@@ -216,7 +234,13 @@ public class BlockRegistry {
 
             // Glowing Butterflies act as a light source when they are in a bottle.
             DeferredHolder<Block, Block> newBlock;
-            newBlock = registerBottledButterfly(i, ButterflyInfo.MODEL_TYPES[i] == ButterflyModelType.GLOW);
+            int butterflyIndex = i;
+            if (ButterflyInfo.MODEL_TYPES[i] == ButterflyModelType.GLOW) {
+                newBlock = BLOCKS.register(registryId, () -> new BottledButterflyBlock(GLOWING_BOTTLED_ENTITY_PROPERTIES, butterflyIndex));
+            } else {
+                newBlock = BLOCKS.register(registryId, () -> new BottledButterflyBlock(BOTTLED_ENTITY_PROPERTIES, butterflyIndex));
+            }
+
             bottledButterflyBlocks.add(newBlock);
         }
 
@@ -225,7 +249,9 @@ public class BlockRegistry {
         // Bottled caterpillars.
         List<DeferredHolder<Block, Block>> bottledCaterpillarBlocks = new ArrayList<>();
         for (int i = 0; i < ButterflyInfo.SPECIES.length; ++i) {
-            bottledCaterpillarBlocks.add(registerBottledCaterpillar(i));
+            int butterflyIndex = i;
+            DeferredHolder<Block, Block> newBlock = BLOCKS.register(getBottledCaterpillarRegistryId(i), () -> new BottledCaterpillarBlock(BOTTLED_ENTITY_PROPERTIES, butterflyIndex));
+            bottledCaterpillarBlocks.add(newBlock);
         }
 
         BOTTLED_CATERPILLAR_BLOCKS = Collections.unmodifiableList(bottledCaterpillarBlocks);
