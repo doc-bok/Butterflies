@@ -166,7 +166,7 @@ public class ButterflyFeederBlock extends BaseEntityBlock {
      * Open the menu when the block is interacted with.
      * @param state The block's state.
      * @param level The current level.
-     * @param pos The block's position.
+     * @param position The block's position.
      * @param player The player using the block.
      * @param hitResult The result of the collision detection.
      * @return The result of the interaction (usually consumed).
@@ -175,12 +175,12 @@ public class ButterflyFeederBlock extends BaseEntityBlock {
     @Override
     public InteractionResult useWithoutItem(@NotNull BlockState state,
                                             Level level,
-                                            @NotNull BlockPos pos,
+                                            @NotNull BlockPos position,
                                             @NotNull Player player,
                                             @NotNull BlockHitResult hitResult) {
 
         if (!level.isClientSide) {
-            BlockEntity blockEntity = level.getBlockEntity(blockPos);
+            BlockEntity blockEntity = level.getBlockEntity(position);
             if (blockEntity instanceof ButterflyFeederEntity feederEntity) {
                 player.openMenu(feederEntity);
             }

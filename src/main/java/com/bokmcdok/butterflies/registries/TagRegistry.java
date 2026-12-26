@@ -22,7 +22,7 @@ public class TagRegistry {
                 ResourceLocation.fromNamespaceAndPath(ButterfliesMod.MOD_ID, "banner_pattern_butterfly"));
 
         BUTTERFLY_FOOD = TagKey.create(Registries.ITEM,
-                new ResourceLocation(ButterfliesMod.MOD_ID, "butterfly_food"));
+                ResourceLocation.fromNamespaceAndPath(ButterfliesMod.MOD_ID, "butterfly_food"));
 
         FIREPROOF_BUTTERFLY_NETS = TagKey.create(Registries.ITEM,
                 ResourceLocation.fromNamespaceAndPath(ButterfliesMod.MOD_ID, "fireproof_butterfly_nets"));

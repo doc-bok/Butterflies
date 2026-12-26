@@ -6,13 +6,13 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 
 /**
  * Listens for events on starting a server.
  */
-@Mod.EventBusSubscriber(modid = ButterfliesMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+@EventBusSubscriber(modid = ButterfliesMod.MOD_ID, bus = EventBusSubscriber.Bus.GAME)
 public class ServerEventListener {
 
     /**
@@ -25,11 +25,7 @@ public class ServerEventListener {
         // Get the resource manager.
         MinecraftServer server = event.getServer();
         ResourceManager resourceManager;
-        if (server == null) {
-            resourceManager = Minecraft.getInstance().getResourceManager();
-        } else {
-            resourceManager = server.getResourceManager();
-        }
+        resourceManager = server.getResourceManager();
 
         ButterflyDataLoader.load(resourceManager);
     }

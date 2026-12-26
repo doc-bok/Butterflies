@@ -10,12 +10,11 @@ import com.bokmcdok.butterflies.world.entity.monster.*;
 import com.bokmcdok.butterflies.world.entity.npc.PeacemakerVillager;
 import com.bokmcdok.butterflies.world.entity.npc.PeacemakerWanderingTrader;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.*;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -23,7 +22,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 /**
  * Holds event listeners for entities.
  */
-@Mod.EventBusSubscriber(modid = ButterfliesMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = ButterfliesMod.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
 public class EntityModEventListener {
 
     /**
@@ -64,7 +63,7 @@ public class EntityModEventListener {
      * @param event The event information
      */
     @SubscribeEvent
-    public static void onSpawnPlacementRegister(SpawnPlacementRegisterEvent event) {
+    public static void onSpawnPlacementRegister(RegisterSpawnPlacementsEvent event) {
         for (DeferredHolder<EntityType<?>, EntityType<Butterfly>> i : ButterflyEntityTypeRegistry.BUTTERFLIES) {
             event.register(i.get(),
                     SpawnPlacementTypes.NO_RESTRICTIONS,

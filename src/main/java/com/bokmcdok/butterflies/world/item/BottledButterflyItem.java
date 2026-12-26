@@ -9,10 +9,8 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.NotNull;
 
@@ -59,9 +57,10 @@ public class BottledButterflyItem extends BlockItem implements ButterflyContaine
                                 @NotNull Item.TooltipContext context,
                                 @NotNull List<Component> tooltipComponents,
                                 @NotNull TooltipFlag tooltipFlag) {
-        appendButterflyNameToHoverText(components);
-        components.add(helperTooltip("tooltip.butterflies.release_butterfly"));
-        super.appendHoverText(stack, level, components, tooltipFlag);
+
+        appendButterflyNameToHoverText(tooltipComponents);
+        tooltipComponents.add(helperTooltip("tooltip.butterflies.release_butterfly"));
+        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
     }
 
     /**

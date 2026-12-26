@@ -1,6 +1,5 @@
 package com.bokmcdok.butterflies.world.inventory;
 
-import com.bokmcdok.butterflies.registries.DataComponentRegistry;
 import com.bokmcdok.butterflies.registries.ItemRegistry;
 import com.bokmcdok.butterflies.registries.MenuTypeRegistry;
 import com.bokmcdok.butterflies.world.block.ButterflyMicroscopeBlock;
@@ -14,9 +13,6 @@ import net.minecraft.world.item.BookItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class ButterflyMicroscopeMenu extends AbstractContainerMenu {
 
@@ -35,10 +31,10 @@ public class ButterflyMicroscopeMenu extends AbstractContainerMenu {
     private static final int NO_SCROLL = -1;
 
     // The crafting slot container.
-    private final CraftingContainer craftingContainer;
+    private final CraftingContainer craftSlots;
 
     // The result slot container.
-    private final ResultContainer resultContainer;
+    private final ResultContainer resultSlots;
 
     // The container the menu is interfacing with.
     private final ContainerLevelAccess containerLevelAccess;
@@ -64,8 +60,8 @@ public class ButterflyMicroscopeMenu extends AbstractContainerMenu {
                                    ContainerLevelAccess container) {
         super(MenuTypeRegistry.BUTTERFLY_MICROSCOPE_MENU.get(), containerId);
 
-        this.craftingContainer = new TransientCraftingContainer(this, 2, 1);
-        this.resultContainer = new ResultContainer();
+        this.craftSlots = new TransientCraftingContainer(this, 2, 1);
+        this.resultSlots = new ResultContainer();
         this.containerLevelAccess = container;
         this.addSlot(new ButterflyBookResultSlot(this.craftSlots, this.resultSlots, 0, 204, 17));
 
@@ -180,7 +176,7 @@ public class ButterflyMicroscopeMenu extends AbstractContainerMenu {
     public void removed(@NotNull Player player) {
         super.removed(player);
         this.containerLevelAccess.execute((level, blockPos) ->
-                this.clearContainer(player, this.craftingContainer));
+                this.clearContainer(player, this.craftSlots));
     }
 
     /**
@@ -190,7 +186,7 @@ public class ButterflyMicroscopeMenu extends AbstractContainerMenu {
     @Override
     public void slotsChanged(@NotNull Container container) {
         this.containerLevelAccess.execute((level, blockPos) ->
-                onCraftingGridSlotChanged(level, this.craftingContainer, this.resultContainer));
+                onCraftingGridSlotChanged(level));
     }
 
     /**
@@ -214,11 +210,7 @@ public class ButterflyMicroscopeMenu extends AbstractContainerMenu {
      */
     private void onCraftingGridSlotChanged(Level level) {
         if (!level.isClientSide) {
-            ServerPlayer serverPlayer = (ServerPlayer)player;
-            ItemStack result = computeResult();
-            this.resultSlots.setItem(0, result);
-            this.setRemoteSlot(0, result);
-            serverPlayer.connection.send(new ClientboundContainerSetSlotPacket(this.containerId, this.incrementStateId(), 0, result));
+            this.resultSlots.setItem(0, computeResult());
         }
     }
 
