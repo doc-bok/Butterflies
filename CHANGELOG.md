@@ -1,5 +1,9 @@
 ## Changelog
 
+### 7.13.3 (2026/12/26)
+ - Butterfly Origami now gets dropped on a piston push.
+ - Butterfly Origami can be set alight by lava.
+
 ### 7.13.2 (2026/12/25)
  - Butterfly Feeders will no longer accept non-food items from hoppers.
  - Butterfly Feeders now emit redstone signals.
