@@ -5,6 +5,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.event.ForgeEventFactory;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -42,19 +43,18 @@ public class ButterflyBookResultSlot extends Slot {
 
     /**
      * Remove ingredients when a new book is crafted.
-     * @param player The player crafting the boot.
+     * @param player The player crafting the book.
      * @param itemStack The item stack to take.
      */
+    @SuppressWarnings("UnstableApiUsage")
     @Override
     public void onTake(@NotNull Player player,
                        @NotNull ItemStack itemStack) {
         this.checkTakeAchievements(itemStack);
 
-        for (int i = 0; i < craftSlots.getContainerSize(); ++i) {
-            ItemStack craftItem = this.craftSlots.getItem(i);
-            if (!craftItem.isEmpty()) {
-                this.craftSlots.removeItem(i, 1);
-            }
+        for (int i = 0; i < this.craftSlots.getContainerSize(); ++i) {
+            this.craftSlots.removeItem(i, 1);
+            ForgeEventFactory.firePlayerCraftingEvent(player, itemStack, craftSlots);
         }
     }
 }

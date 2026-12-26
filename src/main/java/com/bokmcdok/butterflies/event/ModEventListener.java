@@ -1,10 +1,12 @@
 package com.bokmcdok.butterflies.event;
 
+import com.bokmcdok.butterflies.ButterfliesMod;
 import com.bokmcdok.butterflies.registries.CreativeTabRegistry;
 import com.bokmcdok.butterflies.registries.ItemRegistry;
 import com.bokmcdok.butterflies.registries.SpawnEggRegistry;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
-import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Objects;
@@ -12,22 +14,15 @@ import java.util.Objects;
 /**
  * Handles creative tab content building for Butterflies Mod
  */
+@Mod.EventBusSubscriber(modid = ButterfliesMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ModEventListener {
-
-    /**
-     * Construction
-     * @param modEventBus The event bus to register with.
-     */
-    public ModEventListener(@NotNull IEventBus modEventBus) {
-        modEventBus.register(this);
-        modEventBus.addListener(this::onBuildCreativeModeTabContents);
-    }
 
     /**
      * Registers items with the relevant creative tab
      * @param event The event information
      */
-    public void onBuildCreativeModeTabContents(@NotNull BuildCreativeModeTabContentsEvent event) {
+    @SubscribeEvent
+    public static void onBuildCreativeModeTabContents(@NotNull BuildCreativeModeTabContentsEvent event) {
 
         if (!Objects.equals(event.getTabKey(), CreativeTabRegistry.BUTTERFLY_CREATIVE_TAB.getKey())) {
             return;
