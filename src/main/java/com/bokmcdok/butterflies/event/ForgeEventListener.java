@@ -1,5 +1,6 @@
 package com.bokmcdok.butterflies.event;
 
+import com.bokmcdok.butterflies.ButterfliesMod;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
@@ -7,7 +8,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraftforge.event.TagsUpdatedEvent;
-import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import java.util.ArrayList;
 import java.util.Objects;
@@ -15,23 +17,15 @@ import java.util.Objects;
 /**
  * Listens for generic events on the Forge Bus.
  */
+@Mod.EventBusSubscriber(modid = ButterfliesMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class ForgeEventListener {
-
-    /**
-     * Construction
-     * @param forgeEventBus The event bus to register with.
-     */
-    public ForgeEventListener(IEventBus forgeEventBus) {
-
-        forgeEventBus.register(this);
-        forgeEventBus.addListener(this::onTagsUpdated);
-    }
 
     /**
      * Add the lepidopterist's buildings to villages.
      * @param event The event we respond to in order to add the villages.
      */
-    private void onTagsUpdated(TagsUpdatedEvent event)
+    @SubscribeEvent
+    public static void onTagsUpdated(TagsUpdatedEvent event)
     {
         if(event.getUpdateCause() == TagsUpdatedEvent.UpdateCause.SERVER_DATA_LOAD) {
 

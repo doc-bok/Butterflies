@@ -6,28 +6,22 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 /**
  * Listens for events involving living entities.
  */
+@SuppressWarnings("removal")
+@Mod.EventBusSubscriber(modid = ButterfliesMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class LivingEventListener {
-
-    /**
-     * Construction
-     *
-     * @param forgeEventBus The event bus to register with.
-     */
-    public LivingEventListener(IEventBus forgeEventBus) {
-        forgeEventBus.register(this);
-        forgeEventBus.addListener(this::onLivingDeath);
-    }
 
     /**
      * Fired when a living entity dies.
      * @param event The event data.
      */
-    private void onLivingDeath(LivingDeathEvent event) {
+    @SubscribeEvent
+    public static void onLivingDeath(LivingDeathEvent event) {
         Level level = event.getEntity().getLevel();
 
         // Only do this on the server.

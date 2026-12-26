@@ -2,12 +2,13 @@ package com.bokmcdok.butterflies.world.item;
 
 import com.bokmcdok.butterflies.butterfly_data.ButterflyData;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyRegistry;
-import com.bokmcdok.butterflies.world.CompoundTagId;
 import com.bokmcdok.butterflies.world.entity.animal.Butterfly;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.*;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -33,13 +34,11 @@ public interface ButterflyContainerItem {
 
     /**
      * Adds some helper text that tells us what butterfly is in the net (if any).
-     * @param stack The item stack.
      * @param components The current text components.
      */
-    default void appendButterflyNameToHoverText(@NotNull ItemStack stack,
-                                                @NotNull List<Component> components) {
+    default void appendButterflyNameToHoverText(@NotNull List<Component> components) {
         String translatable = "item.butterflies.empty";
-        ResourceLocation entity = getContainedButterflyEntityId(stack);
+        ResourceLocation entity = getContainedButterflyEntityId();
 
         if (entity != null) {
             translatable = "entity." + entity.toString().replace(':', '.');
@@ -54,30 +53,16 @@ public interface ButterflyContainerItem {
 
     /**
      * Helper method to get the entity from an item stack
-     * @param stack The item stack.
      * @return The entity held in this item, if any.
      */
-    default ResourceLocation getContainedButterflyEntityId(ItemStack stack) {
-        ResourceLocation entity = null;
+    default ResourceLocation getContainedButterflyEntityId() {
 
-        //  TODO: Compound tags are checked for backwards compatibility. This
-        //        code should be removed in a future version.
-        if (stack != null) {
-            CompoundTag tag = stack.getOrCreateTag();
-            if (tag.contains(CompoundTagId.ENTITY_ID)) {
-                String entityId = tag.getString(CompoundTagId.ENTITY_ID);
-                entity = new ResourceLocation(entityId);
-            }
+        ButterflyData data = ButterflyRegistry.getEntry(getButterflyIndex());
+        if (data != null) {
+            return data.getButterflyEntity();
         }
 
-        if (entity == null) {
-            ButterflyData data = ButterflyRegistry.getEntry(getButterflyIndex());
-            if (data != null) {
-                entity = data.getButterflyEntity();
-            }
-        }
-
-        return entity;
+        return null;
     }
 
     /**
@@ -104,7 +89,7 @@ public interface ButterflyContainerItem {
                                                                 @NotNull InteractionHand hand,
                                                                 Item itemLeftInHand) {
         ItemStack stack = player.getItemInHand(hand);
-        ResourceLocation entityId = getContainedButterflyEntityId(stack);
+        ResourceLocation entityId = getContainedButterflyEntityId();
 
         if (entityId == null) {
             return InteractionResultHolder.pass(stack);

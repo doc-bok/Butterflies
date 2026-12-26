@@ -1,7 +1,7 @@
 package com.bokmcdok.butterflies.world.block.entity;
 
 import com.bokmcdok.butterflies.registries.BlockEntityTypeRegistry;
-import com.bokmcdok.butterflies.registries.MenuTypeRegistry;
+import com.bokmcdok.butterflies.registries.TagRegistry;
 import com.bokmcdok.butterflies.world.inventory.ButterflyFeederMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
@@ -25,8 +25,11 @@ import org.jetbrains.annotations.Nullable;
  */
 public class ButterflyFeederEntity extends RandomizableContainerBlockEntity {
 
+    // The size of the container.
+    public static final int CONTAINER_SIZE = 1;
+
     // The item(s) contained in the feeder.
-    NonNullList<ItemStack> items;
+    private NonNullList<ItemStack> items;
 
     /**
      * Construction.
@@ -36,7 +39,7 @@ public class ButterflyFeederEntity extends RandomizableContainerBlockEntity {
     public ButterflyFeederEntity(BlockPos blockPos,
                                  BlockState blockState) {
         super(BlockEntityTypeRegistry.BUTTERFLY_FEEDER.get(), blockPos, blockState);
-        this.items = NonNullList.withSize(1, ItemStack.EMPTY);
+        this.items = NonNullList.withSize(CONTAINER_SIZE, ItemStack.EMPTY);
     }
 
     /**
@@ -49,11 +52,19 @@ public class ButterflyFeederEntity extends RandomizableContainerBlockEntity {
     @Override
     protected AbstractContainerMenu createMenu(int containerId,
                                                @NotNull Inventory inventory) {
-        return new ButterflyFeederMenu(
-                MenuTypeRegistry.BUTTERFLY_FEEDER_MENU.get(),
-                containerId,
-                inventory,
-                this);
+        return new ButterflyFeederMenu(containerId, inventory, this);
+    }
+
+    /**
+     * Checks if an item can be placed in the container.
+     * @param slot The current slot to check.
+     * @param stack The stack we are trying to add.
+     * @return True if the stack contains a Butterfly food item.
+     */
+    @Override
+    public boolean canPlaceItem(int slot,
+                                @NotNull ItemStack stack) {
+        return stack.is(TagRegistry.BUTTERFLY_FOOD);
     }
 
     /**
@@ -62,7 +73,7 @@ public class ButterflyFeederEntity extends RandomizableContainerBlockEntity {
      */
     @Override
     public int getContainerSize() {
-        return 1;
+        return CONTAINER_SIZE;
     }
 
     /**
@@ -124,15 +135,14 @@ public class ButterflyFeederEntity extends RandomizableContainerBlockEntity {
      */
     @Override
     protected void setItems(@NotNull NonNullList<ItemStack> items) {
-        if (items.size() <= this.getContainerSize()) {
-            this.items = items;
-        }
+        this.items = items;
     }
 
     /**
      * Save the inventory.
      * @param compoundTag The compound tag.
      */
+    @Override
     protected void saveAdditional(@NotNull CompoundTag compoundTag) {
         super.saveAdditional(compoundTag);
         if (!this.trySaveLootTable(compoundTag)) {
@@ -144,7 +154,7 @@ public class ButterflyFeederEntity extends RandomizableContainerBlockEntity {
     public void setChanged() {
         super.setChanged();
 
-        if (this.level != null) {
+        if (this.level != null && !this.level.isClientSide) {
             this.level.sendBlockUpdated(this.getBlockPos(), this.getBlockState(), this.getBlockState(), 2);
         }
     }

@@ -1,5 +1,6 @@
 package com.bokmcdok.butterflies.event.network;
 
+import com.bokmcdok.butterflies.ButterfliesMod;
 import com.bokmcdok.butterflies.butterfly_data.*;
 import com.bokmcdok.butterflies.network.protocol.common.custom.ClientBoundButterflyDataPacket;
 import com.mojang.logging.LogUtils;
@@ -13,6 +14,8 @@ import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.event.EventNetworkChannel;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -23,6 +26,7 @@ import java.util.zip.DataFormatException;
 /**
  * Listens for network-based events.
  */
+@Mod.EventBusSubscriber(modid = ButterfliesMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class NetworkEventListener {
 
     public static final EventNetworkChannel BUTTERFLY_NETWORK_CHANNEL = NetworkRegistry.ChannelBuilder.
@@ -33,22 +37,13 @@ public class NetworkEventListener {
             eventNetworkChannel();
 
     /**
-     * Construction
-     *
-     * @param forgeEventBus The event bus to register with.
-     */
-    public NetworkEventListener(IEventBus forgeEventBus) {
-        forgeEventBus.register(this);
-        forgeEventBus.addListener(this::onDatapackSync);
-    }
-
-    /**
      * Called when there is a datapack sync requested. Used to send butterfly
      * data to the clients.
      *
      * @param event The sync event.
      */
-    private void onDatapackSync(OnDatapackSyncEvent event) {
+    @SubscribeEvent
+    public static void onDatapackSync(OnDatapackSyncEvent event) {
 
         // Get the butterfly data collection.
         Collection<ButterflyData> butterflyDataCollection = new ArrayList<>(ButterflyRegistry.getButterflyDataCollection());
@@ -74,10 +69,10 @@ public class NetworkEventListener {
 
     /**
      * Called when a custom payload is received.
-     *
      * @param event The payload event.
      */
-    public static void onButterflyCollectionPayload(NetworkEvent.ServerCustomPayloadEvent event) {
+    @SubscribeEvent
+    public static void onCustomPayload(NetworkEvent.ServerCustomPayloadEvent event) {
 
         // Extract the data from the payload.
         FriendlyByteBuf payload = event.getPayload();
