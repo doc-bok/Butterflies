@@ -1,5 +1,9 @@
 ## Changelog
 
+### 7.13.4 (2026/12/06)
+ - Flower Buds won't be destroyed if a block is placed next to them.
+ - Flower Buds can now grow on any dirt-like block.
+
 ### 7.13.3 (2026/12/26)
  - Butterfly Origami now gets dropped on a piston push.
  - Butterfly Origami can be set alight by lava.
