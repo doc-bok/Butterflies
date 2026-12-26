@@ -1,6 +1,7 @@
 package com.bokmcdok.butterflies.butterfly_data;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TranslatableComponent;
 
 /**
  * Represents the possible sizes of the butterflies.
@@ -22,6 +23,6 @@ public enum ButterflySize {
      * @return The display name as a translation key.
      */
     public Component getDisplayName() {
-        return Component.translatable("gui.butterflies.size." + key);
+        return new TranslatableComponent("gui.butterflies.size." + key);
     }
 }

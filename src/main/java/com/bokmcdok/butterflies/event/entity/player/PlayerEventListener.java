@@ -23,8 +23,8 @@ public class PlayerEventListener {
      */
     @SubscribeEvent
     public static void onEntityInteractEvent(PlayerInteractEvent.EntityInteract event) {
-        if (event.getTarget() instanceof Cat cat) {
-            Player player = event.getEntity();
+        if (event.getTarget() instanceof Cat cat &&
+            event.getEntity() instanceof Player player) {
             InteractionHand hand = event.getHand();
             ItemStack stack = player.getItemInHand(hand);
             Item item = stack.getItem();

@@ -1,6 +1,7 @@
 package com.bokmcdok.butterflies.butterfly_data;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TranslatableComponent;
 
 /**
  * Represents the speed of a butterfly.
@@ -22,7 +23,7 @@ public enum ButterflySpeed {
      * @return The display name as a translation key.
      */
     public Component getDisplayName() {
-        return Component.translatable("gui.butterflies.speed." + key);
+        return new TranslatableComponent("gui.butterflies.speed." + key);
     }
 }
 

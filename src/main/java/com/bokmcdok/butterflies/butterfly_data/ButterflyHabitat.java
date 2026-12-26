@@ -1,6 +1,7 @@
 package com.bokmcdok.butterflies.butterfly_data;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TranslatableComponent;
 
 /**
  * Represents a butterflies preferred habitat.Note that like rarity, this
@@ -26,6 +27,6 @@ public enum ButterflyHabitat {
      * @return The display name as a translation key.
      */
     public Component getDisplayName() {
-        return Component.translatable("gui.butterflies.habitat." + key);
+        return new TranslatableComponent("gui.butterflies.habitat." + key);
     }
 }

@@ -12,7 +12,7 @@ import net.minecraft.world.entity.animal.*;
 import net.minecraft.world.entity.monster.Spider;
 import net.minecraft.world.entity.monster.Witch;
 import net.minecraft.world.entity.monster.Zombie;
-import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -27,7 +27,7 @@ public class EntityForgeEventListener {
      * @param event Information for the event.
      */
     @SubscribeEvent
-    public static void onEntityJoinLevel(EntityJoinLevelEvent event) {
+    public static void onEntityJoinLevel(EntityJoinWorldEvent event) {
 
         //  Cat
         if (event.getEntity() instanceof Cat cat) {

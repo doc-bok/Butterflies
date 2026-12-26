@@ -1,21 +1,8 @@
 package com.bokmcdok.butterflies;
 
 import com.bokmcdok.butterflies.config.ButterfliesConfig;
-import com.bokmcdok.butterflies.event.ForgeEventListener;
-import com.bokmcdok.butterflies.event.ModEventListener;
-import com.bokmcdok.butterflies.event.entity.EntityEventListener;
-import com.bokmcdok.butterflies.event.entity.living.LivingEventListener;
-import com.bokmcdok.butterflies.event.entity.living.MobSpawnEventListener;
-import com.bokmcdok.butterflies.event.entity.player.PlayerEventListener;
-import com.bokmcdok.butterflies.event.server.ServerEventListener;
-import com.bokmcdok.butterflies.event.lifecycle.LifecycleEventListener;
-import com.bokmcdok.butterflies.event.network.NetworkEventListener;
-import com.bokmcdok.butterflies.event.village.VillageEventListener;
-import com.bokmcdok.butterflies.event.world.level.LevelEventListener;
 import com.bokmcdok.butterflies.registries.*;
 import net.minecraft.world.level.block.entity.BannerPattern;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
@@ -37,7 +24,6 @@ public final class ButterfliesMod {
 
     // The list of registries in the mod.
     private static final List<DeferredRegister<?>> REGISTRIES = List.of(
-            BannerPatternRegistry.BANNER_PATTERNS,
             BlockEntityTypeRegistry.BLOCK_ENTITY_TYPES,
             BlockRegistry.BLOCKS,
             ButterflyEntityTypeRegistry.BUTTERFLY_ENTITY_TYPES,
@@ -55,7 +41,6 @@ public final class ButterfliesMod {
     /**
      * Initialize and configure the mod.
      */
-    @SuppressWarnings("removal")
     public ButterfliesMod() {
         // Create a banner pattern
         BannerPattern.create("BUTTERFLY", "banner_pattern_butterfly", "banner_pattern_butterfly", true);
@@ -75,7 +60,6 @@ public final class ButterfliesMod {
     /**
      * Register the mod's configs.
      */
-    @SuppressWarnings("removal")
     private void registerConfigs() {
         ModLoadingContext modLoadingContext = ModLoadingContext.get();
         modLoadingContext.registerConfig(ModConfig.Type.COMMON, ButterfliesConfig.COMMON_CONFIG);

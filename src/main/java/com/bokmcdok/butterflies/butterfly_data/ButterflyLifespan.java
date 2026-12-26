@@ -1,6 +1,7 @@
 package com.bokmcdok.butterflies.butterfly_data;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TranslatableComponent;
 
 /**
  * Helper enum to determine a butterflies overall lifespan.
@@ -34,6 +35,6 @@ public enum ButterflyLifespan {
      * @return The display name as a translation key.
      */
     public Component getDisplayName() {
-        return Component.translatable("gui.butterflies.lifespan." + key);
+        return new TranslatableComponent("gui.butterflies.lifespan." + key);
     }
 }

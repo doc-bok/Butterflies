@@ -29,11 +29,11 @@ public final class ButterflyTextFormatter {
     public static FormattedText getFormattedButterflyData(int butterflyIndex) {
         ButterflyData entry = ButterflyRegistry.getEntry(butterflyIndex);
         if (entry == null) {
-            return Component.empty();
+            return null;
         }
 
         //  Butterfly name
-        MutableComponent component = Component.translatable("entity.butterflies." + entry.speciesId());
+        MutableComponent component = new TranslatableComponent("entity.butterflies." + entry.speciesId());
 
         // Special butterflies are shown entirely in dark blue; appended
         // components inherit this style.
@@ -43,37 +43,37 @@ public final class ButterflyTextFormatter {
 
         // Rarity
         component.append("\n\n");
-        component.append(Component.translatable("gui.butterflies.rarity",
+        component.append(new TranslatableComponent("gui.butterflies.rarity",
                 entry.rarity().getDisplayName()));
 
         // Size
         component.append("\n");
-        component.append(Component.translatable("gui.butterflies.size",
+        component.append(new TranslatableComponent("gui.butterflies.size",
                 entry.size().getDisplayName()));
 
         // Speed
         component.append("\n");
-        component.append(Component.translatable("gui.butterflies.speed",
+        component.append(new TranslatableComponent("gui.butterflies.speed",
                 entry.speed().getDisplayName()));
 
         // Lifespan
         component.append("\n");
-        component.append(Component.translatable("gui.butterflies.lifespan",
+        component.append(new TranslatableComponent("gui.butterflies.lifespan",
                 entry.getOverallLifeSpan().getDisplayName()));
 
         // Habitat
-        Component habitat = Component.translatable("gui.butterflies.habitat.none");
+        Component habitat = new TranslatableComponent("gui.butterflies.habitat.none");
         if (!entry.habitats().isEmpty()) {
             habitat = ComponentUtils.formatList(entry.habitats(),
-                    Component.translatable("gui.butterflies.habitat.comma"),
+                    new TranslatableComponent("gui.butterflies.habitat.comma"),
                     ButterflyHabitat::getDisplayName);
         }
 
         component.append("\n");
-        component.append(Component.translatable("gui.butterflies.habitat", habitat));
+        component.append(new TranslatableComponent("gui.butterflies.habitat", habitat));
 
         // Food
-        Component food = Component.translatable("gui.butterflies.preferred_flower.unknown");
+        Component food = new TranslatableComponent("gui.butterflies.preferred_flower.unknown");
 
         Item item = ForgeRegistries.ITEMS.getValue(entry.foodItem());
         if (item != null) {
@@ -81,11 +81,11 @@ public final class ButterflyTextFormatter {
         }
 
         component.append("\n");
-        component.append(Component.translatable("gui.butterflies.preferred_flower", food));
+        component.append(new TranslatableComponent("gui.butterflies.preferred_flower", food));
 
         // Fact
         component.append("\n\n");
-        component.append(Component.translatable("gui.butterflies.fact." + entry.speciesId()));
+        component.append(new TranslatableComponent("gui.butterflies.fact." + entry.speciesId()));
 
         return component;
     }

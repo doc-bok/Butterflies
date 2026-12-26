@@ -1,6 +1,7 @@
 package com.bokmcdok.butterflies.butterfly_data;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TranslatableComponent;
 
 /**
  * Represents the rarity of a butterfly. Note that this only affects the
@@ -23,6 +24,6 @@ public enum ButterflyRarity {
      * @return The display name as a translation key.
      */
     public Component getDisplayName() {
-        return Component.translatable("gui.butterflies.rarity." + key);
+        return new TranslatableComponent("gui.butterflies.rarity." + key);
     }
 }

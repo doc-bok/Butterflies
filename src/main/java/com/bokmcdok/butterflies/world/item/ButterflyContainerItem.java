@@ -5,10 +5,7 @@ import com.bokmcdok.butterflies.butterfly_data.ButterflyRegistry;
 import com.bokmcdok.butterflies.world.entity.animal.Butterfly;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.network.chat.Style;
-import net.minecraft.network.chat.TextColor;
+import net.minecraft.network.chat.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -77,7 +74,7 @@ public interface ButterflyContainerItem {
     }
 
     /**
-     * Releaseses a butterfly just in front of the player's position.
+     * Releases a butterfly just in front of the player's position.
      * @param level The current level.
      * @param player The player holding the net.
      * @param hand The player's hand.
