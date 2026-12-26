@@ -1,5 +1,6 @@
 package com.bokmcdok.butterflies.event.lifecycle;
 
+import com.bokmcdok.butterflies.ButterfliesMod;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyTrait;
 import com.bokmcdok.butterflies.client.gui.screens.inventory.ButterflyFeederScreen;
 import com.bokmcdok.butterflies.event.network.NetworkEventListener;
@@ -16,7 +17,8 @@ import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraftforge.common.brewing.BrewingRecipeRegistry;
-import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 
@@ -25,24 +27,16 @@ import java.util.Arrays;
 /**
  * Events fired during the overall life cycle of the mod.
  */
+@Mod.EventBusSubscriber(modid = ButterfliesMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class LifecycleEventListener {
-
-    /**
-     * Construction
-     * @param modEventBus The event bus to register with.
-     */
-    public LifecycleEventListener(IEventBus modEventBus) {
-        modEventBus.register(this);
-        modEventBus.addListener(this::clientSetup);
-        modEventBus.addListener(this::commonSetup);
-    }
 
     /**
      * Common setup event where we register brewing recipes and pottery sherd
      * patterns.
      * @param event The event class.
      */
-    private void commonSetup(FMLCommonSetupEvent event) {
+    @SubscribeEvent
+    public static void commonSetup(FMLCommonSetupEvent event) {
         NetworkEventListener.BUTTERFLY_NETWORK_CHANNEL.addListener(NetworkEventListener::onButterflyCollectionPayload);
 
         // Check for the poisonous trait
@@ -60,7 +54,8 @@ public class LifecycleEventListener {
      * Register the screens with their respective menus.
      * @param event The client setup event.
      */
-    private void clientSetup(FMLClientSetupEvent event) {
+    @SubscribeEvent
+    public static void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(
                 () -> MenuScreens.register(MenuTypeRegistry.BUTTERFLY_FEEDER_MENU.get(), ButterflyFeederScreen::new)
         );

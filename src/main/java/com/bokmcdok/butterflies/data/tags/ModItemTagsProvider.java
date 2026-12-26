@@ -8,6 +8,9 @@ import net.minecraftforge.common.data.ExistingFileHelper;
 import com.bokmcdok.butterflies.registries.ItemRegistry;
 import com.bokmcdok.butterflies.registries.TagRegistry;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.Nullable;
 
@@ -32,13 +35,24 @@ public class ModItemTagsProvider extends ItemTagsProvider {
      * Entry point.
      */
     @Override
-    protected void addTags() {
+    protected void addTags(@NotNull HolderLookup.Provider lookupProvider) {
 
-        TagAppender<Item> appender = tag(TagRegistry.FIREPROOF_BUTTERFLY_NETS)
+        // Fireproof Butterfly Nets.
+        IntrinsicTagAppender<Item> appender = tag(TagRegistry.FIREPROOF_BUTTERFLY_NETS)
                 .add(ItemRegistry.FIREPROOF_BUTTERFLY_NET.get());
 
         for (RegistryObject<Item> item : ItemRegistry.FIREPROOF_BUTTERFLY_NETS) {
             appender.add(item.get());
         }
+
+        // Butterfly food items.
+        tag(TagRegistry.BUTTERFLY_FOOD)
+                .addTag(ItemTags.SMALL_FLOWERS)
+                .add(Items.APPLE)
+                .add(Items.COCOA_BEANS)
+                .add(Items.GLOW_BERRIES)
+                .add(Items.MELON_SLICE)
+                .add(Items.SWEET_BERRIES)
+                .add(Items.WHEAT);
     }
 }
