@@ -9,7 +9,6 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraftforge.api.distmarker.Dist;
@@ -63,7 +62,7 @@ public class ButterflyMicroscopeScreen extends AbstractContainerScreen<Butterfly
 
     /**
      * Render the tool tip.
-     * @param poseStack The graphics object.
+     * @param guiGraphics The graphics object.
      * @param mouseX Mouse x-position.
      * @param mouseY Mouse y-position.
      * @param partialTick The number of partial ticks for this call.
@@ -96,27 +95,31 @@ public class ButterflyMicroscopeScreen extends AbstractContainerScreen<Butterfly
 
     /**
      * Render the background.
-     * @param poseStack The graphics object.
+     * @param guiGraphics The graphics object.
      * @param unknown Unknown.
      * @param mouseX Mouse x-position.
      * @param mouseY Mouse y-position.
      */
     @Override
-    protected void renderBg(@NotNull PoseStack poseStack,
+    protected void renderBg(@NotNull PoseStack guiGraphics,
                             float unknown,
                             int mouseX,
                             int mouseY) {
-        guiGraphics.blit(ButterflyTextures.MICROSCOPE, leftPos + PANEL_X, topPos, 0, 0, this.imageWidth, this.imageHeight);
+        RenderSystem.setShader(GameRenderer::getPositionTexShader);
+        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        RenderSystem.setShaderTexture(0, ButterflyTextures.MICROSCOPE);
+
+        this.blit(guiGraphics, leftPos + PANEL_X, topPos, 0, 0, this.imageWidth, this.imageHeight);
 
         int scrollX = leftPos + SCROLL_X;
         int scrollY = topPos + SCROLL_Y;
 
-        ResourceLocation scrollTexture = ButterflyTextures.SCROLL;
-        guiGraphics.blit(scrollTexture, scrollX, scrollY, 0, 0, SCROLL_SIZE, SCROLL_SIZE);
+        RenderSystem.setShaderTexture(0, ButterflyTextures.SCROLL);
+        this.blit(guiGraphics, scrollX, scrollY, 0, 0, SCROLL_SIZE, SCROLL_SIZE);
         int cachedPageSize = Math.min(128 / font.lineHeight, this.cachedPageComponents.size());
         for (int line = 0; line < cachedPageSize; ++line) {
             FormattedCharSequence formattedCharSequence = this.cachedPageComponents.get(line);
-            guiGraphics.drawString(this.font, formattedCharSequence, scrollX + TEXT_X, scrollY + TEXT_Y + line * font.lineHeight, 0xFF000000, false);
+            this.font.draw(guiGraphics, formattedCharSequence, scrollX + TEXT_X, scrollY + TEXT_Y + line * font.lineHeight, 0xFF000000);
         }
     }
 

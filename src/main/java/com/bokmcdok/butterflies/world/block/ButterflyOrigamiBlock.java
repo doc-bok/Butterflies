@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.material.Material;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -46,10 +47,8 @@ public class ButterflyOrigamiBlock extends Block {
      * Construction
      */
     public ButterflyOrigamiBlock() {
-        super(Properties.of()
-                .ignitedByLava()
+        super(Properties.of(Material.PLANT)
                 .noCollission()
-                .pushReaction(PushReaction.DESTROY)
                 .strength(0.5F, 2.5F)
                 .sound(SoundType.FLOWERING_AZALEA));
 
@@ -168,5 +167,17 @@ public class ButterflyOrigamiBlock extends Block {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> blockStateBuilder) {
         blockStateBuilder.add(ORIENTATION);
+    }
+
+    /**
+     * Get the reaction to being pushed by a piston.
+     * @param state The current block state.
+     * @return DESTROY, which drops the item.
+     */
+    @NotNull
+    @Override
+    @SuppressWarnings("deprecation")
+    public PushReaction getPistonPushReaction(@NotNull BlockState state) {
+        return PushReaction.DESTROY;
     }
 }

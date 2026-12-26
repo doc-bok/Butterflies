@@ -14,8 +14,6 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.registries.ForgeRegistries;
 
-import java.util.Optional;
-
 /**
  * Class to format Butterfly information for display in a GUI.
  */
@@ -76,10 +74,9 @@ public final class ButterflyTextFormatter {
         // Food
         Component food = Component.translatable("gui.butterflies.preferred_flower.unknown");
 
-        @SuppressWarnings("deprecation")
-        Optional<Item> item = BuiltInRegistries.ITEM.getOptional(entry.foodItem());
-        if (item.isPresent()) {
-            food = item.get().getDescription();
+        Item item = ForgeRegistries.ITEMS.getValue(entry.foodItem());
+        if (item != null) {
+            food = item.getDescription();
         }
 
         component.append("\n");

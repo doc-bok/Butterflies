@@ -4,13 +4,12 @@ import com.bokmcdok.butterflies.ButterfliesMod;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.tags.BlockTagsProvider;
 import net.minecraft.data.tags.ItemTagsProvider;
+import net.minecraft.tags.ItemTags;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import com.bokmcdok.butterflies.registries.ItemRegistry;
 import com.bokmcdok.butterflies.registries.TagRegistry;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Block;
-import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.Nullable;
 
@@ -35,10 +34,10 @@ public class ModItemTagsProvider extends ItemTagsProvider {
      * Entry point.
      */
     @Override
-    protected void addTags(@NotNull HolderLookup.Provider lookupProvider) {
+    protected void addTags() {
 
         // Fireproof Butterfly Nets.
-        IntrinsicTagAppender<Item> appender = tag(TagRegistry.FIREPROOF_BUTTERFLY_NETS)
+        TagAppender<Item> appender = tag(TagRegistry.FIREPROOF_BUTTERFLY_NETS)
                 .add(ItemRegistry.FIREPROOF_BUTTERFLY_NET.get());
 
         for (RegistryObject<Item> item : ItemRegistry.FIREPROOF_BUTTERFLY_NETS) {

@@ -1,7 +1,6 @@
 package com.bokmcdok.butterflies.event.entity.player;
 
 import com.bokmcdok.butterflies.ButterfliesMod;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.animal.Cat;
 import net.minecraft.world.entity.animal.CatVariant;

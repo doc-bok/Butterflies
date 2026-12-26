@@ -12,6 +12,7 @@ import net.minecraftforge.fml.common.Mod;
 /**
  * Listens for events involving living entities.
  */
+@SuppressWarnings("removal")
 @Mod.EventBusSubscriber(modid = ButterfliesMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class LivingEventListener {
 
@@ -21,7 +22,7 @@ public class LivingEventListener {
      */
     @SubscribeEvent
     public static void onLivingDeath(LivingDeathEvent event) {
-        Level level = event.getEntity().level();
+        Level level = event.getEntity().getLevel();
 
         // Only do this on the server.
         if (!level.isClientSide()) {

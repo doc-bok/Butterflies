@@ -234,7 +234,7 @@ public class ButterflyMicroscopeMenu extends AbstractContainerMenu {
         }
 
         ItemStack result = book.is(ItemRegistry.BUTTERFLY_BOOK.get())
-                ? book.copyWithCount(1)
+                ? book.copy()
                 : new ItemStack(ItemRegistry.BUTTERFLY_BOOK.get());
 
         return ButterflyBookItem.addPage(result, scrollItem.getButterflyIndex())
