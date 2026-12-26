@@ -1,6 +1,8 @@
 package com.bokmcdok.butterflies.world.inventory;
 
 import com.bokmcdok.butterflies.registries.MenuTypeRegistry;
+import com.bokmcdok.butterflies.registries.TagRegistry;
+import com.bokmcdok.butterflies.world.block.entity.ButterflyFeederEntity;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -14,6 +16,20 @@ import org.jetbrains.annotations.NotNull;
  */
 public class ButterflyFeederMenu extends AbstractContainerMenu {
 
+    // Feeder slot position.
+    private static final int FEEDER_SLOT_X = 80;
+    private static final int FEEDER_SLOT_Y = 17;
+
+    // Inventory position.
+    private static final int INV_X = 8;
+    private static final int INV_Y = 47;
+
+    // Hotbar position.
+    private static final int HOTBAR_Y = 105;
+
+    // Size of an item slot.
+    private static final int SLOT_SIZE = 18;
+
     // The container the menu is interfacing with.
     private final Container feeder;
 
@@ -24,36 +40,35 @@ public class ButterflyFeederMenu extends AbstractContainerMenu {
      */
     public ButterflyFeederMenu(int containerId,
                                Inventory playerInventory) {
-        this(MenuTypeRegistry.BUTTERFLY_FEEDER_MENU.get(), containerId, playerInventory, new SimpleContainer(1));
+        this(containerId, playerInventory, new SimpleContainer(1));
     }
 
     /**
      * Server constructor.
-     * @param menuType The type of this menu.
      * @param containerId The ID of the container.
      * @param playerInventory The player's inventory.
      * @param container The container for the feeder.
      */
-    public ButterflyFeederMenu(MenuType<?> menuType,
-                               int containerId,
+    public ButterflyFeederMenu(int containerId,
                                Inventory playerInventory,
                                Container container) {
-        super(menuType, containerId);
+        super(MenuTypeRegistry.BUTTERFLY_FEEDER_MENU.get(), containerId);
+
+        checkContainerSize(container, ButterflyFeederEntity.CONTAINER_SIZE);
 
         this.feeder = container;
-        checkContainerSize(container, 1);
         container.startOpen(playerInventory.player);
 
-        this.addSlot(new ButterflyFeederSlot(container, 0, 80, 17));
+        this.addSlot(new FilteredSlot(container, 0, FEEDER_SLOT_X, FEEDER_SLOT_Y, (s) -> s.is(TagRegistry.BUTTERFLY_FOOD)));
 
-        for(int i = 0; i < 3; ++i) {
-            for(int j = 0; j < 9; ++j) {
-                this.addSlot(new Slot(playerInventory, j + i * 9 + 9, 8 + j * 18, i * 18 + 47));
+        for(int row = 0; row < 3; ++row) {
+            for(int column = 0; column < 9; ++column) {
+                this.addSlot(new Slot(playerInventory, column + row * 9 + 9, INV_X + column * SLOT_SIZE, row * SLOT_SIZE + INV_Y));
             }
         }
 
-        for(int i = 0; i < 9; ++i) {
-            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 105));
+        for(int column = 0; column < 9; ++column) {
+            this.addSlot(new Slot(playerInventory, column, INV_X + column * SLOT_SIZE, HOTBAR_Y));
         }
     }
 
