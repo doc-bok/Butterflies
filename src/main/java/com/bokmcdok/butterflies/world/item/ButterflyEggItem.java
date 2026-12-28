@@ -28,7 +28,7 @@ public class ButterflyEggItem extends Item implements ButterflyContainerItem {
 
     //  The name this item is registered under.
     public static String getRegistryId(int butterflyIndex) {
-        return ButterflyInfo.SPECIES[butterflyIndex] + "_egg";
+        return ButterflyInfo.getSpecies(butterflyIndex) + "_egg";
     }
 
     //  The index of the butterfly species.

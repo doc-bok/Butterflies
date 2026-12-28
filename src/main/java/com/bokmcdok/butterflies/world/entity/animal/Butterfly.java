@@ -138,7 +138,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
      * @return The Registry ID of this entity type.
      */
     public static String getRegistryId(int butterflyIndex) {
-        return ButterflyInfo.SPECIES[butterflyIndex];
+        return ButterflyInfo.getSpecies(butterflyIndex);
     }
 
     /**

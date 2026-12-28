@@ -14,7 +14,7 @@ public class CreativeTabRegistry {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS;
 
     // The Butterfly Creative Tab
-    public static RegistryObject<CreativeModeTab> BUTTERFLY_CREATIVE_TAB;
+    public static final RegistryObject<CreativeModeTab> BUTTERFLY_CREATIVE_TAB;
 
     static {
         CREATIVE_TABS =

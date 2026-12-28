@@ -37,7 +37,7 @@ public class ButterflyScrollItem extends Item implements ButterflyContainerItem 
 
     //  The name this item is registered under.
     public static String getRegistryId(int butterflyIndex) {
-        return "butterfly_scroll_" + ButterflyInfo.SPECIES[butterflyIndex];
+        return "butterfly_scroll_" + ButterflyInfo.getSpecies(butterflyIndex);
     }
 
     //  The localization string for butterfly scrolls.

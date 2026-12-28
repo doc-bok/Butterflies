@@ -9,7 +9,6 @@ import com.bokmcdok.butterflies.registries.DecoratedPotPatternsRegistry;
 import com.bokmcdok.butterflies.registries.ItemRegistry;
 import com.bokmcdok.butterflies.registries.MenuTypeRegistry;
 import com.google.common.collect.Maps;
-import java.util.Arrays;
 import java.util.Map;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.resources.ResourceKey;
@@ -39,8 +38,8 @@ public class LifecycleEventListener {
     public static void commonSetup(FMLCommonSetupEvent event) {
 
         // Check for the poisonous trait
-        for (int i = 0; i < ButterflyInfo.TRAITS.length; ++i) {
-            if (Arrays.asList(ButterflyInfo.TRAITS[i]).contains(ButterflyTrait.POISONOUS)) {
+        for (int i = 0; i < ButterflyInfo.getNumSpecies(); ++i) {
+            if (ButterflyInfo.getTraits(i).contains(ButterflyTrait.POISONOUS)) {
                 BrewingRecipeRegistry.addRecipe(
                         Ingredient.of(
                                 PotionUtils.setPotion(

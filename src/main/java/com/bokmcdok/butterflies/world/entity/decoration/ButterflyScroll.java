@@ -31,7 +31,7 @@ public class ButterflyScroll extends HangingEntity {
 
     //  The name this block is registered under.
     public static String getRegistryId(int butterflyIndex) {
-        return "butterfly_scroll_" + ButterflyInfo.SPECIES[butterflyIndex];
+        return "butterfly_scroll_" + ButterflyInfo.getSpecies(butterflyIndex);
     }
 
     // The name used for registration.

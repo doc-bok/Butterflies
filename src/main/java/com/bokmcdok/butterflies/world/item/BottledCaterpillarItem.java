@@ -32,7 +32,7 @@ public class BottledCaterpillarItem extends BlockItem {
     //  The name this item is registered under.
     //  The name this item is registered under.
     public static String getRegistryId(int butterflyIndex) {
-        return "bottled_caterpillar_" + ButterflyInfo.SPECIES[butterflyIndex];
+        return "bottled_caterpillar_" + ButterflyInfo.getSpecies(butterflyIndex);
     }
 
     //  The localisation strings.

@@ -25,7 +25,7 @@ public class BottledButterflyItem extends BlockItem implements ButterflyContaine
 
     //  The name this item is registered under.
     public static String getRegistryId(int butterflyIndex) {
-        return "bottled_butterfly_" + ButterflyInfo.SPECIES[butterflyIndex];
+        return "bottled_butterfly_" + ButterflyInfo.getSpecies(butterflyIndex);
     }
 
     //  The localization strings.

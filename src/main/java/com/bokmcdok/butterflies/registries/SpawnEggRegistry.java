@@ -41,7 +41,7 @@ public class SpawnEggRegistry {
         List<RegistryObject<Item>> chrysalisSpawnEggs = new ArrayList<>();
         List<RegistryObject<Item>> caterpillarSpawnEggs = new ArrayList<>();
         List<RegistryObject<Item>> butterflySpawnEggs = new ArrayList<>();
-        for (int i = 0; i < ButterflyInfo.SPECIES.length; ++i) {
+        for (int i = 0; i < ButterflyInfo.getNumSpecies(); ++i) {
             eggSpawnEggs.add(registerButterflyEggSpawnEgg(i));
             chrysalisSpawnEggs.add(registerChrysalisSpawnEgg(i));
             caterpillarSpawnEggs.add(registerCaterpillarSpawnEgg(i));
