@@ -85,43 +85,39 @@ public class ButterflyInfo {
     };
 
     // Traits for each butterfly. Species with no traits are omitted.
-    private static final Map<String, List<ButterflyTrait>> TRAITS =
-            Map.ofEntries(
-                    Map.entry("christmas", List.of(ButterflyTrait.CHRISTMASSY)),
-                    Map.entry(
-                            "common-crow",
-                            List.of(ButterflyTrait.INEDIBLE, ButterflyTrait.POISONOUS)),
-                    Map.entry("common-mime", List.of(ButterflyTrait.MIMICRY)),
-                    Map.entry("forester", List.of(ButterflyTrait.CATFRIEND)),
-                    Map.entry("heath", List.of(ButterflyTrait.MOTHWANDERER)),
-                    Map.entry("monarch", List.of(ButterflyTrait.POISONOUS)),
-                    Map.entry("psyche", List.of(ButterflyTrait.ICY)),
-                    Map.entry("smile", List.of(ButterflyTrait.FEARLESS)),
-                    Map.entry("atlas", List.of(ButterflyTrait.INEDIBLE, ButterflyTrait.SILK)),
-                    Map.entry("carpet", List.of(ButterflyTrait.SILK)),
-                    Map.entry("cecropia", List.of(ButterflyTrait.SILK)),
-                    Map.entry("domestic_silk", List.of(ButterflyTrait.SILK)),
-                    Map.entry("oak-silk", List.of(ButterflyTrait.SILK)),
-                    Map.entry("orizaba", List.of(ButterflyTrait.SILK)),
-                    Map.entry("effect", List.of(ButterflyTrait.ICY)),
-                    Map.entry("ice", List.of(ButterflyTrait.ICY)),
-                    Map.entry("lava", List.of(ButterflyTrait.LAVA)),
-                    Map.entry("obsidian", List.of(ButterflyTrait.TOUGH)),
-                    Map.entry("peacemaker", List.of(ButterflyTrait.PEACEMAKER)));
+    private static final Map<String, List<ButterflyTrait>> TRAITS = Map.ofEntries(
+            Map.entry("christmas", List.of(ButterflyTrait.CHRISTMASSY)),
+            Map.entry("common-crow", List.of(ButterflyTrait.INEDIBLE, ButterflyTrait.POISONOUS)),
+            Map.entry("common-mime", List.of(ButterflyTrait.MIMICRY)),
+            Map.entry("forester", List.of(ButterflyTrait.CATFRIEND)),
+            Map.entry("heath", List.of(ButterflyTrait.MOTHWANDERER)),
+            Map.entry("monarch", List.of(ButterflyTrait.POISONOUS)),
+            Map.entry("psyche", List.of(ButterflyTrait.ICY)),
+            Map.entry("smile", List.of(ButterflyTrait.FEARLESS)),
+            Map.entry("atlas", List.of(ButterflyTrait.INEDIBLE, ButterflyTrait.SILK)),
+            Map.entry("carpet", List.of(ButterflyTrait.SILK)),
+            Map.entry("cecropia", List.of(ButterflyTrait.SILK)),
+            Map.entry("domestic_silk", List.of(ButterflyTrait.SILK)),
+            Map.entry("oak-silk", List.of(ButterflyTrait.SILK)),
+            Map.entry("orizaba", List.of(ButterflyTrait.SILK)),
+            Map.entry("effect", List.of(ButterflyTrait.ICY)),
+            Map.entry("ice", List.of(ButterflyTrait.ICY)),
+            Map.entry("lava", List.of(ButterflyTrait.LAVA)),
+            Map.entry("obsidian", List.of(ButterflyTrait.TOUGH)),
+            Map.entry("peacemaker", List.of(ButterflyTrait.PEACEMAKER)));
 
     // Model types that differ from the default (BASE).
-    private static final Map<String, ButterflyModelType> MODEL_TYPES =
-            Map.ofEntries(
-                    Map.entry("psyche", ButterflyModelType.DETAILED),
-                    Map.entry("atlas", ButterflyModelType.DETAILED),
-                    Map.entry("cecropia", ButterflyModelType.DETAILED),
-                    Map.entry("clearwing-hummingbird", ButterflyModelType.HUMMINGBIRD),
-                    Map.entry("hummingbird", ButterflyModelType.HUMMINGBIRD),
-                    Map.entry("white-lined-sphinx", ButterflyModelType.HUMMINGBIRD),
-                    Map.entry("effect", ButterflyModelType.GLOW),
-                    Map.entry("ice", ButterflyModelType.GLOW),
-                    Map.entry("lava", ButterflyModelType.GLOW),
-                    Map.entry("light", ButterflyModelType.GLOW));
+    private static final Map<String, ButterflyModelType> MODEL_TYPES = Map.ofEntries(
+            Map.entry("psyche", ButterflyModelType.DETAILED),
+            Map.entry("atlas", ButterflyModelType.DETAILED),
+            Map.entry("cecropia", ButterflyModelType.DETAILED),
+            Map.entry("clearwing-hummingbird", ButterflyModelType.HUMMINGBIRD),
+            Map.entry("hummingbird", ButterflyModelType.HUMMINGBIRD),
+            Map.entry("white-lined-sphinx", ButterflyModelType.HUMMINGBIRD),
+            Map.entry("effect", ButterflyModelType.GLOW),
+            Map.entry("ice", ButterflyModelType.GLOW),
+            Map.entry("lava", ButterflyModelType.GLOW),
+            Map.entry("light", ButterflyModelType.GLOW));
 
     public static String getSpecies(int index) {
         return SPECIES[index];
@@ -142,8 +138,8 @@ public class ButterflyInfo {
     public static ButterflyModelType getModelType(int index) {
         return getModelType(SPECIES[index]);
     }
-
     public static int getNumSpecies() {
         return SPECIES.length;
     }
 }
+

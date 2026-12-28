@@ -79,10 +79,10 @@ class CodeGenerator:
                 "    public static ButterflyModelType getModelType(int index) {\n"
                 "        return getModelType(SPECIES[index]);\n"
                 "    }\n"
+                "    public static int getNumSpecies() {\n"
+                "        return SPECIES.length;\n"
+                "    }\n"
                 "}\n\n"
-                "public static ButterflyModelType getNumSpecies() {\n"
-                "   return SPECIES.length;\n"
-                "}\n"
             )
 
         self.logger.info("Java code generation complete.")
