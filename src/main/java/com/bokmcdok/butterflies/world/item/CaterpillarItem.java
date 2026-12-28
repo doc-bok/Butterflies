@@ -31,7 +31,7 @@ public class CaterpillarItem extends Item {
 
     //  The name this item is registered under.
     public static String getRegistryId(int butterflyIndex) {
-        return "caterpillar_" + ButterflyInfo.SPECIES[butterflyIndex];
+        return "caterpillar_" + ButterflyInfo.getSpecies(butterflyIndex);
     }
 
     private final ResourceLocation species;

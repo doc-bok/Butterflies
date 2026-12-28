@@ -22,7 +22,7 @@ public class ButterflyEgg extends DirectionalCreature {
 
     //  The name this block is registered under.
     public static String getRegistryId(int butterflyIndex) {
-        return ButterflyInfo.SPECIES[butterflyIndex] + "_egg";
+        return ButterflyInfo.getSpecies(butterflyIndex) + "_egg";
     }
 
     /**

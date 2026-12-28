@@ -33,7 +33,7 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
 
     //  The name this block is registered under.
     public static String getRegistryId(int butterflyIndex) {
-        return ButterflyInfo.SPECIES[butterflyIndex] + "_caterpillar";
+        return ButterflyInfo.getSpecies(butterflyIndex) + "_caterpillar";
     }
 
     // Serializers for data stored in the save data.
@@ -578,15 +578,15 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
 
             // Clamp the speed if the caterpillar is too close to the edge.
             if (this.getX() % 1.0 > 0.95 || this.getX() < 0.05) {
-                updatedDeltaMovement.multiply(0.0, 1.0, 1.0);
+                updatedDeltaMovement = updatedDeltaMovement.multiply(0.0, 1.0, 1.0);
             }
 
             if (this.getY() % 1.0 > 0.95 || this.getY() < 0.05) {
-                updatedDeltaMovement.multiply(1.0, 0.0, 1.0);
+                updatedDeltaMovement = updatedDeltaMovement.multiply(1.0, 0.0, 1.0);
             }
 
             if (this.getZ() % 1.0 > 0.95 || this.getZ() < 0.05) {
-                updatedDeltaMovement.multiply(1.0, 1.0, 0.0);
+                updatedDeltaMovement = updatedDeltaMovement.multiply(1.0, 1.0, 0.0);
             }
         }
 

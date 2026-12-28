@@ -30,7 +30,7 @@ public class EntityTypeRegistry {
         ENTITY_TYPES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, ButterfliesMod.MOD_ID);
 
         // Butterfly scrolls
-        final int speciesCount = ButterflyInfo.SPECIES.length;
+        final int speciesCount = ButterflyInfo.getNumSpecies();
         List<RegistryObject<EntityType<ButterflyScroll>>> butterflyScrolls =
                 new ArrayList<>(speciesCount);
 

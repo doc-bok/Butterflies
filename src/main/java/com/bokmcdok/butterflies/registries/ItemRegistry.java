@@ -82,7 +82,7 @@ public class ItemRegistry {
      * @return A record of all registered species-based items.
      */
     private static SpeciesRegistrations registerSpeciesItems() {
-        int speciesCount = ButterflyInfo.SPECIES.length;
+        int speciesCount = ButterflyInfo.getNumSpecies();
         List<RegistryObject<Item>> butterflyNets = new ArrayList<>(speciesCount);
         List<RegistryObject<Item>> fireproofButterflyNets = new ArrayList<>(speciesCount);
         List<RegistryObject<Item>> butterflyEggs = new ArrayList<>(speciesCount);
@@ -92,7 +92,7 @@ public class ItemRegistry {
         List<RegistryObject<Item>> butterflyScrolls = new ArrayList<>(speciesCount);
 
         int peacemakerButterflyIndex = -1;
-        for (int i = 0; i < ButterflyInfo.SPECIES.length; ++i) {
+        for (int i = 0; i < ButterflyInfo.getNumSpecies(); ++i) {
             int butterflyIndex = i;
             String registryId = ButterflyNetItem.getRegistryId(butterflyIndex);
             RegistryObject<Item> butterflyNet =
@@ -104,7 +104,7 @@ public class ItemRegistry {
                             "fireproof_" + registryId, () -> new ButterflyNetItem(butterflyIndex));
             fireproofButterflyNets.add(fireproofButterflyNet);
 
-            if (Arrays.asList(ButterflyInfo.TRAITS[i]).contains(ButterflyTrait.PEACEMAKER)) {
+            if (ButterflyInfo.getTraits(i).contains(ButterflyTrait.PEACEMAKER)) {
                 peacemakerButterflyIndex = butterflyIndex;
             }
 

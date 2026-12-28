@@ -136,7 +136,7 @@ public class BlockRegistry {
      * @return The registry ID.
      */
     private static String getBottledButterflyRegistryId(int butterflyIndex) {
-        return "bottled_butterfly_" + ButterflyInfo.SPECIES[butterflyIndex];
+        return "bottled_butterfly_" + ButterflyInfo.getSpecies(butterflyIndex);
     }
 
     /**
@@ -146,7 +146,7 @@ public class BlockRegistry {
      * @return The registry ID.
      */
     private static String getBottledCaterpillarRegistryId(int butterflyIndex) {
-        return "bottled_caterpillar_" + ButterflyInfo.SPECIES[butterflyIndex];
+        return "bottled_caterpillar_" + ButterflyInfo.getSpecies(butterflyIndex);
     }
 
     static {
@@ -154,13 +154,13 @@ public class BlockRegistry {
 
         // Bottled butterflies.
         List<RegistryObject<Block>> bottledButterflyBlocks = new ArrayList<>();
-        for (int i = 0; i < ButterflyInfo.SPECIES.length; ++i) {
+        for (int i = 0; i < ButterflyInfo.getNumSpecies(); ++i) {
             String registryId = getBottledButterflyRegistryId(i);
 
             // Glowing Butterflies act as a light source when they are in a bottle.
             RegistryObject<Block> newBlock;
             int butterflyIndex = i;
-            if (ButterflyInfo.MODEL_TYPES[i] == ButterflyModelType.GLOW) {
+            if (ButterflyInfo.getModelType(i) == ButterflyModelType.GLOW) {
                 newBlock =
                         BLOCKS.register(
                                 registryId,
@@ -183,7 +183,7 @@ public class BlockRegistry {
 
         // Bottled caterpillars.
         List<RegistryObject<Block>> bottledCaterpillarBlocks = new ArrayList<>();
-        for (int i = 0; i < ButterflyInfo.SPECIES.length; ++i) {
+        for (int i = 0; i < ButterflyInfo.getNumSpecies(); ++i) {
             int butterflyIndex = i;
             RegistryObject<Block> newBlock =
                     BLOCKS.register(

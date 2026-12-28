@@ -21,7 +21,7 @@ public class Chrysalis extends DirectionalCreature {
 
     //  The name this entity is registered under.
     public static String getRegistryId(int butterflyIndex) {
-        return ButterflyInfo.SPECIES[butterflyIndex] + "_chrysalis";
+        return ButterflyInfo.getSpecies(butterflyIndex) + "_chrysalis";
     }
 
     /**

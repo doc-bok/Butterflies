@@ -32,7 +32,7 @@ public class ButterflyEntityTypeRegistry {
     static {
         BUTTERFLY_ENTITY_TYPES =
                 DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, ButterfliesMod.MOD_ID);
-        final int speciesCount = ButterflyInfo.SPECIES.length;
+        final int speciesCount = ButterflyInfo.getNumSpecies();
 
         List<RegistryObject<EntityType<Butterfly>>> butterflies = new ArrayList<>(speciesCount);
         List<RegistryObject<EntityType<ButterflyEgg>>> butterflyEggs =
@@ -80,15 +80,14 @@ public class ButterflyEntityTypeRegistry {
      */
     private static EntityType.@NotNull EntityFactory<Butterfly> getEntityFactory(
             int butterflyIndex) {
-        ButterflyTrait[] traits = ButterflyInfo.TRAITS[butterflyIndex];
+        List<ButterflyTrait> traits = ButterflyInfo.getTraits(butterflyIndex);
 
-        for (ButterflyTrait trait : traits) {
-            if (trait == ButterflyTrait.ICY) {
-                return ButterflyEntityTypeRegistry::createIceButterfly;
-            }
-            if (trait == ButterflyTrait.LAVA) {
-                return ButterflyEntityTypeRegistry::createLavaMoth;
-            }
+        if (traits.contains(ButterflyTrait.ICY)) {
+            return ButterflyEntityTypeRegistry::createIceButterfly;
+        }
+
+        if (traits.contains(ButterflyTrait.LAVA)) {
+            return ButterflyEntityTypeRegistry::createLavaMoth;
         }
 
         return Butterfly::new;

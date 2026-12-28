@@ -146,7 +146,7 @@ public class ClientEventListener {
      */
     private static @NotNull EntityRendererProvider<Butterfly> getButterflyEntityRendererProvider(
             int butterflyIndex) {
-        switch (ButterflyInfo.MODEL_TYPES[butterflyIndex]) {
+        switch (ButterflyInfo.getModelType(butterflyIndex)) {
             case GLOW -> {
                 return GlowButterflyRenderer::new;
             }
