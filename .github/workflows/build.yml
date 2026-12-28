@@ -25,15 +25,15 @@ jobs:
           distribution: temurin
           java-version: ${{env.JAVA_VERSION}}
 
-      # Set up the gradle environment
+      # Set up the gradle environment with scanning in place.
       - uses: gradle/actions/setup-gradle@v4
-
-      # Build with scanning in place
-      - run: chmod +x ./gradlew
         with:
           build-scan-publish: true
           build-scan-terms-of-use-url: "https://gradle.com/terms-of-service"
           build-scan-terms-of-use-agree: "yes"
+
+      # Ensure we can modify files
+      - run: chmod +x ./gradlew
 
       # Build the project
       - run: ./gradlew build
