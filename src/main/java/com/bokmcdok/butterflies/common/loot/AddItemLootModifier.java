@@ -17,15 +17,17 @@ import org.jetbrains.annotations.NotNull;
 /** A loot modifier that adds an item to the loot. */
 public class AddItemLootModifier extends LootModifier {
     public static final Supplier<Codec<AddItemLootModifier>> CODEC =
-            Suppliers.memoize(() ->
-                    RecordCodecBuilder.create(inst ->
-                            codecStart(inst)
-                                    .and(
-                                            ForgeRegistries.ITEMS
-                                                    .getCodec()
-                                                    .fieldOf("item")
-                                                    .forGetter(m -> m.item))
-                                    .apply(inst, AddItemLootModifier::new)));
+            Suppliers.memoize(
+                    () ->
+                            RecordCodecBuilder.create(
+                                    inst ->
+                                            codecStart(inst)
+                                                    .and(
+                                                            ForgeRegistries.ITEMS
+                                                                    .getCodec()
+                                                                    .fieldOf("item")
+                                                                    .forGetter(m -> m.item))
+                                                    .apply(inst, AddItemLootModifier::new)));
     private final Item item;
 
     /**

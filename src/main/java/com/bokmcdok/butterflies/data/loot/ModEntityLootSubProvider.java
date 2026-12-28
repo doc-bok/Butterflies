@@ -37,10 +37,11 @@ public class ModEntityLootSubProvider extends EntityLootSubProvider {
         this.silkChrysalises =
                 ButterflyRegistry.getButterflyDataCollection().stream()
                         .filter(data -> data.hasTrait(ButterflyTrait.SILK))
-                        .map(data ->
-                                ButterflyEntityTypeRegistry.CHRYSALISES
-                                        .get(data.butterflyIndex())
-                                        .get())
+                        .map(
+                                data ->
+                                        ButterflyEntityTypeRegistry.CHRYSALISES
+                                                .get(data.butterflyIndex())
+                                                .get())
                         .collect(Collectors.toUnmodifiableSet());
 
         this.knownEntityTypes =

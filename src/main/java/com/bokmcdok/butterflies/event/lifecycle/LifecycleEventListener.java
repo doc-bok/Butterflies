@@ -66,13 +66,16 @@ public class LifecycleEventListener {
      */
     @SubscribeEvent
     public static void clientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() ->
-                MenuScreens.register(
-                        MenuTypeRegistry.BUTTERFLY_FEEDER_MENU.get(), ButterflyFeederScreen::new));
+        event.enqueueWork(
+                () ->
+                        MenuScreens.register(
+                                MenuTypeRegistry.BUTTERFLY_FEEDER_MENU.get(),
+                                ButterflyFeederScreen::new));
 
-        event.enqueueWork(() ->
-                MenuScreens.register(
-                        MenuTypeRegistry.BUTTERFLY_MICROSCOPE_MENU.get(),
-                        ButterflyMicroscopeScreen::new));
+        event.enqueueWork(
+                () ->
+                        MenuScreens.register(
+                                MenuTypeRegistry.BUTTERFLY_MICROSCOPE_MENU.get(),
+                                ButterflyMicroscopeScreen::new));
     }
 }

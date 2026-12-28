@@ -22,8 +22,15 @@ public class FlowerCropBlock extends CropBlock {
     // private static final VoxelShape[] SHAPE_BY_AGE;
     private static final VoxelShape[] SHAPE_BY_AGE =
             IntStream.rangeClosed(0, MAX_AGE)
-                    .mapToObj(age ->
-                            Block.box(5.0, 0.0, 5.0, 11.0, Math.min(2.0 + age * 2.0, 10.0), 11.0))
+                    .mapToObj(
+                            age ->
+                                    Block.box(
+                                            5.0,
+                                            0.0,
+                                            5.0,
+                                            11.0,
+                                            Math.min(2.0 + age * 2.0, 10.0),
+                                            11.0))
                     .toArray(VoxelShape[]::new);
 
     // The flower block the crop will grow into.

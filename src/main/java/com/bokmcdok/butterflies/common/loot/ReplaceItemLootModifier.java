@@ -17,15 +17,17 @@ import org.jetbrains.annotations.NotNull;
 /** A loot modifier that replaces an item in the loot. */
 public class ReplaceItemLootModifier extends LootModifier {
     public static final Supplier<Codec<ReplaceItemLootModifier>> CODEC =
-            Suppliers.memoize(() ->
-                    RecordCodecBuilder.create(inst ->
-                            codecStart(inst)
-                                    .and(
-                                            ForgeRegistries.ITEMS
-                                                    .getCodec()
-                                                    .fieldOf("item")
-                                                    .forGetter(m -> m.item))
-                                    .apply(inst, ReplaceItemLootModifier::new)));
+            Suppliers.memoize(
+                    () ->
+                            RecordCodecBuilder.create(
+                                    inst ->
+                                            codecStart(inst)
+                                                    .and(
+                                                            ForgeRegistries.ITEMS
+                                                                    .getCodec()
+                                                                    .fieldOf("item")
+                                                                    .forGetter(m -> m.item))
+                                                    .apply(inst, ReplaceItemLootModifier::new)));
     private final Item item;
 
     /**

@@ -118,8 +118,9 @@ public interface ButterflyContainerItem {
      */
     default Component helperTooltip(String key) {
         return Component.translatable(key)
-                .withStyle(style ->
-                        style.withColor(TextColor.fromLegacyFormat(ChatFormatting.GRAY))
-                                .withItalic(true));
+                .withStyle(
+                        style ->
+                                style.withColor(TextColor.fromLegacyFormat(ChatFormatting.GRAY))
+                                        .withItalic(true));
     }
 }
