@@ -9,14 +9,13 @@ import net.minecraftforge.event.server.ServerAboutToStartEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/**
- * Listens for events on starting a server.
- */
+/** Listens for events on starting a server. */
 @Mod.EventBusSubscriber(modid = ButterfliesMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class ServerEventListener {
 
     /**
      * Load butterfly mod-specific data when a level loads.
+     *
      * @param event The level load event.
      */
     @SubscribeEvent

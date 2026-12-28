@@ -38,7 +38,7 @@ class CodeGenerator:
             if nested:
                 out.write("        {\n")
                 for v in values:
-                    out.write(f"            {enum_type}.{v.upper()},\n")
+                    out.write(f"            {enum_type}.{v.upper()}, ")
                 out.write("        },\n")
             else:
                 out.write(f"            {enum_type}.{values.upper()},\n")
@@ -58,9 +58,8 @@ class CodeGenerator:
             out.write(
                 "package com.bokmcdok.butterflies.butterfly_data;\n\n"
                 "/**\n"
-                " * Generated code - do not modify.\n"
-                " * Provides data that needs to be accessed before butterfly data files are\n"
-                " * loaded.\n"
+                " * Generated code - do not modify. Provides data that needs to be accessed before butterfly data"
+                " * files are loaded.\n"
                 " */\n"
                 " \n"
                 "public class ButterflyInfo {\n"
@@ -71,7 +70,7 @@ class CodeGenerator:
 
             # Write species array
             for name in all_species:
-                out.write(f'            "{name}",\n')
+                out.write(f'        "{name}",\n')
             out.write("    };\n\n")
 
             # Write traits array
@@ -92,7 +91,7 @@ class CodeGenerator:
             )
             for name in all_species:
                 model_type = species_data[name].get("model") if species_data[name] else "BASE"
-                out.write(f'            ButterflyModelType.{model_type.upper()},\n')
+                out.write(f'        ButterflyModelType.{model_type.upper()},\n')
             out.write("    };\n\n")
 
             # End file

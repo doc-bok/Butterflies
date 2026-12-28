@@ -14,6 +14,7 @@ public class ChrysalisRenderer extends DirectionalBaseRenderer<Chrysalis, Chrysa
 
     /**
      * Construction
+     *
      * @param context The current rendering context.
      */
     public ChrysalisRenderer(EntityRendererProvider.Context context) {
@@ -22,7 +23,8 @@ public class ChrysalisRenderer extends DirectionalBaseRenderer<Chrysalis, Chrysa
 
     /**
      * Gets the texture to use.
-     * @param entity The  entity.
+     *
+     * @param entity The entity.
      * @return The texture to use for this entity.
      */
     @Override
@@ -33,14 +35,13 @@ public class ChrysalisRenderer extends DirectionalBaseRenderer<Chrysalis, Chrysa
 
     /**
      * Scale the entity down.
-     * @param entity The  entity.
+     *
+     * @param entity The entity.
      * @param poses The current entity pose.
      * @param scale The scale that should be applied.
      */
     @Override
-    protected void scale(@NotNull Chrysalis entity,
-                         PoseStack poses,
-                         float scale) {
+    protected void scale(@NotNull Chrysalis entity, PoseStack poses, float scale) {
         float s = entity.getRenderScale();
         poses.scale(s, s, s);
     }

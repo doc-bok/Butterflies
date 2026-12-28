@@ -3,6 +3,9 @@ package com.bokmcdok.butterflies.data.worldgen;
 import com.bokmcdok.butterflies.ButterfliesMod;
 import com.bokmcdok.butterflies.butterfly_data.*;
 import com.bokmcdok.butterflies.registries.ButterflyEntityTypeRegistry;
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.List;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
@@ -19,25 +22,26 @@ import net.minecraftforge.common.world.BiomeModifier;
 import net.minecraftforge.common.world.ForgeBiomeModifiers;
 import net.minecraftforge.registries.ForgeRegistries;
 
-import java.util.ArrayList;
-import java.util.EnumMap;
-import java.util.List;
-
-/**
- * Adds biome modifiers for butterfly spawns.
- */
+/** Adds biome modifiers for butterfly spawns. */
 public class ModBiomeModifiers {
 
-    public static final ResourceKey<BiomeModifier> VILLAGE_DESERT_BUTTERFLIES = registerKey("village_desert_butterflies");
-    public static final ResourceKey<BiomeModifier> VILLAGE_PLAINS_BUTTERFLIES = registerKey("village_plains_butterflies");
-    public static final ResourceKey<BiomeModifier> VILLAGE_SAVANNA_BUTTERFLIES = registerKey("village_savanna_butterflies");
-    public static final ResourceKey<BiomeModifier> VILLAGE_SNOWY_BUTTERFLIES = registerKey("village_snowy_butterflies");
-    public static final ResourceKey<BiomeModifier> VILLAGE_TAIGA_BUTTERFLIES = registerKey("village_taiga_butterflies");
+    public static final ResourceKey<BiomeModifier> VILLAGE_DESERT_BUTTERFLIES =
+            registerKey("village_desert_butterflies");
+    public static final ResourceKey<BiomeModifier> VILLAGE_PLAINS_BUTTERFLIES =
+            registerKey("village_plains_butterflies");
+    public static final ResourceKey<BiomeModifier> VILLAGE_SAVANNA_BUTTERFLIES =
+            registerKey("village_savanna_butterflies");
+    public static final ResourceKey<BiomeModifier> VILLAGE_SNOWY_BUTTERFLIES =
+            registerKey("village_snowy_butterflies");
+    public static final ResourceKey<BiomeModifier> VILLAGE_TAIGA_BUTTERFLIES =
+            registerKey("village_taiga_butterflies");
 
     private static final EnumMap<ButterflyHabitat, BiomeProfile> BIOME_PROFILES =
             new EnumMap<>(ButterflyHabitat.class);
+
     /**
      * Entry point.
+     *
      * @param context The context for the biome modifier.
      */
     public static void bootstrap(BootstapContext<BiomeModifier> context) {
@@ -52,19 +56,17 @@ public class ModBiomeModifiers {
 
         // Populate the data.
         for (ButterflyData data : ButterflyRegistry.getButterflyDataCollection()) {
-            for(ButterflyHabitat habitat : data.habitats()) {
+            for (ButterflyHabitat habitat : data.habitats()) {
                 addButterflySpawn(spawners.get(habitat), data);
             }
         }
 
         // Add the biome spawn modifiers.
-        for(ButterflyHabitat habitat : ButterflyHabitat.values()) {
-            if(BIOME_PROFILES.containsKey(habitat)) {
+        for (ButterflyHabitat habitat : ButterflyHabitat.values()) {
+            if (BIOME_PROFILES.containsKey(habitat)) {
                 BiomeProfile profile = BIOME_PROFILES.get(habitat);
-                registerSpawnModifier(context, biomes,
-                        profile.key,
-                        profile.biomeTag,
-                        spawners.get(habitat));
+                registerSpawnModifier(
+                        context, biomes, profile.key, profile.biomeTag, spawners.get(habitat));
             }
         }
 
@@ -72,51 +74,71 @@ public class ModBiomeModifiers {
         registerVillageSpawnModifiers(context, biomes, spawners.get(ButterflyHabitat.VILLAGES));
 
         // Finally register the structures.
-        context.register(registerKey("peacemaker_lair"), new ForgeBiomeModifiers.AddFeaturesBiomeModifier(
-                biomes.getOrThrow(BiomeTags.IS_OVERWORLD),
-                HolderSet.direct(placedFeatures.getOrThrow(ModPlacedFeatures.PEACEMAKER_LAIR)),
-                GenerationStep.Decoration.UNDERGROUND_STRUCTURES));
+        context.register(
+                registerKey("peacemaker_lair"),
+                new ForgeBiomeModifiers.AddFeaturesBiomeModifier(
+                        biomes.getOrThrow(BiomeTags.IS_OVERWORLD),
+                        HolderSet.direct(
+                                placedFeatures.getOrThrow(ModPlacedFeatures.PEACEMAKER_LAIR)),
+                        GenerationStep.Decoration.UNDERGROUND_STRUCTURES));
     }
 
     /**
      * Helper method to add spawn data.
+     *
      * @param spawnerData The spawner data to modify.
      * @param data The butterfly data to add.
      */
-    private static void addButterflySpawn(List<MobSpawnSettings.SpawnerData> spawnerData,
-                                          ButterflyData data) {
+    private static void addButterflySpawn(
+            List<MobSpawnSettings.SpawnerData> spawnerData, ButterflyData data) {
         SpawnProfile profile = getSpawnProfile(data.rarity());
         int butterflyIndex = data.butterflyIndex();
 
-        spawnerData.add(new MobSpawnSettings.SpawnerData(
-                ButterflyEntityTypeRegistry.BUTTERFLIES.get(butterflyIndex).get(),
-                profile.weight, profile.minCount, profile.maxCount));
+        spawnerData.add(
+                new MobSpawnSettings.SpawnerData(
+                        ButterflyEntityTypeRegistry.BUTTERFLIES.get(butterflyIndex).get(),
+                        profile.weight,
+                        profile.minCount,
+                        profile.maxCount));
 
-        if(data.getBaseButterflyIndex() == butterflyIndex
-            && data.eggMultiplier() != EggMultiplier.NONE) {
-            spawnerData.add(new MobSpawnSettings.SpawnerData(
-                    ButterflyEntityTypeRegistry.CATERPILLARS.get(butterflyIndex).get(),
-                    profile.weight, profile.minCount, profile.maxCount));
-            spawnerData.add(new MobSpawnSettings.SpawnerData(
-                    ButterflyEntityTypeRegistry.BUTTERFLY_EGGS.get(butterflyIndex).get(),
-                    profile.weight, profile.minCount, profile.maxCount));
-            spawnerData.add(new MobSpawnSettings.SpawnerData(
-                    ButterflyEntityTypeRegistry.CHRYSALISES.get(butterflyIndex).get(),
-                    profile.weight, profile.minCount, profile.maxCount));
+        if (data.getBaseButterflyIndex() == butterflyIndex
+                && data.eggMultiplier() != EggMultiplier.NONE) {
+            spawnerData.add(
+                    new MobSpawnSettings.SpawnerData(
+                            ButterflyEntityTypeRegistry.CATERPILLARS.get(butterflyIndex).get(),
+                            profile.weight,
+                            profile.minCount,
+                            profile.maxCount));
+            spawnerData.add(
+                    new MobSpawnSettings.SpawnerData(
+                            ButterflyEntityTypeRegistry.BUTTERFLY_EGGS.get(butterflyIndex).get(),
+                            profile.weight,
+                            profile.minCount,
+                            profile.maxCount));
+            spawnerData.add(
+                    new MobSpawnSettings.SpawnerData(
+                            ButterflyEntityTypeRegistry.CHRYSALISES.get(butterflyIndex).get(),
+                            profile.weight,
+                            profile.minCount,
+                            profile.maxCount));
         }
     }
 
     /**
      * Helper to register a key for the spawner data.
+     *
      * @param name The key name.
      * @return A new ResourceKey.
      */
     private static ResourceKey<BiomeModifier> registerKey(String name) {
-        return ResourceKey.create(ForgeRegistries.Keys.BIOME_MODIFIERS, new ResourceLocation(ButterfliesMod.MOD_ID, name));
+        return ResourceKey.create(
+                ForgeRegistries.Keys.BIOME_MODIFIERS,
+                new ResourceLocation(ButterfliesMod.MOD_ID, name));
     }
 
     /**
      * Registers a new spawn modifier.
+     *
      * @param context The context for the biome modifier.
      * @param biomes The holder for the biomes.
      * @param key The key to use for the spawn modifier.
@@ -130,13 +152,15 @@ public class ModBiomeModifiers {
             TagKey<Biome> biomeTag,
             List<MobSpawnSettings.SpawnerData> spawnerData) {
 
-        context.register(key, new ForgeBiomeModifiers.AddSpawnsBiomeModifier(
-                biomes.getOrThrow(biomeTag),
-                spawnerData));
+        context.register(
+                key,
+                new ForgeBiomeModifiers.AddSpawnsBiomeModifier(
+                        biomes.getOrThrow(biomeTag), spawnerData));
     }
 
     /**
      * Registers all village spawn modifiers.
+     *
      * @param context The context for the biome modifier.
      * @param biomes The holder for the biomes.
      * @param spawnerData The spawns to add.
@@ -146,20 +170,41 @@ public class ModBiomeModifiers {
             HolderGetter<Biome> biomes,
             List<MobSpawnSettings.SpawnerData> spawnerData) {
 
-        registerSpawnModifier(context, biomes, VILLAGE_DESERT_BUTTERFLIES,
-                BiomeTags.HAS_VILLAGE_DESERT, spawnerData);
-        registerSpawnModifier(context, biomes, VILLAGE_PLAINS_BUTTERFLIES,
-                BiomeTags.HAS_VILLAGE_PLAINS, spawnerData);
-        registerSpawnModifier(context, biomes, VILLAGE_SAVANNA_BUTTERFLIES,
-                BiomeTags.HAS_VILLAGE_SAVANNA, spawnerData);
-        registerSpawnModifier(context, biomes, VILLAGE_SNOWY_BUTTERFLIES,
-                BiomeTags.HAS_VILLAGE_SNOWY, spawnerData);
-        registerSpawnModifier(context, biomes, VILLAGE_TAIGA_BUTTERFLIES,
-                BiomeTags.HAS_VILLAGE_TAIGA, spawnerData);
+        registerSpawnModifier(
+                context,
+                biomes,
+                VILLAGE_DESERT_BUTTERFLIES,
+                BiomeTags.HAS_VILLAGE_DESERT,
+                spawnerData);
+        registerSpawnModifier(
+                context,
+                biomes,
+                VILLAGE_PLAINS_BUTTERFLIES,
+                BiomeTags.HAS_VILLAGE_PLAINS,
+                spawnerData);
+        registerSpawnModifier(
+                context,
+                biomes,
+                VILLAGE_SAVANNA_BUTTERFLIES,
+                BiomeTags.HAS_VILLAGE_SAVANNA,
+                spawnerData);
+        registerSpawnModifier(
+                context,
+                biomes,
+                VILLAGE_SNOWY_BUTTERFLIES,
+                BiomeTags.HAS_VILLAGE_SNOWY,
+                spawnerData);
+        registerSpawnModifier(
+                context,
+                biomes,
+                VILLAGE_TAIGA_BUTTERFLIES,
+                BiomeTags.HAS_VILLAGE_TAIGA,
+                spawnerData);
     }
 
     /**
      * Helper to get the spawn rates based on the Rarity attribute.
+     *
      * @param rarity The rarity of the butterfly.
      * @return The spawn rates.
      */
@@ -172,18 +217,40 @@ public class ModBiomeModifiers {
     }
 
     private record SpawnProfile(int weight, int minCount, int maxCount) {}
+
     private record BiomeProfile(ResourceKey<BiomeModifier> key, TagKey<Biome> biomeTag) {}
-    
+
     static {
-        BIOME_PROFILES.put(ButterflyHabitat.FORESTS, new BiomeProfile(registerKey("forest_butterflies"), BiomeTags.IS_FOREST));
-        BIOME_PROFILES.put(ButterflyHabitat.HILLS, new BiomeProfile(registerKey("hill_butterflies"), BiomeTags.IS_HILL));
-        BIOME_PROFILES.put(ButterflyHabitat.ICE, new BiomeProfile(registerKey("ice_butterflies"), Tags.Biomes.IS_SNOWY));
-        BIOME_PROFILES.put(ButterflyHabitat.JUNGLES, new BiomeProfile(registerKey("jungle_butterflies"), BiomeTags.IS_JUNGLE));
-        BIOME_PROFILES.put(ButterflyHabitat.NETHER, new BiomeProfile(registerKey("nether_butterflies"), BiomeTags.IS_NETHER));
-        BIOME_PROFILES.put(ButterflyHabitat.PLAINS, new BiomeProfile(registerKey("plains_butterflies"), Tags.Biomes.IS_PLAINS));
-        BIOME_PROFILES.put(ButterflyHabitat.PLATEAUS, new BiomeProfile(registerKey("plateau_butterflies"), Tags.Biomes.IS_PLATEAU));
-        BIOME_PROFILES.put(ButterflyHabitat.SAVANNAS, new BiomeProfile(registerKey("savanna_butterflies"), BiomeTags.IS_SAVANNA));
-        BIOME_PROFILES.put(ButterflyHabitat.WETLANDS, new BiomeProfile(registerKey("wetlands_butterflies"), Tags.Biomes.IS_WET_OVERWORLD));
-        BIOME_PROFILES.put(ButterflyHabitat.END, new BiomeProfile(registerKey("end_butterflies"), BiomeTags.IS_END));
+        BIOME_PROFILES.put(
+                ButterflyHabitat.FORESTS,
+                new BiomeProfile(registerKey("forest_butterflies"), BiomeTags.IS_FOREST));
+        BIOME_PROFILES.put(
+                ButterflyHabitat.HILLS,
+                new BiomeProfile(registerKey("hill_butterflies"), BiomeTags.IS_HILL));
+        BIOME_PROFILES.put(
+                ButterflyHabitat.ICE,
+                new BiomeProfile(registerKey("ice_butterflies"), Tags.Biomes.IS_SNOWY));
+        BIOME_PROFILES.put(
+                ButterflyHabitat.JUNGLES,
+                new BiomeProfile(registerKey("jungle_butterflies"), BiomeTags.IS_JUNGLE));
+        BIOME_PROFILES.put(
+                ButterflyHabitat.NETHER,
+                new BiomeProfile(registerKey("nether_butterflies"), BiomeTags.IS_NETHER));
+        BIOME_PROFILES.put(
+                ButterflyHabitat.PLAINS,
+                new BiomeProfile(registerKey("plains_butterflies"), Tags.Biomes.IS_PLAINS));
+        BIOME_PROFILES.put(
+                ButterflyHabitat.PLATEAUS,
+                new BiomeProfile(registerKey("plateau_butterflies"), Tags.Biomes.IS_PLATEAU));
+        BIOME_PROFILES.put(
+                ButterflyHabitat.SAVANNAS,
+                new BiomeProfile(registerKey("savanna_butterflies"), BiomeTags.IS_SAVANNA));
+        BIOME_PROFILES.put(
+                ButterflyHabitat.WETLANDS,
+                new BiomeProfile(
+                        registerKey("wetlands_butterflies"), Tags.Biomes.IS_WET_OVERWORLD));
+        BIOME_PROFILES.put(
+                ButterflyHabitat.END,
+                new BiomeProfile(registerKey("end_butterflies"), BiomeTags.IS_END));
     }
 }

@@ -1,5 +1,8 @@
 package com.bokmcdok.butterflies.butterfly_data;
 
+import java.util.HashSet;
+import java.util.Objects;
+import java.util.Set;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
@@ -8,19 +11,14 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.registries.ForgeRegistries;
 
-import java.util.HashSet;
-import java.util.Objects;
-import java.util.Set;
-
-/**
- * Holds the landing rules for a butterfly.
- */
+/** Holds the landing rules for a butterfly. */
 public final class LandingRules {
     private final Set<Block> landingBlocks;
     private final TagKey<Block>[] landingBlockTags;
 
     /**
      * Construction - pregenerate the landing rules
+     *
      * @param extraLandingBlocks The list of Resource Locations and Tags
      */
     public LandingRules(Set<String> extraLandingBlocks) {
@@ -41,6 +39,7 @@ public final class LandingRules {
 
     /**
      * Check if the current block is a valid landing block.
+     *
      * @param state The block state to check.
      * @return TRUE if the butterfly can land on the block.
      */
@@ -60,12 +59,12 @@ public final class LandingRules {
 
     /**
      * Helper method to ensure Resource Locations are valid.
+     *
      * @param raw The raw string used to create a Resource Location.
      * @param fieldName The name of the field.
      * @return A valid Resource Location.
      */
-    private static ResourceLocation requireResourceLocation(String raw,
-                                                            String fieldName) {
+    private static ResourceLocation requireResourceLocation(String raw, String fieldName) {
         Objects.requireNonNull(raw, fieldName + " must not be null");
 
         String normalized = raw.strip();
@@ -76,8 +75,7 @@ public final class LandingRules {
         ResourceLocation id = ResourceLocation.tryParse(normalized);
         if (id == null) {
             throw new IllegalArgumentException(
-                    fieldName + " has invalid ResourceLocation syntax: '" + raw + "'"
-            );
+                    fieldName + " has invalid ResourceLocation syntax: '" + raw + "'");
         }
 
         return id;
@@ -85,6 +83,7 @@ public final class LandingRules {
 
     /**
      * Helper method to ensure the Block is valid.
+     *
      * @param raw The raw string used to create a Resource Location.
      * @return A valid Block.
      */
@@ -93,9 +92,7 @@ public final class LandingRules {
 
         Block block = ForgeRegistries.BLOCKS.getValue(id);
         if (block == null) {
-            throw new IllegalArgumentException(
-                    "Unknown landing block: '" + raw + "' (" + id + ")"
-            );
+            throw new IllegalArgumentException("Unknown landing block: '" + raw + "' (" + id + ")");
         }
 
         return block;
@@ -103,6 +100,7 @@ public final class LandingRules {
 
     /**
      * Helper method to ensure the Block Tag is valid.
+     *
      * @param raw The raw string used to create a Resource Location.
      * @return A valid Block Tag.
      */
@@ -111,8 +109,7 @@ public final class LandingRules {
 
         if (!raw.startsWith("#")) {
             throw new IllegalArgumentException(
-                    "Landing block tag must start with '#': '" + raw + "'"
-            );
+                    "Landing block tag must start with '#': '" + raw + "'");
         }
 
         ResourceLocation id = requireResourceLocation(raw.substring(1), "landing block tag");

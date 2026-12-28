@@ -11,42 +11,37 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * The GUI screen for a butterfly page.
- */
+/** The GUI screen for a butterfly page. */
 @OnlyIn(Dist.CLIENT)
 public class ButterflyScrollScreen extends Screen {
 
     private final int butterflyIndex;
 
-    /**
-     * Constructs a basic butterfly page screen.
-     */
+    /** Constructs a basic butterfly page screen. */
     public ButterflyScrollScreen(int butterflyIndex) {
         super(GameNarrator.NO_TITLE);
 
         this.butterflyIndex = butterflyIndex;
     }
 
-    /**
-     * Called when the screen initialises.
-     */
+    /** Called when the screen initialises. */
     @Override
     protected void init() {
         super.init();
         this.createMenuControls();
     }
 
-    /**
-     * Creates a close button for the screen.
-     */
+    /** Creates a close button for the screen. */
     protected void createMenuControls() {
-        this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, (button) ->
-                this.onClose()).bounds(this.width / 2 - 100, 196, 200, 20).build());
+        this.addRenderableWidget(
+                Button.builder(CommonComponents.GUI_DONE, button -> this.onClose())
+                        .bounds(this.width / 2 - 100, 196, 200, 20)
+                        .build());
     }
 
     /**
      * Render the screen.
+     *
      * @param guiGraphics The graphics buffer for the gui.
      * @param x The x position of the cursor.
      * @param y The y position of the cursor.

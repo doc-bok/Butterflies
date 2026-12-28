@@ -10,24 +10,21 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Blocks;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * Handles butterflies flying around mud puddles to gain nutrients.
- */
+/** Handles butterflies flying around mud puddles to gain nutrients. */
 public class ButterflyMudPuddlingGoal extends MoveToBlockGoal {
 
     //  The butterfly using this goal.
     private final Butterfly butterfly;
 
-    public ButterflyMudPuddlingGoal(Butterfly mob,
-                                    double speedModifier,
-                                    int searchRange,
-                                    int verticalSearchRange) {
+    public ButterflyMudPuddlingGoal(
+            Butterfly mob, double speedModifier, int searchRange, int verticalSearchRange) {
         super(mob, speedModifier, searchRange, verticalSearchRange);
         this.butterfly = mob;
     }
 
     /**
      * Set the accepted distance for mud puddling to provide benefits.
+     *
      * @return The distance at which mud puddling starts reducing age.
      */
     @Override
@@ -37,6 +34,7 @@ public class ButterflyMudPuddlingGoal extends MoveToBlockGoal {
 
     /**
      * Stop using if time of day changes to an inactive time.
+     *
      * @return Whether the goal can continue being active.
      */
     @Override
@@ -46,6 +44,7 @@ public class ButterflyMudPuddlingGoal extends MoveToBlockGoal {
 
     /**
      * Butterflies can only mud puddle when active.
+     *
      * @return TRUE if the butterfly can mud puddle right now.
      */
     @Override
@@ -55,6 +54,7 @@ public class ButterflyMudPuddlingGoal extends MoveToBlockGoal {
 
     /**
      * Make the butterfly recalculate its path more often.
+     *
      * @return TRUE every half second.
      */
     @Override
@@ -62,10 +62,7 @@ public class ButterflyMudPuddlingGoal extends MoveToBlockGoal {
         return this.tryTicks % 10 == 0;
     }
 
-    /**
-     * Update the butterfly's movement, reducing their age if they are close to
-     * the mud puddle.
-     */
+    /** Update the butterfly's movement, reducing their age if they are close to the mud puddle. */
     @Override
     public void tick() {
         ++this.tryTicks;
@@ -75,7 +72,10 @@ public class ButterflyMudPuddlingGoal extends MoveToBlockGoal {
             // Don't allow butterflies to have an age outside its lifespan
             ButterflyData data = this.butterfly.getData();
             if (data.getOverallLifeSpan() != ButterflyLifespan.IMMORTAL) {
-                int newAge = Math.max(this.butterfly.getData().butterflyLifespan(), this.butterfly.getAge() - 2);
+                int newAge =
+                        Math.max(
+                                this.butterfly.getData().butterflyLifespan(),
+                                this.butterfly.getAge() - 2);
                 this.butterfly.setAge(newAge);
             }
 
@@ -91,19 +91,24 @@ public class ButterflyMudPuddlingGoal extends MoveToBlockGoal {
 
     /**
      * Used for debug information.
+     *
      * @return The name of the goal.
      */
     @NotNull
     @Override
     public String toString() {
-        return "Mud Puddle / Target = [" + this.getMoveToTarget() +
-                "] / Position = [" + this.butterfly.blockPosition() +
-                "] / Age = [" + this.butterfly.getAge() +
-                "]";
+        return "Mud Puddle / Target = ["
+                + this.getMoveToTarget()
+                + "] / Position = ["
+                + this.butterfly.blockPosition()
+                + "] / Age = ["
+                + this.butterfly.getAge()
+                + "]";
     }
 
     /**
      * Tells the goal if the butterfly is close to the mud puddle.
+     *
      * @return TRUE if the butterfly is close enough.
      */
     @Override
@@ -113,13 +118,13 @@ public class ButterflyMudPuddlingGoal extends MoveToBlockGoal {
 
     /**
      * Tells the base goal which blocks are valid targets.
+     *
      * @param levelReader Gives access to the level.
      * @param blockPos The block position to check.
      * @return TRUE if the block is a valid target.
      */
     @Override
-    protected boolean isValidTarget(@NotNull LevelReader levelReader,
-                                    @NotNull BlockPos blockPos) {
+    protected boolean isValidTarget(@NotNull LevelReader levelReader, @NotNull BlockPos blockPos) {
         var state = levelReader.getBlockState(blockPos);
         if (!state.is(Blocks.WATER)) {
             return false;
@@ -132,16 +137,18 @@ public class ButterflyMudPuddlingGoal extends MoveToBlockGoal {
     }
 
     /**
-     * Override so the butterfly moves to the specified target block and
-     * "orbits" around it, not just the block above it.
+     * Override so the butterfly moves to the specified target block and "orbits" around it, not
+     * just the block above it.
      */
     @Override
     protected void moveMobToBlock() {
         RandomSource random = this.mob.getRandom();
-        this.mob.getNavigation().moveTo(
-                (double)this.blockPos.getX() + (3.0 * random.nextDouble()) - 1.5,
-                (double)this.blockPos.getY() + random.nextDouble() + 1.0,
-                (double)this.blockPos.getZ() + (3.0 * random.nextDouble()) - 1.5,
-                this.speedModifier);
+        this.mob
+                .getNavigation()
+                .moveTo(
+                        (double) this.blockPos.getX() + (3.0 * random.nextDouble()) - 1.5,
+                        (double) this.blockPos.getY() + random.nextDouble() + 1.0,
+                        (double) this.blockPos.getZ() + (3.0 * random.nextDouble()) - 1.5,
+                        this.speedModifier);
     }
 }

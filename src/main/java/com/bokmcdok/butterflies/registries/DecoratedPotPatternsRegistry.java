@@ -5,9 +5,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 
-/**
- * Registers pottery patterns.
- */
+/** Registers pottery patterns. */
 public class DecoratedPotPatternsRegistry {
 
     // An instance of a deferred registry we use to register patterns.
@@ -17,12 +15,13 @@ public class DecoratedPotPatternsRegistry {
     public static final RegistryObject<String> BUTTERFLY_POT_PATTERN;
 
     static {
-        DECORATED_POT_PATTERNS = DeferredRegister.create(Registries.DECORATED_POT_PATTERNS, ButterfliesMod.MOD_ID);
-        BUTTERFLY_POT_PATTERN = DECORATED_POT_PATTERNS.register("butterfly_pottery_pattern", () -> "butterfly_pottery_pattern");
+        DECORATED_POT_PATTERNS =
+                DeferredRegister.create(Registries.DECORATED_POT_PATTERNS, ButterfliesMod.MOD_ID);
+        BUTTERFLY_POT_PATTERN =
+                DECORATED_POT_PATTERNS.register(
+                        "butterfly_pottery_pattern", () -> "butterfly_pottery_pattern");
     }
 
-    /**
-     * Prevent construction.
-     */
+    /** Prevent construction. */
     private DecoratedPotPatternsRegistry() {}
 }

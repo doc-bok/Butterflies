@@ -16,14 +16,13 @@ import net.minecraftforge.event.entity.living.MobSpawnEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/**
- * Holds event listeners for entities.
- */
+/** Holds event listeners for entities. */
 @Mod.EventBusSubscriber(modid = ButterfliesMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class MobSpawnEventListener {
 
     /**
      * Handle mobs being replaced on spawn.
+     *
      * @param event The event context.
      */
     @SubscribeEvent
@@ -33,8 +32,9 @@ public class MobSpawnEventListener {
     }
 
     /**
-     * If a villager, illager, or witch is killed by a peacemaker butterfly
-     * then it shouldn't drop loot.
+     * If a villager, illager, or witch is killed by a peacemaker butterfly then it shouldn't drop
+     * loot.
+     *
      * @param event The drop event to cancel
      */
     @SubscribeEvent
@@ -49,6 +49,7 @@ public class MobSpawnEventListener {
 
     /**
      * Occasionally replace an iron golem with a butterfly golem.
+     *
      * @param event The event context.
      */
     @SuppressWarnings({"deprecation", "OverrideOnly"})
@@ -57,15 +58,21 @@ public class MobSpawnEventListener {
             IronGolem ironGolem = (IronGolem) event.getEntity();
 
             // Read probability from the configs.
-            if (ironGolem.getRandom().nextInt(1000) < ButterfliesConfig.Common.butterflyGolemSpawnChance.get()) {
+            if (ironGolem.getRandom().nextInt(1000)
+                    < ButterfliesConfig.Common.butterflyGolemSpawnChance.get()) {
                 ServerLevelAccessor level = event.getLevel();
                 EntityType<IronGolem> entityType = EntityTypeRegistry.BUTTERFLY_GOLEM.get();
 
-                if (ForgeEventFactory.canLivingConvert(ironGolem, entityType, (x) -> {
-                })) {
-                    IronGolem newMob = tryConvertMob(level, ironGolem, entityType, false);//ironGolem.convertTo(entityType, false);
+                if (ForgeEventFactory.canLivingConvert(ironGolem, entityType, x -> {})) {
+                    IronGolem newMob =
+                            tryConvertMob(
+                                    level,
+                                    ironGolem,
+                                    entityType,
+                                    false); // ironGolem.convertTo(entityType, false);
                     if (newMob != null) {
-                        newMob.finalizeSpawn(level,
+                        newMob.finalizeSpawn(
+                                level,
                                 level.getCurrentDifficultyAt(newMob.blockPosition()),
                                 MobSpawnType.CONVERSION,
                                 null,
@@ -89,10 +96,12 @@ public class MobSpawnEventListener {
 
     /**
      * Some Illagers and Villagers may be infected with Peacemaker Butterflies.
+     *
      * @param event The event context.
      */
     private static void trySpawnPeacemakerButterfly(MobSpawnEvent.FinalizeSpawn event) {
-        if (PeacemakerButterfly.tryPossess(event.getLevel(), event.getEntity(), event.getSpawnType())) {
+        if (PeacemakerButterfly.tryPossess(
+                event.getLevel(), event.getEntity(), event.getSpawnType())) {
             event.setCanceled(true);
             event.setSpawnCancelled(true);
         }
@@ -100,6 +109,7 @@ public class MobSpawnEventListener {
 
     /**
      * Try and convert a mob from one to another without calling `addFreshEntity()`
+     *
      * @param level The current server level accessor.
      * @param from The entity to convert from.
      * @param to The entity type to convert to.
@@ -107,10 +117,8 @@ public class MobSpawnEventListener {
      * @return The new mob, if one is created.
      * @param <T> The new mob's class.
      */
-    public static <T extends Mob> T tryConvertMob(ServerLevelAccessor level,
-                                                  Mob from,
-                                                  EntityType<T> to,
-                                                  boolean includeEquipment) {
+    public static <T extends Mob> T tryConvertMob(
+            ServerLevelAccessor level, Mob from, EntityType<T> to, boolean includeEquipment) {
         if (from.isRemoved()) {
             return null;
         } else {
@@ -135,11 +143,12 @@ public class MobSpawnEventListener {
                 if (includeEquipment) {
                     converted.setCanPickUpLoot(from.canPickUpLoot());
 
-                    for(EquipmentSlot equipmentslot : EquipmentSlot.values()) {
+                    for (EquipmentSlot equipmentslot : EquipmentSlot.values()) {
                         ItemStack itemstack = from.getItemBySlot(equipmentslot);
                         if (!itemstack.isEmpty()) {
                             converted.setItemSlot(equipmentslot, itemstack.copyAndClear());
-                            converted.setDropChance(equipmentslot, from.getEquipmentDropChance(equipmentslot));
+                            converted.setDropChance(
+                                    equipmentslot, from.getEquipmentDropChance(equipmentslot));
                         }
                     }
                 }

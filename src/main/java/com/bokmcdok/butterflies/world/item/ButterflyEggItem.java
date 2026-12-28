@@ -4,6 +4,7 @@ import com.bokmcdok.butterflies.butterfly_data.ButterflyData;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyInfo;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyRegistry;
 import com.bokmcdok.butterflies.world.entity.animal.ButterflyEgg;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -22,11 +23,7 @@ import net.minecraft.world.level.block.LeavesBlock;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
-
-/**
- * An egg that will eventually hatch into a caterpillar.
- */
+/** An egg that will eventually hatch into a caterpillar. */
 public class ButterflyEggItem extends Item implements ButterflyContainerItem {
 
     //  The name this item is registered under.
@@ -39,33 +36,36 @@ public class ButterflyEggItem extends Item implements ButterflyContainerItem {
 
     /**
      * Construction
+     *
      * @param butterflyIndex The butterfly index of this item.
      * @param properties The item properties.
      */
-    public ButterflyEggItem(int butterflyIndex,
-                            Item.Properties properties) {
+    public ButterflyEggItem(int butterflyIndex, Item.Properties properties) {
         super(properties);
         this.butterflyIndex = butterflyIndex;
     }
 
     /**
      * Adds some tooltips.
+     *
      * @param stack The item stack.
      * @param level The current level.
      * @param components The current text components.
      * @param tooltipFlag Is this a tooltip?
      */
     @Override
-    public void appendHoverText(@NotNull ItemStack stack,
-                                @Nullable Level level,
-                                @NotNull List<Component> components,
-                                @NotNull TooltipFlag tooltipFlag) {
+    public void appendHoverText(
+            @NotNull ItemStack stack,
+            @Nullable Level level,
+            @NotNull List<Component> components,
+            @NotNull TooltipFlag tooltipFlag) {
         components.add(helperTooltip("tooltip.butterflies.place_egg"));
         super.appendHoverText(stack, level, components, tooltipFlag);
     }
 
     /**
      * Get the butterfly index.
+     *
      * @return The butterfly index.
      */
     @Override
@@ -75,6 +75,7 @@ public class ButterflyEggItem extends Item implements ButterflyContainerItem {
 
     /**
      * If used on a leaf block will place the egg.
+     *
      * @param context The context of the use action.
      * @return The result of the use action.
      */
@@ -96,7 +97,11 @@ public class ButterflyEggItem extends Item implements ButterflyContainerItem {
                     ButterflyData data = ButterflyRegistry.getEntry(this.butterflyIndex);
                     if (data != null) {
                         ResourceLocation eggEntity = data.getButterflyEggEntity();
-                        ButterflyEgg.spawn((ServerLevel) context.getLevel(), eggEntity, clickedPos.relative(clickedFace), clickedFace.getOpposite());
+                        ButterflyEgg.spawn(
+                                (ServerLevel) context.getLevel(),
+                                eggEntity,
+                                clickedPos.relative(clickedFace),
+                                clickedFace.getOpposite());
                     }
                 } else {
                     player.playSound(SoundEvents.SLIME_SQUISH_SMALL, 1F, 1F);

@@ -15,8 +15,8 @@ import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 
 /**
- * Helper class that renders debug information for entities implementing DebugInfoSupplier.
- * This debug info is shown only if enabled in server config.
+ * Helper class that renders debug information for entities implementing DebugInfoSupplier. This
+ * debug info is shown only if enabled in server config.
  */
 @OnlyIn(Dist.CLIENT)
 public class EntityDebugInfoRenderer {
@@ -24,12 +24,12 @@ public class EntityDebugInfoRenderer {
     /**
      * Renders debug information above the entity if enabled.
      *
-     * @param <T>                   The entity type that extends Entity and implements DebugInfoSupplier
-     * @param entity                The entity to render debug info for
-     * @param poseStack             The current rendering pose stack
-     * @param multiBufferSource     The buffer source for rendering
-     * @param cameraOrientation     The orientation quaternion of the camera
-     * @param font                  The font renderer
+     * @param <T> The entity type that extends Entity and implements DebugInfoSupplier
+     * @param entity The entity to render debug info for
+     * @param poseStack The current rendering pose stack
+     * @param multiBufferSource The buffer source for rendering
+     * @param cameraOrientation The orientation quaternion of the camera
+     * @param font The font renderer
      * @param packedLightCoordinates The packed light coordinates for the render
      */
     public static <T extends Entity & DebugInfoSupplier> void renderDebugInfo(

@@ -7,9 +7,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 
-/**
- * This class registers new creative tabs for the Butterflies Mod
- */
+/** This class registers new creative tabs for the Butterflies Mod */
 public class CreativeTabRegistry {
 
     // An instance of a deferred registry we use to register items.
@@ -19,17 +17,18 @@ public class CreativeTabRegistry {
     public static RegistryObject<CreativeModeTab> BUTTERFLY_CREATIVE_TAB;
 
     static {
-        CREATIVE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ButterfliesMod.MOD_ID);
-        BUTTERFLY_CREATIVE_TAB = CREATIVE_TABS.register("butterfly_creative_tab",
-                () -> CreativeModeTab.builder()
-                        .title(Component.translatable("itemGroup.butterfly_tab"))
-                        .icon(ItemRegistry.BUTTERFLY_BOOK.get()::getDefaultInstance)
-                        .build()
-        );
+        CREATIVE_TABS =
+                DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ButterfliesMod.MOD_ID);
+        BUTTERFLY_CREATIVE_TAB =
+                CREATIVE_TABS.register(
+                        "butterfly_creative_tab",
+                        () ->
+                                CreativeModeTab.builder()
+                                        .title(Component.translatable("itemGroup.butterfly_tab"))
+                                        .icon(ItemRegistry.BUTTERFLY_BOOK.get()::getDefaultInstance)
+                                        .build());
     }
 
-    /**
-     * Prevent construction.
-     */
+    /** Prevent construction. */
     private CreativeTabRegistry() {}
 }

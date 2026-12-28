@@ -19,6 +19,7 @@ public class PeacemakerWanderingTrader extends WanderingTrader implements Peacem
 
     /**
      * Butterflies make their hosts faster, stronger, and tougher
+     *
      * @return Attributes for the entity
      */
     @NotNull
@@ -30,16 +31,18 @@ public class PeacemakerWanderingTrader extends WanderingTrader implements Peacem
 
     /**
      * Create a peacemaker wandering trader.
+     *
      * @param type The entity type
      * @param level The current level
      */
-    public PeacemakerWanderingTrader(EntityType<? extends PeacemakerWanderingTrader> type,
-                                     Level level) {
+    public PeacemakerWanderingTrader(
+            EntityType<? extends PeacemakerWanderingTrader> type, Level level) {
         super(type, level);
     }
 
     /**
      * Spawn a peacemaker butterfly after death
+     *
      * @param damageSource The source of the damage that killed the villager
      */
     @Override

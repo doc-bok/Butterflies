@@ -4,6 +4,7 @@ import com.bokmcdok.butterflies.ButterfliesMod;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyInfo;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyRegistry;
 import com.bokmcdok.butterflies.world.entity.DebugInfoSupplier;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -27,11 +28,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 
-import javax.annotation.Nullable;
-
-/**
- * Creates the Caterpillar behavior.
- */
+/** Creates the Caterpillar behavior. */
 public class Caterpillar extends DirectionalCreature implements DebugInfoSupplier {
 
     //  The name this block is registered under.
@@ -50,24 +47,25 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
     private static final double CATERPILLAR_SPEED = 0.00325d;
 
     // The current position the caterpillar is moving toward.
-    @Nullable
-    private Vec3 targetPosition;
+    @Nullable private Vec3 targetPosition;
 
     // Whether gravity is being applied.
     private boolean isNoGravity = true;
 
     /**
      * Spawns a caterpillar at the specified position.
-     * @param level     The current level.
-     * @param location  The resource location of the caterpillar to spawn.
-     * @param position  The position to spawn the caterpillar.
+     *
+     * @param level The current level.
+     * @param location The resource location of the caterpillar to spawn.
+     * @param position The position to spawn the caterpillar.
      * @param direction The direction of "up" for the caterpillar.
      */
-    public static void spawn(ServerLevel level,
-                             ResourceLocation location,
-                             BlockPos position,
-                             Direction direction,
-                             boolean isBottled) {
+    public static void spawn(
+            ServerLevel level,
+            ResourceLocation location,
+            BlockPos position,
+            Direction direction,
+            boolean isBottled) {
         EntityType<?> entityType = ForgeRegistries.ENTITY_TYPES.getValue(location);
         if (entityType != null) {
             Entity entity = entityType.create(level);
@@ -98,7 +96,8 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
                 caterpillar.moveTo(x, y, z, 0.0F, 0.0F);
                 caterpillar.setSurfaceDirection(direction);
 
-                caterpillar.finalizeSpawn(level,
+                caterpillar.finalizeSpawn(
+                        level,
                         level.getCurrentDifficultyAt(position),
                         MobSpawnType.NATURAL,
                         null,
@@ -111,6 +110,7 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
 
     /**
      * Used to add extra parameters to the entity's save data.
+     *
      * @param tag The tag containing the extra save data.
      */
     @Override
@@ -121,6 +121,7 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
 
     /**
      * Reduce the size of the caterpillar - they are small!
+     *
      * @return The new size of the caterpillar.
      */
     public float getRenderScale() {
@@ -132,20 +133,21 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
 
     /**
      * If a player hits a caterpillar it will be converted to an item in their inventory.
+     *
      * @param damageSource The source of the damage.
      * @param damage The amount of damage.
      * @return The result from hurting the caterpillar.
      */
     @Override
-    public boolean hurt(@NotNull DamageSource damageSource,
-                        float damage) {
+    public boolean hurt(@NotNull DamageSource damageSource, float damage) {
         if (damageSource.getEntity() instanceof Player player) {
             if (level().isClientSide) {
                 player.playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1F, 1F);
             } else {
                 this.remove(RemovalReason.DISCARDED);
 
-                Item caterpillarItem = ForgeRegistries.ITEMS.getValue(this.getData().getCaterpillarItem());
+                Item caterpillarItem =
+                        ForgeRegistries.ITEMS.getValue(this.getData().getCaterpillarItem());
                 if (caterpillarItem != null) {
                     ItemStack itemStack = new ItemStack(caterpillarItem);
                     player.addItem(itemStack);
@@ -160,6 +162,7 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
 
     /**
      * Caterpillars can't be fed by players.
+     *
      * @param stack The item stack the player tried to feed the caterpillar.
      * @return FALSE, indicating it isn't food.
      */
@@ -169,8 +172,8 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
     }
 
     /**
-     * Overrides how an entity handles triggers such as tripwires and pressure
-     * plates. Caterpillars aren't heavy enough to trigger either.
+     * Overrides how an entity handles triggers such as tripwires and pressure plates. Caterpillars
+     * aren't heavy enough to trigger either.
      *
      * @return Always TRUE, so caterpillars ignore block triggers.
      */
@@ -181,6 +184,7 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
 
     /**
      * Ignore wall collisions entirely.
+     *
      * @return Always returns false.
      */
     @Override
@@ -188,17 +192,15 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
         return false;
     }
 
-    /**
-     * Only apply gravity if the caterpillar isn't attached to a block.
-     */
+    /** Only apply gravity if the caterpillar isn't attached to a block. */
     @Override
     public boolean isNoGravity() {
         return this.isNoGravity;
     }
 
     /**
-     * Override this to control if an entity can be pushed or not. Caterpillars
-     * can't be pushed by other entities.
+     * Override this to control if an entity can be pushed or not. Caterpillars can't be pushed by
+     * other entities.
      *
      * @return Always FALSE, so caterpillars cannot be pushed.
      */
@@ -209,6 +211,7 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
 
     /**
      * Override to read any additional save data.
+     *
      * @param tag The tag containing the entity's save data.
      */
     @Override
@@ -233,6 +236,7 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
 
     /**
      * Overridden so that butterfly entities will render at a decent distance.
+     *
      * @param distance The distance to check.
      * @return TRUE if we should render the entity.
      */
@@ -249,19 +253,23 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
 
     /**
      * Create a caterpillar entity.
+     *
      * @param entityType The entity type.
-     * @param level      The level we are creating the entity in.
+     * @param level The level we are creating the entity in.
      */
-    public Caterpillar(EntityType<? extends Caterpillar> entityType,
-                          Level level) {
+    public Caterpillar(EntityType<? extends Caterpillar> entityType, Level level) {
         super(entityType, level);
 
-        setTexture("textures/entity/caterpillar/caterpillar_" + ButterflyRegistry.getSpeciesString(this) + ".png");
+        setTexture(
+                "textures/entity/caterpillar/caterpillar_"
+                        + ButterflyRegistry.getSpeciesString(this)
+                        + ".png");
         setAge(-getData().caterpillarLifespan());
     }
 
     /**
      * Prevent a caterpillar's block position from changing.
+     *
      * @param x The x-position.
      * @param y The y-position.
      * @param z The z-position.
@@ -275,16 +283,14 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
         }
 
         // Only set the position if the block position doesn't change.
-        if (    Mth.floor(x) == this.blockPosition().getX() &&
-                Mth.floor(y) == this.blockPosition().getY() &&
-                Mth.floor(z) == this.blockPosition().getZ()) {
+        if (Mth.floor(x) == this.blockPosition().getX()
+                && Mth.floor(y) == this.blockPosition().getY()
+                && Mth.floor(z) == this.blockPosition().getZ()) {
             super.setPos(x, y, z);
         }
     }
 
-    /**
-     * A custom step for the AI update loop.
-     */
+    /** A custom step for the AI update loop. */
     @Override
     @SuppressWarnings("deprecation")
     protected void customServerAiStep() {
@@ -328,30 +334,33 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
             //  1. We don't have one already
             //  2. After a 1/30 random chance
             //  3. We get too close to the current target position
-            if (this.targetPosition == null ||
-                    this.targetPosition.distanceToSqr(this.position()) < 0.007d ||
-                    this.random.nextInt(30) == 0) {
+            if (this.targetPosition == null
+                    || this.targetPosition.distanceToSqr(this.position()) < 0.007d
+                    || this.random.nextInt(30) == 0) {
 
                 if (this.targetPosition == null) {
                     this.targetPosition = this.position();
                 }
 
                 if (axis == Direction.Axis.X) {
-                    this.targetPosition = new Vec3(
-                            this.targetPosition.x(),
-                            Math.floor(this.targetPosition.y()) + clampedRandomDouble(),
-                            Math.floor(this.targetPosition.z()) + clampedRandomDouble());
+                    this.targetPosition =
+                            new Vec3(
+                                    this.targetPosition.x(),
+                                    Math.floor(this.targetPosition.y()) + clampedRandomDouble(),
+                                    Math.floor(this.targetPosition.z()) + clampedRandomDouble());
                 } else if (axis == Direction.Axis.Y) {
-                    this.targetPosition = new Vec3(
-                            Math.floor(this.targetPosition.x()) + clampedRandomDouble(),
-                            this.targetPosition.y(),
-                            Math.floor(this.targetPosition.z()) + clampedRandomDouble());
+                    this.targetPosition =
+                            new Vec3(
+                                    Math.floor(this.targetPosition.x()) + clampedRandomDouble(),
+                                    this.targetPosition.y(),
+                                    Math.floor(this.targetPosition.z()) + clampedRandomDouble());
 
                 } else {
-                    this.targetPosition = new Vec3(
-                            Math.floor(this.targetPosition.x()) + clampedRandomDouble(),
-                            Math.floor(this.targetPosition.y()) + clampedRandomDouble(),
-                            this.targetPosition.z());
+                    this.targetPosition =
+                            new Vec3(
+                                    Math.floor(this.targetPosition.x()) + clampedRandomDouble(),
+                                    Math.floor(this.targetPosition.y()) + clampedRandomDouble(),
+                                    this.targetPosition.z());
                 }
             }
 
@@ -365,16 +374,15 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
             this.setYRot(this.getYRot() + (float) rotationDelta);
 
             // Spawn Chrysalis.
-            if (this.getIsReleased()
-                    && this.getAge() >= 0
-                    && this.random.nextInt(0, 15) == 0) {
+            if (this.getIsReleased() && this.getAge() >= 0 && this.random.nextInt(0, 15) == 0) {
                 BlockPos surfaceBlockPos = this.getSurfaceBlockPos();
 
                 // If the caterpillar is not on a valid block it will starve instead.
                 Level level = level();
                 if (getData().isValidLandingBlock(level.getBlockState(surfaceBlockPos))) {
                     ResourceLocation newLocation = this.getData().getChrysalisEntity();
-                    Chrysalis.spawn((ServerLevel) level,
+                    Chrysalis.spawn(
+                            (ServerLevel) level,
                             newLocation,
                             this.getSurfaceBlockPos(),
                             this.getSurfaceDirection(),
@@ -388,9 +396,7 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
         }
     }
 
-    /**
-     * Override to define extra data to be synced between server and client.
-     */
+    /** Override to define extra data to be synced between server and client. */
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
@@ -398,8 +404,9 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
     }
 
     /**
-     * Override to change how pushing other entities affects them. Caterpillars
-     * don't push other entities.
+     * Override to change how pushing other entities affects them. Caterpillars don't push other
+     * entities.
+     *
      * @param otherEntity The other entity pushing/being pushed.
      */
     @Override
@@ -408,15 +415,17 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
     }
 
     /**
-     * Return an ambient sound for the caterpillar. If the sound doesn't exist
-     * it just won't play.
+     * Return an ambient sound for the caterpillar. If the sound doesn't exist it just won't play.
+     *
      * @return A reference to the ambient sound.
      */
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {
         if (getData().caterpillarSounds()) {
-            return SoundEvent.createVariableRangeEvent(new ResourceLocation(ButterfliesMod.MOD_ID, ButterflyRegistry.getSpeciesString(this)));
+            return SoundEvent.createVariableRangeEvent(
+                    new ResourceLocation(
+                            ButterfliesMod.MOD_ID, ButterflyRegistry.getSpeciesString(this)));
         }
 
         return super.getAmbientSound();
@@ -424,23 +433,31 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
 
     /**
      * Get the current state, used for debugging.
+     *
      * @return The current goal state.
      */
     @Override
     public String getDebugInfo() {
-        return "Position = [" +
-                String.format("%.3f", this.getX() % 1.f) + ", " +
-                String.format("%.3f", this.getY() % 1.f) + ", " +
-                String.format("%.3f", this.getZ() % 1.f) +
-                "] / BlockPos = [" + this.blockPosition() +
-                "] / SurfaceBlock = [" + this.getSurfaceBlockPos() +
-                "] / SurfaceDirection = [" + this.getSurfaceDirection().getName() +
-                "] / IsNoGravity = [" + this.isNoGravity +
-                "]";
+        return "Position = ["
+                + String.format("%.3f", this.getX() % 1.f)
+                + ", "
+                + String.format("%.3f", this.getY() % 1.f)
+                + ", "
+                + String.format("%.3f", this.getZ() % 1.f)
+                + "] / BlockPos = ["
+                + this.blockPosition()
+                + "] / SurfaceBlock = ["
+                + this.getSurfaceBlockPos()
+                + "] / SurfaceDirection = ["
+                + this.getSurfaceDirection().getName()
+                + "] / IsNoGravity = ["
+                + this.isNoGravity
+                + "]";
     }
 
     /**
      * Check if the caterpillar is in a bottle or not.
+     *
      * @return TRUE if the caterpillar is free.
      */
     @Override
@@ -449,8 +466,9 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
     }
 
     /**
-     * Override to control what kind of movement events the entity will emit.
-     * Caterpillars will not emit sounds.
+     * Override to control what kind of movement events the entity will emit. Caterpillars will not
+     * emit sounds.
+     *
      * @return Movement events only.
      */
     @NotNull
@@ -460,8 +478,8 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
     }
 
     /**
-     * Override to change how pushing other entities affects them. Caterpillars
-     * don't push other entities.
+     * Override to change how pushing other entities affects them. Caterpillars don't push other
+     * entities.
      */
     @Override
     protected void pushEntities() {
@@ -470,6 +488,7 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
 
     /**
      * Helper method to return a clamped double.
+     *
      * @return A double value between 0.05 and 0.95.
      */
     private double clampedDouble(double x) {
@@ -478,6 +497,7 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
 
     /**
      * Helper method to generate a clamped random double.
+     *
      * @return A random clamped double.
      */
     private double clampedRandomDouble() {
@@ -486,6 +506,7 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
 
     /**
      * Get this frame's change in orientation
+     *
      * @param direction The direction of the "ground" for the caterpillar
      * @param updatedDeltaMovement This frame's updated movement delta.
      * @return The rotational velocity of the caterpillar.
@@ -494,39 +515,27 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
         double updatedRotation;
         if (direction == Direction.DOWN) {
             updatedRotation =
-                    (Mth.atan2(
-                            updatedDeltaMovement.z,
-                            updatedDeltaMovement.x)
-                            * (180.0d / Math.PI)) - 90.0d;
+                    (Mth.atan2(updatedDeltaMovement.z, updatedDeltaMovement.x) * (180.0d / Math.PI))
+                            - 90.0d;
         } else if (direction == Direction.UP) {
             updatedRotation =
-                    (Mth.atan2(
-                            updatedDeltaMovement.x,
-                            updatedDeltaMovement.z)
-                            * (180.0d / Math.PI)) - 180.0d;
+                    (Mth.atan2(updatedDeltaMovement.x, updatedDeltaMovement.z) * (180.0d / Math.PI))
+                            - 180.0d;
         } else if (direction == Direction.NORTH) {
             updatedRotation =
-                    (Mth.atan2(
-                            updatedDeltaMovement.x,
-                            updatedDeltaMovement.y)
-                            * (180.0d / Math.PI)) - 180.0d;
+                    (Mth.atan2(updatedDeltaMovement.x, updatedDeltaMovement.y) * (180.0d / Math.PI))
+                            - 180.0d;
         } else if (direction == Direction.SOUTH) {
             updatedRotation =
-                    (Mth.atan2(
-                            updatedDeltaMovement.y,
-                            updatedDeltaMovement.x)
-                            * (180.0d / Math.PI)) - 90.0d;
+                    (Mth.atan2(updatedDeltaMovement.y, updatedDeltaMovement.x) * (180.0d / Math.PI))
+                            - 90.0d;
         } else if (direction == Direction.EAST) {
             updatedRotation =
-                    (Mth.atan2(
-                            updatedDeltaMovement.z,
-                            updatedDeltaMovement.y)
-                            * (180.0d / Math.PI)) - 90.0d;
+                    (Mth.atan2(updatedDeltaMovement.z, updatedDeltaMovement.y) * (180.0d / Math.PI))
+                            - 90.0d;
         } else {
             updatedRotation =
-                    (Mth.atan2(
-                            updatedDeltaMovement.y,
-                            updatedDeltaMovement.z)
+                    (Mth.atan2(updatedDeltaMovement.y, updatedDeltaMovement.z)
                             * (180.0d / Math.PI));
         }
 
@@ -535,6 +544,7 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
 
     /**
      * Get this frame's updated movement delta.
+     *
      * @param axis The axis the caterpillar is aligned to.
      * @return The caterpillar's velocity.
      */
@@ -542,7 +552,8 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
     private Vec3 getUpdatedDeltaMovement(Direction.Axis axis) {
         Vec3 updatedDeltaMovement = Vec3.ZERO;
         if (this.targetPosition != null) {
-            Vec3 updatedMovementDelta = targetPosition.subtract(this.position()).add(0.1d, 0.1d, 0.1d);
+            Vec3 updatedMovementDelta =
+                    targetPosition.subtract(this.position()).add(0.1d, 0.1d, 0.1d);
             double signumX = Math.signum(updatedMovementDelta.x);
             double signumY = Math.signum(updatedMovementDelta.y);
             double signumZ = Math.signum(updatedMovementDelta.z);
@@ -584,6 +595,7 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
 
     /**
      * Set whether the caterpillar is in a bottle.
+     *
      * @param isBottled TRUE if the caterpillar is bottled.
      */
     private void setIsBottled(boolean isBottled) {

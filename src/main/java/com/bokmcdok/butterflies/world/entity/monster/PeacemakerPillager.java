@@ -20,6 +20,7 @@ public class PeacemakerPillager extends Pillager implements PeacemakerEntity {
 
     /**
      * Butterflies make their hosts faster, stronger, and tougher
+     *
      * @return Attributes for the entity
      */
     @NotNull
@@ -33,16 +34,17 @@ public class PeacemakerPillager extends Pillager implements PeacemakerEntity {
 
     /**
      * Create a peacemaker pillager
+     *
      * @param type The entity type
      * @param level The current level
      */
-    public PeacemakerPillager(EntityType<? extends PeacemakerPillager> type,
-                              Level level) {
+    public PeacemakerPillager(EntityType<? extends PeacemakerPillager> type, Level level) {
         super(type, level);
     }
 
     /**
      * Spawn a peacemaker butterfly after death
+     *
      * @param damageSource The source of the damage that killed the villager
      */
     @Override
@@ -51,9 +53,7 @@ public class PeacemakerPillager extends Pillager implements PeacemakerEntity {
         PeacemakerButterfly.spawn(this);
     }
 
-    /**
-     * Register Peacemaker-specific goals.
-     */
+    /** Register Peacemaker-specific goals. */
     @Override
     protected void registerGoals() {
         super.registerGoals();

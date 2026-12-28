@@ -3,6 +3,7 @@ package com.bokmcdok.butterflies.world.item;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyData;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyRegistry;
 import com.bokmcdok.butterflies.world.entity.animal.Butterfly;
+import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -19,21 +20,19 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.List;
-
-/**
- * Holds code common to all butterfly container items.
- */
+/** Holds code common to all butterfly container items. */
 public interface ButterflyContainerItem {
 
     /**
      * Get the index for the species of butterfly related to this item.
+     *
      * @return The butterfly index.
      */
     int getButterflyIndex();
 
     /**
      * Adds some helper text that tells us what butterfly is in the net (if any).
+     *
      * @param components The current text components.
      */
     default void appendButterflyNameToHoverText(@NotNull List<Component> components) {
@@ -45,14 +44,18 @@ public interface ButterflyContainerItem {
         }
 
         MutableComponent newComponent = Component.translatable(translatable);
-        Style style = newComponent.getStyle().withColor(TextColor.fromLegacyFormat(ChatFormatting.DARK_RED))
-                .withItalic(true);
+        Style style =
+                newComponent
+                        .getStyle()
+                        .withColor(TextColor.fromLegacyFormat(ChatFormatting.DARK_RED))
+                        .withItalic(true);
         newComponent.setStyle(style);
         components.add(newComponent);
     }
 
     /**
      * Helper method to get the entity from an item stack
+     *
      * @return The entity held in this item, if any.
      */
     default ResourceLocation getContainedButterflyEntityId() {
@@ -67,6 +70,7 @@ public interface ButterflyContainerItem {
 
     /**
      * Helper method that gets a release position for the Butterfly.
+     *
      * @param player The player that is releasing the butterfly.
      * @return A position just in front of the player.
      */
@@ -78,16 +82,18 @@ public interface ButterflyContainerItem {
 
     /**
      * Releaseses a butterfly just in front of the player's position.
+     *
      * @param level The current level.
      * @param player The player holding the net.
      * @param hand The player's hand.
      * @param itemLeftInHand The item that will be left in the player's hand.
      * @return The interaction result of trying to release a butterfly.
      */
-    default InteractionResultHolder<ItemStack> releaseButterfly(@NotNull Level level,
-                                                                @NotNull Player player,
-                                                                @NotNull InteractionHand hand,
-                                                                Item itemLeftInHand) {
+    default InteractionResultHolder<ItemStack> releaseButterfly(
+            @NotNull Level level,
+            @NotNull Player player,
+            @NotNull InteractionHand hand,
+            Item itemLeftInHand) {
         ItemStack stack = player.getItemInHand(hand);
         ResourceLocation entityId = getContainedButterflyEntityId();
 
@@ -106,13 +112,15 @@ public interface ButterflyContainerItem {
 
     /**
      * Provides a style for helper tooltips.
+     *
      * @param key The localization key.
      * @return A new component with the helper style applied.
      */
     default Component helperTooltip(String key) {
         return Component.translatable(key)
-                .withStyle(style -> style
-                        .withColor(TextColor.fromLegacyFormat(ChatFormatting.GRAY))
-                        .withItalic(true));
+                .withStyle(
+                        style ->
+                                style.withColor(TextColor.fromLegacyFormat(ChatFormatting.GRAY))
+                                        .withItalic(true));
     }
 }

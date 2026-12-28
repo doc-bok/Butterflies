@@ -26,9 +26,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/**
- * An entity representing a hanging butterfly scroll.
- */
+/** An entity representing a hanging butterfly scroll. */
 public class ButterflyScroll extends HangingEntity {
 
     //  The name this block is registered under.
@@ -40,32 +38,36 @@ public class ButterflyScroll extends HangingEntity {
     // TODO: Kept for backwards compatibility. This can be removed eventually.
     public static final String NAME = "butterfly_scroll";
 
-    //The index of the butterfly on the scroll.
+    // The index of the butterfly on the scroll.
     // TODO: Kept for backwards compatibility. This can be removed eventually.
     private int butterflyIndex;
 
     /**
      * Create method, used to register the entity.
+     *
      * @param entityType The type of the entity.
      * @param level The current level.
      * @return A new Butterfly Scroll Entity.
      */
     @NotNull
-    public static ButterflyScroll create(EntityType<? extends ButterflyScroll> entityType, Level level) {
+    public static ButterflyScroll create(
+            EntityType<? extends ButterflyScroll> entityType, Level level) {
         return new ButterflyScroll(entityType, level);
     }
 
     /**
      * Create a Butterfly Scroll Entity.
+     *
      * @param entityType The type of butterfly scroll to create.
      * @param level The current level.
      * @param blockPos The position of the block it is being placed upon.
      * @param direction The direction the scroll is facing.
      */
-    public ButterflyScroll(EntityType<ButterflyScroll> entityType,
-                           Level level,
-                           BlockPos blockPos,
-                           Direction direction) {
+    public ButterflyScroll(
+            EntityType<ButterflyScroll> entityType,
+            Level level,
+            BlockPos blockPos,
+            Direction direction) {
         this(entityType, level);
 
         this.pos = blockPos;
@@ -74,25 +76,28 @@ public class ButterflyScroll extends HangingEntity {
 
     /**
      * Add extra data for this entity to a save.
+     *
      * @param tag The tag with the entity's save data.
      */
     @Override
     public void addAdditionalSaveData(@NotNull CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        tag.putByte(CompoundTagId.FACING, (byte)this.direction.get3DDataValue());
+        tag.putByte(CompoundTagId.FACING, (byte) this.direction.get3DDataValue());
         tag.putInt(CompoundTagId.CUSTOM_MODEL_DATA, this.butterflyIndex);
     }
 
     /**
      * Drop a Butterfly Scroll when this gets destroyed
+     *
      * @param entity The entity being destroyed.
      */
     @Override
     public void dropItem(@Nullable Entity entity) {
         if (level().getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS)) {
-            ResourceLocation location = new ResourceLocation(
-                    ButterfliesMod.MOD_ID,
-                    ButterflyScrollItem.getRegistryId(getButterflyIndex()));
+            ResourceLocation location =
+                    new ResourceLocation(
+                            ButterfliesMod.MOD_ID,
+                            ButterflyScrollItem.getRegistryId(getButterflyIndex()));
             Item item = ForgeRegistries.ITEMS.getValue(location);
             if (item != null) {
                 ItemStack stack = new ItemStack(item);
@@ -103,6 +108,7 @@ public class ButterflyScroll extends HangingEntity {
 
     /**
      * Send entity data to the client.
+     *
      * @return The packet to send.
      */
     @NotNull
@@ -114,6 +120,7 @@ public class ButterflyScroll extends HangingEntity {
 
     /**
      * Get the index of the butterfly.
+     *
      * @return The butterfly index.
      */
     public int getButterflyIndex() {
@@ -123,6 +130,7 @@ public class ButterflyScroll extends HangingEntity {
 
     /**
      * Get the height of the scroll.
+     *
      * @return The height of the scroll.
      */
     @Override
@@ -133,12 +141,15 @@ public class ButterflyScroll extends HangingEntity {
     @NotNull
     public ResourceLocation getTextureLocation() {
         ButterflyData data = ButterflyRegistry.getEntry(getButterflyIndex());
-        return data == null ? new ResourceLocation(ButterfliesMod.MOD_ID, "textures/gui/butterfly_scroll/admiral.png")
+        return data == null
+                ? new ResourceLocation(
+                        ButterfliesMod.MOD_ID, "textures/gui/butterfly_scroll/admiral.png")
                 : data.getScrollTexture();
     }
 
     /**
      * Get the width of the scroll.
+     *
      * @return The width of the scroll.
      */
     @Override
@@ -146,9 +157,7 @@ public class ButterflyScroll extends HangingEntity {
         return 10;
     }
 
-    /**
-     * Play the sound for placing a scroll.
-     */
+    /** Play the sound for placing a scroll. */
     @Override
     public void playPlacementSound() {
         this.playSound(SoundEvents.ITEM_FRAME_PLACE, 1.0F, 1.0F);
@@ -156,6 +165,7 @@ public class ButterflyScroll extends HangingEntity {
 
     /**
      * Read the entity's data from a save.
+     *
      * @param tag The tag loaded from the save data.
      */
     @Override
@@ -168,9 +178,7 @@ public class ButterflyScroll extends HangingEntity {
         }
     }
 
-    /**
-     * Recalculate the bounding box of the scroll.
-     */
+    /** Recalculate the bounding box of the scroll. */
     @Override
     @SuppressWarnings("ConstantConditions")
     protected void recalculateBoundingBox() {
@@ -178,9 +186,12 @@ public class ButterflyScroll extends HangingEntity {
         //  Direction can actually be null here.
         if (this.direction != null) {
 
-            double x = (double) this.pos.getX() + 0.5D - (double) this.direction.getStepX() * 0.46875D;
-            double y = (double) this.pos.getY() + 0.5D - (double) this.direction.getStepY() * 0.46875D;
-            double z = (double) this.pos.getZ() + 0.5D - (double) this.direction.getStepZ() * 0.46875D;
+            double x =
+                    (double) this.pos.getX() + 0.5D - (double) this.direction.getStepX() * 0.46875D;
+            double y =
+                    (double) this.pos.getY() + 0.5D - (double) this.direction.getStepY() * 0.46875D;
+            double z =
+                    (double) this.pos.getZ() + 0.5D - (double) this.direction.getStepZ() * 0.46875D;
             this.setPosRaw(x, y, z);
 
             double width = this.getWidth();
@@ -192,20 +203,27 @@ public class ButterflyScroll extends HangingEntity {
                 case X -> width = 1.0D;
                 case Y -> height = 1.0D;
                 case Z -> breadth = 1.0D;
-                default -> {
-                }
+                default -> {}
             }
 
             width /= 32.0D;
             height /= 32.0D;
             breadth /= 32.0D;
 
-            this.setBoundingBox(new AABB(x - width, y - height, z - breadth, x + width, y + height, z + breadth));
+            this.setBoundingBox(
+                    new AABB(
+                            x - width,
+                            y - height,
+                            z - breadth,
+                            x + width,
+                            y + height,
+                            z + breadth));
         }
     }
 
     /**
      * Recreate the entity from a received packet.
+     *
      * @param packet The packet sent from the server.
      */
     @Override
@@ -220,6 +238,7 @@ public class ButterflyScroll extends HangingEntity {
 
     /**
      * Set the butterfly index.
+     *
      * @param index The index of the butterfly.
      */
     public void setButterflyIndex(int index) {
@@ -228,6 +247,7 @@ public class ButterflyScroll extends HangingEntity {
 
     /**
      * Set the direction and rotate the entity, so it faces the correct way.
+     *
      * @param direction The direction the entity is facing.
      */
     @Override
@@ -235,7 +255,7 @@ public class ButterflyScroll extends HangingEntity {
         this.direction = direction;
 
         this.setXRot(0.0F);
-        this.setYRot((float)(this.direction.get2DDataValue() * 90));
+        this.setYRot((float) (this.direction.get2DDataValue() * 90));
 
         this.xRotO = this.getXRot();
         this.yRotO = this.getYRot();
@@ -245,11 +265,11 @@ public class ButterflyScroll extends HangingEntity {
 
     /**
      * Default constructor.
+     *
      * @param entityType The type of the entity.
      * @param level The current level.
      */
-    private ButterflyScroll(EntityType<? extends ButterflyScroll> entityType,
-                            Level level) {
+    private ButterflyScroll(EntityType<? extends ButterflyScroll> entityType, Level level) {
         super(entityType, level);
     }
 }

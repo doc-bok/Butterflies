@@ -7,9 +7,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-/**
- * Register POIs for use by the AI.
- */
+/** Register POIs for use by the AI. */
 public class PoiTypeRegistry {
 
     // An instance of a deferred registry we use to register points of interest.
@@ -21,12 +19,20 @@ public class PoiTypeRegistry {
     static {
         POI_TYPES = DeferredRegister.create(ForgeRegistries.POI_TYPES, ButterfliesMod.MOD_ID);
 
-        LEPIDOPTERIST = POI_TYPES.register("lepidopterist", () ->
-                new PoiType(ImmutableSet.copyOf(BlockRegistry.BUTTERFLY_FEEDER.get().getStateDefinition().getPossibleStates()), 1, 1));
+        LEPIDOPTERIST =
+                POI_TYPES.register(
+                        "lepidopterist",
+                        () ->
+                                new PoiType(
+                                        ImmutableSet.copyOf(
+                                                BlockRegistry.BUTTERFLY_FEEDER
+                                                        .get()
+                                                        .getStateDefinition()
+                                                        .getPossibleStates()),
+                                        1,
+                                        1));
     }
 
-    /**
-     * Prevent construction.
-     */
+    /** Prevent construction. */
     private PoiTypeRegistry() {}
 }

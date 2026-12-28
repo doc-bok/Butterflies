@@ -46,23 +46,23 @@ public class ButterflyMicroscopeMenu extends AbstractContainerMenu {
 
     /**
      * Client constructor.
+     *
      * @param containerId The ID of the container.
      * @param playerInventory The player's inventory.
      */
-    public ButterflyMicroscopeMenu(int containerId,
-                                   Inventory playerInventory) {
+    public ButterflyMicroscopeMenu(int containerId, Inventory playerInventory) {
         this(containerId, playerInventory, ContainerLevelAccess.NULL);
     }
 
     /**
      * Server constructor.
+     *
      * @param containerId The ID of the container.
      * @param playerInventory The player's inventory.
      * @param container The container for the microscope.
      */
-    public ButterflyMicroscopeMenu(int containerId,
-                                   Inventory playerInventory,
-                                   ContainerLevelAccess container) {
+    public ButterflyMicroscopeMenu(
+            int containerId, Inventory playerInventory, ContainerLevelAccess container) {
         super(MenuTypeRegistry.BUTTERFLY_MICROSCOPE_MENU.get(), containerId);
 
         this.player = playerInventory.player;
@@ -73,39 +73,46 @@ public class ButterflyMicroscopeMenu extends AbstractContainerMenu {
 
         this.addSlot(new ButterflyBookResultSlot(this.craftSlots, this.resultSlots, 0, 204, 17));
 
-        this.addSlot(new FilteredSlot(craftSlots, 0, 132, 17, (s) ->
-                s.getItem() instanceof ButterflyBookItem ||
-                s.getItem() instanceof BookItem));
+        this.addSlot(
+                new FilteredSlot(
+                        craftSlots,
+                        0,
+                        132,
+                        17,
+                        s ->
+                                s.getItem() instanceof ButterflyBookItem
+                                        || s.getItem() instanceof BookItem));
 
-        this.addSlot(new FilteredSlot(craftSlots, 1, 150, 17, (s) ->
-                s.getItem() instanceof ButterflyScrollItem));
+        this.addSlot(
+                new FilteredSlot(
+                        craftSlots, 1, 150, 17, s -> s.getItem() instanceof ButterflyScrollItem));
 
-        for(int i = 0; i < 3; ++i) {
-            for(int j = 0; j < 9; ++j) {
+        for (int i = 0; i < 3; ++i) {
+            for (int j = 0; j < 9; ++j) {
                 this.addSlot(new Slot(playerInventory, j + i * 9 + 9, 96 + j * 18, i * 18 + 47));
             }
         }
 
-        for(int i = 0; i < 9; ++i) {
+        for (int i = 0; i < 9; ++i) {
             this.addSlot(new Slot(playerInventory, i, 96 + i * 18, 105));
         }
     }
 
     /**
      * Prevents double-click collect all from working on the result slot.
+     *
      * @param stack The item stack to take.
      * @param slot The slot to take from.
      * @return False if this is the result slot.
      */
     @Override
-    public boolean canTakeItemForPickAll(@NotNull ItemStack stack,
-                                         @NotNull Slot slot) {
+    public boolean canTakeItemForPickAll(@NotNull ItemStack stack, @NotNull Slot slot) {
         return slot.container != this.resultSlots && super.canTakeItemForPickAll(stack, slot);
     }
 
     /**
-     * Get the butterfly index of the current scroll. Used to render the
-     * correct scroll.
+     * Get the butterfly index of the current scroll. Used to render the correct scroll.
+     *
      * @return The butterfly index.
      */
     public int getButterflyScrollIndex() {
@@ -122,22 +129,22 @@ public class ButterflyMicroscopeMenu extends AbstractContainerMenu {
     /**
      * Called when a stack is shift-clicked.
      *
-     * @param player    The player interacting with the menu.
+     * @param player The player interacting with the menu.
      * @param slotIndex The slot that was shift-clicked.
      * @return The item stack that was moved.
      */
     @NotNull
     @Override
-    public ItemStack quickMoveStack(@NotNull Player player,
-                                    int slotIndex) {
+    public ItemStack quickMoveStack(@NotNull Player player, int slotIndex) {
         ItemStack result = ItemStack.EMPTY;
         Slot slot = this.slots.get(slotIndex);
         if (slot.hasItem()) {
             ItemStack slotItem = slot.getItem();
             result = slotItem.copy();
             if (slotIndex == RESULT_SLOT) {
-                this.containerLevelAccess.execute((level, blockPos) ->
-                        slotItem.getItem().onCraftedBy(slotItem, level, player));
+                this.containerLevelAccess.execute(
+                        (level, blockPos) ->
+                                slotItem.getItem().onCraftedBy(slotItem, level, player));
                 if (!this.moveItemStackTo(slotItem, INV_SLOT_START, USE_ROW_SLOT_END, true)) {
                     return ItemStack.EMPTY;
                 }
@@ -146,10 +153,12 @@ public class ButterflyMicroscopeMenu extends AbstractContainerMenu {
             } else if (slotIndex >= INV_SLOT_START && slotIndex < USE_ROW_SLOT_END) {
                 if (!this.moveItemStackTo(slotItem, CRAFT_SLOT_START, CRAFT_SLOT_END, false)) {
                     if (slotIndex < USE_ROW_SLOT_START) {
-                        if (!this.moveItemStackTo(slotItem, USE_ROW_SLOT_START, USE_ROW_SLOT_END, false)) {
+                        if (!this.moveItemStackTo(
+                                slotItem, USE_ROW_SLOT_START, USE_ROW_SLOT_END, false)) {
                             return ItemStack.EMPTY;
                         }
-                    } else if (!this.moveItemStackTo(slotItem, INV_SLOT_START, INV_SLOT_END, false)) {
+                    } else if (!this.moveItemStackTo(
+                            slotItem, INV_SLOT_START, INV_SLOT_END, false)) {
                         return ItemStack.EMPTY;
                     }
                 }
@@ -178,51 +187,59 @@ public class ButterflyMicroscopeMenu extends AbstractContainerMenu {
 
     /**
      * Called when the block entity is removed.
+     *
      * @param player The player interacting with the menu.
      */
     @Override
     public void removed(@NotNull Player player) {
         super.removed(player);
-        this.containerLevelAccess.execute((level, blockPos) ->
-                this.clearContainer(player, this.craftSlots));
+        this.containerLevelAccess.execute(
+                (level, blockPos) -> this.clearContainer(player, this.craftSlots));
     }
 
     /**
      * Called when the slots are changed by the player.
+     *
      * @param container The current container.s
      */
     @Override
     public void slotsChanged(@NotNull Container container) {
-        this.containerLevelAccess.execute((level, blockPos) ->
-                onCraftingGridSlotChanged(level));
+        this.containerLevelAccess.execute((level, blockPos) -> onCraftingGridSlotChanged(level));
     }
 
     /**
      * Check the block entity is still valid.
+     *
      * @param player The player interacting with the menu.
      * @return TRUE if the block is still valid.
      */
     @Override
     public boolean stillValid(@NotNull Player player) {
-        return containerLevelAccess.evaluate((level, blockPos) ->
-                level.getBlockState(blockPos).getBlock() instanceof ButterflyMicroscopeBlock &&
-                        player.distanceToSqr(
-                                (double) blockPos.getX() + 0.5,
-                                (double) blockPos.getY() + 0.5,
-                                (double) blockPos.getZ() + 0.5) <= 64.0, true);
+        return containerLevelAccess.evaluate(
+                (level, blockPos) ->
+                        level.getBlockState(blockPos).getBlock() instanceof ButterflyMicroscopeBlock
+                                && player.distanceToSqr(
+                                                (double) blockPos.getX() + 0.5,
+                                                (double) blockPos.getY() + 0.5,
+                                                (double) blockPos.getZ() + 0.5)
+                                        <= 64.0,
+                true);
     }
 
     /**
      * Update the resulting book if there is a valid recipe.
+     *
      * @param level The current level.
      */
     private void onCraftingGridSlotChanged(Level level) {
         if (!level.isClientSide) {
-            ServerPlayer serverPlayer = (ServerPlayer)player;
+            ServerPlayer serverPlayer = (ServerPlayer) player;
             ItemStack result = computeResult();
             this.resultSlots.setItem(0, result);
             this.setRemoteSlot(0, result);
-            serverPlayer.connection.send(new ClientboundContainerSetSlotPacket(this.containerId, this.incrementStateId(), 0, result));
+            serverPlayer.connection.send(
+                    new ClientboundContainerSetSlotPacket(
+                            this.containerId, this.incrementStateId(), 0, result));
         }
     }
 
@@ -233,11 +250,13 @@ public class ButterflyMicroscopeMenu extends AbstractContainerMenu {
             return ItemStack.EMPTY;
         }
 
-        ItemStack result = book.is(ItemRegistry.BUTTERFLY_BOOK.get())
-                ? book.copyWithCount(1)
-                : new ItemStack(ItemRegistry.BUTTERFLY_BOOK.get());
+        ItemStack result =
+                book.is(ItemRegistry.BUTTERFLY_BOOK.get())
+                        ? book.copyWithCount(1)
+                        : new ItemStack(ItemRegistry.BUTTERFLY_BOOK.get());
 
         return ButterflyBookItem.addPage(result, scrollItem.getButterflyIndex())
-                ? result : ItemStack.EMPTY;
+                ? result
+                : ItemStack.EMPTY;
     }
 }

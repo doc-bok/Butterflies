@@ -3,6 +3,7 @@ package com.bokmcdok.butterflies.world.entity.animal;
 import com.bokmcdok.butterflies.ButterfliesMod;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyData;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyRegistry;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -28,8 +29,6 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
-import javax.annotation.Nullable;
-
 public abstract class DirectionalCreature extends Animal {
 
     // Serializers for data stored in the save data.
@@ -47,6 +46,7 @@ public abstract class DirectionalCreature extends Animal {
 
     /**
      * Check if a directional creature can spawn in this position.
+     *
      * @param entityType The type of the entity.
      * @param level The current level.
      * @param spawnType The type of spawn.
@@ -55,11 +55,12 @@ public abstract class DirectionalCreature extends Animal {
      * @return TRUE if there is a leaf block nearby.
      */
     @SuppressWarnings("deprecation, unused")
-    public static boolean checkDirectionalSpawnRules(EntityType<? extends Mob> entityType,
-                                                     LevelAccessor level,
-                                                     MobSpawnType spawnType,
-                                                     BlockPos blockPos,
-                                                     RandomSource random) {
+    public static boolean checkDirectionalSpawnRules(
+            EntityType<? extends Mob> entityType,
+            LevelAccessor level,
+            MobSpawnType spawnType,
+            BlockPos blockPos,
+            RandomSource random) {
 
         // Get the relevant butterfly data.
         String descriptionId = entityType.getDescriptionId();
@@ -76,7 +77,9 @@ public abstract class DirectionalCreature extends Animal {
 
             // Check if the entity can spawn on this surface.
             if (level.hasChunkAt(surfacePosition)) {
-                ButterflyData data = ButterflyRegistry.getEntry(new ResourceLocation(ButterfliesMod.MOD_ID, components[2]));
+                ButterflyData data =
+                        ButterflyRegistry.getEntry(
+                                new ResourceLocation(ButterfliesMod.MOD_ID, components[2]));
 
                 // Fall back to leaves if we don't have the data yet.
                 if (data == null) {
@@ -91,8 +94,9 @@ public abstract class DirectionalCreature extends Animal {
     }
 
     /**
-     * Supplies attributes for the entity, in this case just 1 points of
-     * maximum health (0.5 hearts).
+     * Supplies attributes for the entity, in this case just 1 points of maximum health (0.5
+     * hearts).
+     *
      * @return The updated attribute supplier.
      */
     public static AttributeSupplier.Builder createAttributes() {
@@ -101,6 +105,7 @@ public abstract class DirectionalCreature extends Animal {
 
     /**
      * Used to add extra parameters to the entity's save data.
+     *
      * @param tag The tag containing the extra save data.
      */
     @Override
@@ -110,8 +115,9 @@ public abstract class DirectionalCreature extends Animal {
     }
 
     /**
-     * Set persistence if we are spawning from a spawn egg.
-     * Attach to leaf block if not already attached.
+     * Set persistence if we are spawning from a spawn egg. Attach to leaf block if not already
+     * attached.
+     *
      * @param levelAccessor Access to the level.
      * @param difficulty The local difficulty.
      * @param spawnType The type of spawn.
@@ -122,11 +128,12 @@ public abstract class DirectionalCreature extends Animal {
     @NotNull
     @Override
     @SuppressWarnings("deprecation")
-    public SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor levelAccessor,
-                                        @NotNull DifficultyInstance difficulty,
-                                        @NotNull MobSpawnType spawnType,
-                                        @Nullable SpawnGroupData groupData,
-                                        @Nullable CompoundTag compoundTag) {
+    public SpawnGroupData finalizeSpawn(
+            @NotNull ServerLevelAccessor levelAccessor,
+            @NotNull DifficultyInstance difficulty,
+            @NotNull MobSpawnType spawnType,
+            @Nullable SpawnGroupData groupData,
+            @Nullable CompoundTag compoundTag) {
         if (spawnType == MobSpawnType.SPAWN_EGG) {
             setPersistenceRequired();
         }
@@ -136,13 +143,17 @@ public abstract class DirectionalCreature extends Animal {
         }
 
         if (getIsReleased()) {
-            if (levelAccessor.hasChunkAt(getSurfaceBlockPos()) &&
-                    !this.getData().isValidLandingBlock(levelAccessor.getBlockState(getSurfaceBlockPos()))) {
+            if (levelAccessor.hasChunkAt(getSurfaceBlockPos())
+                    && !this.getData()
+                            .isValidLandingBlock(
+                                    levelAccessor.getBlockState(getSurfaceBlockPos()))) {
 
                 for (Direction direction : Direction.values()) {
                     BlockPos surfacePosition = this.blockPosition().relative(direction);
-                    if (levelAccessor.hasChunkAt(surfacePosition) &&
-                            this.getData().isValidLandingBlock(levelAccessor.getBlockState(surfacePosition))) {
+                    if (levelAccessor.hasChunkAt(surfacePosition)
+                            && this.getData()
+                                    .isValidLandingBlock(
+                                            levelAccessor.getBlockState(surfacePosition))) {
 
                         this.setSurfaceDirection(direction);
 
@@ -173,19 +184,20 @@ public abstract class DirectionalCreature extends Animal {
 
     /**
      * Caterpillars and chrysalises won't produce offspring.
+     *
      * @param level The current level
      * @param mob The parent mod
      * @return NULL as there are no offspring
      */
     @Nullable
     @Override
-    public AgeableMob getBreedOffspring(@NotNull ServerLevel level,
-                                        @NotNull AgeableMob mob) {
+    public AgeableMob getBreedOffspring(@NotNull ServerLevel level, @NotNull AgeableMob mob) {
         return null;
     }
 
     /**
      * Get the direction to the surface the caterpillar is crawling on.
+     *
      * @return The direction of the block (UP, DOWN, NORTH, SOUTH, EAST, WEST).
      */
     @NotNull
@@ -195,6 +207,7 @@ public abstract class DirectionalCreature extends Animal {
 
     /**
      * Override to read any additional save data.
+     *
      * @param tag The tag containing the entity's save data.
      */
     @Override
@@ -213,10 +226,11 @@ public abstract class DirectionalCreature extends Animal {
 
     /**
      * Set the direction of the block that the caterpillar is crawling on.
+     *
      * @param direction The direction of the surface block.
      */
     public void setSurfaceDirection(Direction direction) {
-            this.entityData.set(DATA_DIRECTION, direction);
+        this.entityData.set(DATA_DIRECTION, direction);
     }
 
     @Override
@@ -227,25 +241,25 @@ public abstract class DirectionalCreature extends Animal {
 
     /**
      * Construction
+     *
      * @param entityType The type of the entity.
-     * @param level      The current level.
+     * @param level The current level.
      */
-    protected DirectionalCreature(EntityType<? extends DirectionalCreature> entityType,
-                                  Level level) {
+    protected DirectionalCreature(
+            EntityType<? extends DirectionalCreature> entityType, Level level) {
         super(entityType, level);
     }
 
     /**
      * Set the texture to use.
+     *
      * @param texture The entity's texture.
      */
     protected void setTexture(String texture) {
         this.texture = new ResourceLocation(ButterfliesMod.MOD_ID, texture);
     }
 
-    /**
-     * Override to define extra data to be synced between server and client.
-     */
+    /** Override to define extra data to be synced between server and client. */
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
@@ -254,6 +268,7 @@ public abstract class DirectionalCreature extends Animal {
 
     /**
      * Accessor to help get butterfly data when needed.
+     *
      * @return A valid butterfly data entry.
      */
     protected ButterflyData getData() {
@@ -266,6 +281,7 @@ public abstract class DirectionalCreature extends Animal {
 
     /**
      * Check if the entity is free to move around.
+     *
      * @return TRUE if the entity is free.
      */
     protected boolean getIsReleased() {
@@ -274,6 +290,7 @@ public abstract class DirectionalCreature extends Animal {
 
     /**
      * Get the position of the block the caterpillar is crawling on.
+     *
      * @return The position of the block.
      */
     protected BlockPos getSurfaceBlockPos() {
@@ -285,6 +302,7 @@ public abstract class DirectionalCreature extends Animal {
 
     /**
      * Get the texture to use for rendering.
+     *
      * @return The resource location of the texture.
      */
     public ResourceLocation getTexture() {

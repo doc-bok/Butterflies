@@ -9,29 +9,32 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
-/**
- * Generates data for configured features.
- */
+/** Generates data for configured features. */
 public class ModConfiguredFeatures {
 
-    public static final ResourceKey<ConfiguredFeature<?, ?>> PEACEMAKER_LAIR = registerKey("peacemaker_lair");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PEACEMAKER_LAIR =
+            registerKey("peacemaker_lair");
 
     /**
      * Entry point.
+     *
      * @param context The context for the configured features.
      */
     public static void bootstrap(BootstapContext<ConfiguredFeature<?, ?>> context) {
-        context.register(PEACEMAKER_LAIR, new ConfiguredFeature<>(
-                FeatureRegistry.PEACEMAKER_LAIR.get(),
-                NoneFeatureConfiguration.INSTANCE));
+        context.register(
+                PEACEMAKER_LAIR,
+                new ConfiguredFeature<>(
+                        FeatureRegistry.PEACEMAKER_LAIR.get(), NoneFeatureConfiguration.INSTANCE));
     }
 
     /**
      * Helper to register a key.
+     *
      * @param name The name of the key.
      * @return A new ResourceKey.
      */
     public static ResourceKey<ConfiguredFeature<?, ?>> registerKey(String name) {
-        return ResourceKey.create(Registries.CONFIGURED_FEATURE, new ResourceLocation(ButterfliesMod.MOD_ID, name));
+        return ResourceKey.create(
+                Registries.CONFIGURED_FEATURE, new ResourceLocation(ButterfliesMod.MOD_ID, name));
     }
 }

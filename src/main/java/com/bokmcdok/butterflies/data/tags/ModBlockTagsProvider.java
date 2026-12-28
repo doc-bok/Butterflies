@@ -1,6 +1,7 @@
 package com.bokmcdok.butterflies.data.tags;
 
 import com.bokmcdok.butterflies.ButterfliesMod;
+import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
@@ -13,30 +14,30 @@ import net.minecraftforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.concurrent.CompletableFuture;
-
-/**
- * Generates block tags.
- */
+/** Generates block tags. */
 public class ModBlockTagsProvider extends BlockTagsProvider {
 
     private static final TagKey<Block> SIMPLE_HARVEST_BLACKLISTED =
-            TagKey.create(Registries.BLOCK, new ResourceLocation("quark", "simple_harvest_blacklisted"));
+            TagKey.create(
+                    Registries.BLOCK, new ResourceLocation("quark", "simple_harvest_blacklisted"));
 
     /**
      * Construction.
+     *
      * @param packOutput The pack to output to.
      * @param lookupProvider Helps with registry lookups.
      * @param existingFileHelper Helps to check existing files.
      */
-    public ModBlockTagsProvider(PackOutput packOutput,
-                                CompletableFuture<HolderLookup.Provider> lookupProvider,
-                                @Nullable ExistingFileHelper existingFileHelper) {
+    public ModBlockTagsProvider(
+            PackOutput packOutput,
+            CompletableFuture<HolderLookup.Provider> lookupProvider,
+            @Nullable ExistingFileHelper existingFileHelper) {
         super(packOutput, lookupProvider, ButterfliesMod.MOD_ID, existingFileHelper);
     }
 
     /**
      * Entry point.
+     *
      * @param lookupProvider Helps with registry lookups.
      */
     @Override

@@ -13,21 +13,19 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * Renders the items stored in a butterfly feeder.
- */
+/** Renders the items stored in a butterfly feeder. */
 public class ButterflyFeederEntityRenderer implements BlockEntityRenderer<ButterflyFeederEntity> {
 
     /**
      * Construction
+     *
      * @param ignoredContext This is ignored.
      */
-    public ButterflyFeederEntityRenderer(BlockEntityRendererProvider.Context ignoredContext) {
-    }
+    public ButterflyFeederEntityRenderer(BlockEntityRendererProvider.Context ignoredContext) {}
 
     /**
-     * Render items based on what is in the feeder and how many items are in
-     * the feeder.
+     * Render items based on what is in the feeder and how many items are in the feeder.
+     *
      * @param butterflyFeederEntity The butterfly feeder entity.
      * @param v Unknown.
      * @param poseStack The matrix stack.
@@ -36,12 +34,13 @@ public class ButterflyFeederEntityRenderer implements BlockEntityRenderer<Butter
      * @param unknown2 Unknown.
      */
     @Override
-    public void render(@NotNull ButterflyFeederEntity butterflyFeederEntity,
-                       float v,
-                       @NotNull PoseStack poseStack,
-                       @NotNull MultiBufferSource multiBufferSource,
-                       int unknown1,
-                       int unknown2) {
+    public void render(
+            @NotNull ButterflyFeederEntity butterflyFeederEntity,
+            float v,
+            @NotNull PoseStack poseStack,
+            @NotNull MultiBufferSource multiBufferSource,
+            int unknown1,
+            int unknown2) {
 
         if (!butterflyFeederEntity.isEmpty()) {
             ItemStack itemStack = butterflyFeederEntity.getItem(0);
@@ -49,7 +48,7 @@ public class ButterflyFeederEntityRenderer implements BlockEntityRenderer<Butter
 
             // We'll render one for every 8 items, so we don't slow things down
             // too much.
-            for (int i = 0, j = 0; i < count; i += 8, j = (j + 1) % 4 ) {
+            for (int i = 0, j = 0; i < count; i += 8, j = (j + 1) % 4) {
                 double xMod = i * 0.005;
                 double yMod = i * 0.005;
 
@@ -64,7 +63,7 @@ public class ButterflyFeederEntityRenderer implements BlockEntityRenderer<Butter
                 // Use a "random" starting rotation based on the block
                 // position.
                 BlockPos blockPos = butterflyFeederEntity.getBlockPos();
-                float yRot = (float)blockPos.getCenter().lengthSqr();
+                float yRot = (float) blockPos.getCenter().lengthSqr();
                 yRot += i * 3.0f;
 
                 renderItem(
@@ -82,6 +81,7 @@ public class ButterflyFeederEntityRenderer implements BlockEntityRenderer<Butter
 
     /**
      * Render an individual item.
+     *
      * @param butterflyFeederEntity The butterfly feeder entity.
      * @param poseStack The matrix stack.
      * @param multiBufferSource The render buffer.
@@ -91,14 +91,15 @@ public class ButterflyFeederEntityRenderer implements BlockEntityRenderer<Butter
      * @param z The z-offset of the item.
      * @param yRot The y-rotation of the item.
      */
-    private void renderItem(@NotNull ButterflyFeederEntity butterflyFeederEntity,
-                            @NotNull PoseStack poseStack,
-                            @NotNull MultiBufferSource multiBufferSource,
-                            int i,
-                            int i1,
-                            double x,
-                            double z,
-                            float yRot) {
+    private void renderItem(
+            @NotNull ButterflyFeederEntity butterflyFeederEntity,
+            @NotNull PoseStack poseStack,
+            @NotNull MultiBufferSource multiBufferSource,
+            int i,
+            int i1,
+            double x,
+            double z,
+            float yRot) {
         ItemRenderer itemRenderer = Minecraft.getInstance().getItemRenderer();
 
         poseStack.pushPose();

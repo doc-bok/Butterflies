@@ -8,9 +8,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * Base goal for any others that need the butterfly to land on a block.
- */
+/** Base goal for any others that need the butterfly to land on a block. */
 public abstract class ButterflyLandOnBlockGoal extends MoveToBlockGoal {
 
     //  The butterfly using this goal.
@@ -18,21 +16,21 @@ public abstract class ButterflyLandOnBlockGoal extends MoveToBlockGoal {
 
     /**
      * Construction
+     *
      * @param mob The instance of the butterfly.
      * @param speedModifier The speed modifier applied when this goal is in progress.
      * @param searchRange The range to search for blocks.
      * @param verticalSearchRange The vertical range to search for blocks.
      */
-    public ButterflyLandOnBlockGoal(Butterfly mob,
-                                    double speedModifier,
-                                    int searchRange,
-                                    int verticalSearchRange) {
+    public ButterflyLandOnBlockGoal(
+            Butterfly mob, double speedModifier, int searchRange, int verticalSearchRange) {
         super(mob, speedModifier, searchRange, verticalSearchRange);
         this.butterfly = mob;
     }
 
     /**
      * Stop using if the target block becomes invalid.
+     *
      * @return Whether the goal can continue being active.
      */
     @Override
@@ -40,18 +38,14 @@ public abstract class ButterflyLandOnBlockGoal extends MoveToBlockGoal {
         return this.isValidTarget(this.mob.level(), this.blockPos);
     }
 
-    /**
-     * Ensure the butterfly isn't in the landed state when the goal ends.
-     */
+    /** Ensure the butterfly isn't in the landed state when the goal ends. */
     @Override
     public void stop() {
         this.butterfly.setNotLanded();
         super.stop();
     }
 
-    /**
-     * Update the butterfly after it has landed.
-     */
+    /** Update the butterfly after it has landed. */
     @Override
     public void tick() {
         if (this.isReachedTarget()) {
@@ -69,21 +63,28 @@ public abstract class ButterflyLandOnBlockGoal extends MoveToBlockGoal {
 
     /**
      * Used for debug information.
+     *
      * @return The name of the goal.
      */
     @NotNull
     @Override
     public String toString() {
-        return "Land On Block / Target = [" + this.getMoveToTarget() +
-                "] / Position = [" + butterfly.blockPosition() +
-                "] / Reached = [" + this.isReachedTarget() +
-                "] / Landed = [" + butterfly.getIsLanded() +
-                "] / Direction = [" + butterfly.getLandedDirection() +
-                "]";
+        return "Land On Block / Target = ["
+                + this.getMoveToTarget()
+                + "] / Position = ["
+                + butterfly.blockPosition()
+                + "] / Reached = ["
+                + this.isReachedTarget()
+                + "] / Landed = ["
+                + butterfly.getIsLanded()
+                + "] / Direction = ["
+                + butterfly.getLandedDirection()
+                + "]";
     }
 
     /**
      * Overrides to return TRUE if any valid block is below the butterfly.
+     *
      * @return TRUE if the butterfly can land.
      */
     protected boolean isReachedTarget() {
@@ -140,13 +141,13 @@ public abstract class ButterflyLandOnBlockGoal extends MoveToBlockGoal {
 
     /**
      * Tells the base goal which blocks are valid targets.
+     *
      * @param levelReader Gives access to the level.
      * @param blockPos The block position to check.
      * @return TRUE if the block is a valid target.
      */
     @Override
-    protected boolean isValidTarget(@NotNull LevelReader levelReader,
-                                    @NotNull BlockPos blockPos) {
+    protected boolean isValidTarget(@NotNull LevelReader levelReader, @NotNull BlockPos blockPos) {
 
         if (this.butterfly.isValidLandingBlock(levelReader.getBlockState(blockPos))) {
             for (Direction d : Direction.values()) {
@@ -159,15 +160,14 @@ public abstract class ButterflyLandOnBlockGoal extends MoveToBlockGoal {
         return false;
     }
 
-    /**
-     * Override so the butterfly moves to the specified target block, not the
-     * block above it.
-     */
+    /** Override so the butterfly moves to the specified target block, not the block above it. */
     protected void moveMobToBlock() {
-        this.mob.getNavigation().moveTo(
-                this.blockPos.getX() + 0.5,
-                this.blockPos.getY(),
-                this.blockPos.getZ() + 0.5,
-                this.speedModifier);
+        this.mob
+                .getNavigation()
+                .moveTo(
+                        this.blockPos.getX() + 0.5,
+                        this.blockPos.getY(),
+                        this.blockPos.getZ() + 0.5,
+                        this.speedModifier);
     }
 }

@@ -3,6 +3,8 @@ package com.bokmcdok.butterflies.client.gui.screens.inventory;
 import com.bokmcdok.butterflies.client.gui.screens.ButterflyTextFormatter;
 import com.bokmcdok.butterflies.client.texture.ButterflyTextures;
 import com.bokmcdok.butterflies.world.inventory.ButterflyMicroscopeMenu;
+import java.util.Collections;
+import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -14,22 +16,17 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Collections;
-import java.util.List;
-
-/**
- * The GUI screen for a butterfly microscope.
- */
+/** The GUI screen for a butterfly microscope. */
 @OnlyIn(Dist.CLIENT)
 public class ButterflyMicroscopeScreen extends AbstractContainerScreen<ButterflyMicroscopeMenu> {
 
     // The position of the scroll.
     private static final int SCROLL_SIZE = 192;
-    private static final int SCROLL_X = -88;       // relative to leftPos
-    private static final int SCROLL_Y = -32;       // relative to topPos
+    private static final int SCROLL_X = -88; // relative to leftPos
+    private static final int SCROLL_Y = -32; // relative to topPos
 
     // The position of the entire panel
-    private static final int PANEL_X = 88;         // relative to leftPos
+    private static final int PANEL_X = 88; // relative to leftPos
 
     // The text position and width.
     private static final int TEXT_X = 36;
@@ -44,13 +41,13 @@ public class ButterflyMicroscopeScreen extends AbstractContainerScreen<Butterfly
 
     /**
      * Construction
+     *
      * @param menu The menu.
      * @param inventory The player inventory.
      * @param title The menu title.
      */
-    public ButterflyMicroscopeScreen(ButterflyMicroscopeMenu menu,
-                                     Inventory inventory,
-                                     Component title) {
+    public ButterflyMicroscopeScreen(
+            ButterflyMicroscopeMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
 
         this.imageHeight = 128;
@@ -61,23 +58,20 @@ public class ButterflyMicroscopeScreen extends AbstractContainerScreen<Butterfly
 
     /**
      * Render the tool tip.
+     *
      * @param guiGraphics The graphics object.
      * @param mouseX Mouse x-position.
      * @param mouseY Mouse y-position.
      * @param partialTick The number of partial ticks for this call.
      */
     @Override
-    public void render(@NotNull GuiGraphics guiGraphics,
-                       int mouseX,
-                       int mouseY,
-                       float partialTick) {
+    public void render(
+            @NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         super.render(guiGraphics, mouseX, mouseY, partialTick);
         this.renderTooltip(guiGraphics, mouseX, mouseY);
     }
 
-    /**
-     * Update loop for the container.
-     */
+    /** Update loop for the container. */
     @Override
     protected void containerTick() {
         super.containerTick();
@@ -85,7 +79,8 @@ public class ButterflyMicroscopeScreen extends AbstractContainerScreen<Butterfly
     }
 
     @Override
-    protected boolean hasClickedOutside(double mouseX, double mouseY, int guiLeft, int guiTop, int mouseButton) {
+    protected boolean hasClickedOutside(
+            double mouseX, double mouseY, int guiLeft, int guiTop, int mouseButton) {
         return mouseX < guiLeft + SCROLL_X
                 || mouseX >= guiLeft + PANEL_X + imageWidth
                 || mouseY < guiTop + SCROLL_Y
@@ -94,17 +89,23 @@ public class ButterflyMicroscopeScreen extends AbstractContainerScreen<Butterfly
 
     /**
      * Render the background.
+     *
      * @param guiGraphics The graphics object.
      * @param unknown Unknown.
      * @param mouseX Mouse x-position.
      * @param mouseY Mouse y-position.
      */
     @Override
-    protected void renderBg(@NotNull GuiGraphics guiGraphics,
-                            float unknown,
-                            int mouseX,
-                            int mouseY) {
-        guiGraphics.blit(ButterflyTextures.MICROSCOPE, leftPos + PANEL_X, topPos, 0, 0, this.imageWidth, this.imageHeight);
+    protected void renderBg(
+            @NotNull GuiGraphics guiGraphics, float unknown, int mouseX, int mouseY) {
+        guiGraphics.blit(
+                ButterflyTextures.MICROSCOPE,
+                leftPos + PANEL_X,
+                topPos,
+                0,
+                0,
+                this.imageWidth,
+                this.imageHeight);
 
         int scrollX = leftPos + SCROLL_X;
         int scrollY = topPos + SCROLL_Y;
@@ -115,13 +116,17 @@ public class ButterflyMicroscopeScreen extends AbstractContainerScreen<Butterfly
         int cachedPageSize = Math.min(128 / font.lineHeight, this.cachedPageComponents.size());
         for (int line = 0; line < cachedPageSize; ++line) {
             FormattedCharSequence formattedCharSequence = this.cachedPageComponents.get(line);
-            guiGraphics.drawString(this.font, formattedCharSequence, scrollX + TEXT_X, scrollY + TEXT_Y + line * font.lineHeight, 0xFF000000, false);
+            guiGraphics.drawString(
+                    this.font,
+                    formattedCharSequence,
+                    scrollX + TEXT_X,
+                    scrollY + TEXT_Y + line * font.lineHeight,
+                    0xFF000000,
+                    false);
         }
     }
 
-    /**
-     * Update the page information based on the scroll under the microscope.
-     */
+    /** Update the page information based on the scroll under the microscope. */
     private void updatePageCache() {
         int index = this.menu.getButterflyScrollIndex();
         if (index == this.cachedButterflyIndex) {
@@ -130,9 +135,9 @@ public class ButterflyMicroscopeScreen extends AbstractContainerScreen<Butterfly
 
         this.cachedButterflyIndex = index;
 
-        FormattedText text = index >= 0 ? ButterflyTextFormatter.getFormattedButterflyData(index) : null;
-        this.cachedPageComponents = text != null
-                ? this.font.split(text, TEXT_WIDTH)
-                : Collections.emptyList();
+        FormattedText text =
+                index >= 0 ? ButterflyTextFormatter.getFormattedButterflyData(index) : null;
+        this.cachedPageComponents =
+                text != null ? this.font.split(text, TEXT_WIDTH) : Collections.emptyList();
     }
 }

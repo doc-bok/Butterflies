@@ -1,8 +1,6 @@
 package com.bokmcdok.butterflies.world;
 
-/**
- * A list of compound tag IDs used by the mod.
- */
+/** A list of compound tag IDs used by the mod. */
 public final class CompoundTagId {
 
     // The facing of a placed Butterfly Scroll.
@@ -14,8 +12,6 @@ public final class CompoundTagId {
     // The page in a Butterfly Book.
     public static final String PAGES = "pages";
 
-    /**
-     * Prevent construction.
-     */
+    /** Prevent construction. */
     private CompoundTagId() {}
 }

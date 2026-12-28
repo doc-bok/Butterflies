@@ -4,17 +4,14 @@ import com.bokmcdok.butterflies.butterfly_data.ButterflyData;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyInfo;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyRegistry;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyType;
-import com.bokmcdok.butterflies.world.entity.animal.Caterpillar;
+import java.util.List;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
@@ -22,7 +19,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -30,11 +26,7 @@ import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
-
-/**
- * Represents a bottled butterfly held in a player's hand.
- */
+/** Represents a bottled butterfly held in a player's hand. */
 public class BottledCaterpillarItem extends BlockItem {
 
     //  The name this item is registered under.
@@ -52,11 +44,11 @@ public class BottledCaterpillarItem extends BlockItem {
 
     /**
      * Construction
+     *
      * @param block The block to place in the world.
      * @param butterflyIndex The butterfly index of the species.
      */
-    public BottledCaterpillarItem(RegistryObject<Block> block,
-                                  int butterflyIndex) {
+    public BottledCaterpillarItem(RegistryObject<Block> block, int butterflyIndex) {
         super(block.get(), new Item.Properties().stacksTo(1));
 
         this.butterflyIndex = butterflyIndex;
@@ -64,30 +56,39 @@ public class BottledCaterpillarItem extends BlockItem {
 
     /**
      * Adds some helper text.
+     *
      * @param stack The item stack.
      * @param level The current level.
      * @param components The current text components.
      * @param tooltipFlag Is this a tooltip?
      */
     @Override
-    public void appendHoverText(@NotNull ItemStack stack,
-                                @Nullable Level level,
-                                @NotNull List<Component> components,
-                                @NotNull TooltipFlag tooltipFlag) {
+    public void appendHoverText(
+            @NotNull ItemStack stack,
+            @Nullable Level level,
+            @NotNull List<Component> components,
+            @NotNull TooltipFlag tooltipFlag) {
         ButterflyData data = ButterflyRegistry.getEntry(this.butterflyIndex);
         if (data != null) {
             ResourceLocation caterpillarEntity = data.getCaterpillarEntity();
             String translatable = "entity." + caterpillarEntity.toString().replace(':', '.');
 
             MutableComponent speciesComponent = Component.translatable(translatable);
-            Style speciesStyle = speciesComponent.getStyle().withColor(TextColor.fromLegacyFormat(ChatFormatting.DARK_RED))
-                    .withItalic(true);
+            Style speciesStyle =
+                    speciesComponent
+                            .getStyle()
+                            .withColor(TextColor.fromLegacyFormat(ChatFormatting.DARK_RED))
+                            .withItalic(true);
             speciesComponent.setStyle(speciesStyle);
             components.add(speciesComponent);
 
-            MutableComponent tooltipComponent = Component.translatable("tooltip.butterflies.release_caterpillar");
-            Style tooltipStyle = tooltipComponent.getStyle().withColor(TextColor.fromLegacyFormat(ChatFormatting.GRAY))
-                    .withItalic(true);
+            MutableComponent tooltipComponent =
+                    Component.translatable("tooltip.butterflies.release_caterpillar");
+            Style tooltipStyle =
+                    tooltipComponent
+                            .getStyle()
+                            .withColor(TextColor.fromLegacyFormat(ChatFormatting.GRAY))
+                            .withItalic(true);
             tooltipComponent.setStyle(tooltipStyle);
             components.add(tooltipComponent);
 
@@ -97,9 +98,9 @@ public class BottledCaterpillarItem extends BlockItem {
 
     /**
      * Overridden so we can use a single localisation string for all instances.
+     *
      * @param itemStack The stack to get the name for.
-     * @return The description ID, which is a reference to the localisation
-     *         string.
+     * @return The description ID, which is a reference to the localisation string.
      */
     @NotNull
     @Override
@@ -114,6 +115,7 @@ public class BottledCaterpillarItem extends BlockItem {
 
     /**
      * Right-clicking with a full bottle will release the caterpillar.
+     *
      * @param level The current level.
      * @param player The player holding the net.
      * @param hand The player's hand.
@@ -121,9 +123,8 @@ public class BottledCaterpillarItem extends BlockItem {
      */
     @Override
     @NotNull
-    public InteractionResultHolder<ItemStack> use(@NotNull Level level,
-                                                  @NotNull Player player,
-                                                  @NotNull InteractionHand hand) {
+    public InteractionResultHolder<ItemStack> use(
+            @NotNull Level level, @NotNull Player player, @NotNull InteractionHand hand) {
 
         ItemStack stack = player.getItemInHand(hand);
         ButterflyData data = ButterflyRegistry.getEntry(this.butterflyIndex);
