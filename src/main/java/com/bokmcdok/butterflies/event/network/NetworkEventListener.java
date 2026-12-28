@@ -4,6 +4,11 @@ import com.bokmcdok.butterflies.ButterfliesMod;
 import com.bokmcdok.butterflies.butterfly_data.*;
 import com.bokmcdok.butterflies.network.protocol.common.custom.ClientBoundButterflyDataPacket;
 import com.mojang.logging.LogUtils;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.List;
+import java.util.zip.DataFormatException;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
@@ -13,31 +18,25 @@ import net.minecraftforge.event.network.CustomPayloadEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.List;
-import java.util.zip.DataFormatException;
-
-/**
- * Listens for network-based events.
- */
+/** Listens for network-based events. */
 @Mod.EventBusSubscriber(modid = ButterfliesMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class NetworkEventListener {
 
     /**
-     * Called when there is a datapack sync requested. Used to send butterfly
-     * data to the clients.
+     * Called when there is a datapack sync requested. Used to send butterfly data to the clients.
+     *
      * @param event The sync event.
      */
     @SubscribeEvent
     public static void onDatapackSync(OnDatapackSyncEvent event) {
 
         // Get the butterfly data collection.
-        Collection<ButterflyData> butterflyDataCollection = new ArrayList<>(ButterflyRegistry.getButterflyDataCollection());
+        Collection<ButterflyData> butterflyDataCollection =
+                new ArrayList<>(ButterflyRegistry.getButterflyDataCollection());
 
         // Create our packet.
-        ClientBoundButterflyDataPacket packet = new ClientBoundButterflyDataPacket(butterflyDataCollection);
+        ClientBoundButterflyDataPacket packet =
+                new ClientBoundButterflyDataPacket(butterflyDataCollection);
 
         // Create the payload.
         Packet<?> payload = new ClientboundCustomPayloadPacket(packet);
@@ -57,6 +56,7 @@ public class NetworkEventListener {
 
     /**
      * Called when a custom payload is received.
+     *
      * @param event The payload event.
      */
     @SubscribeEvent
@@ -72,36 +72,43 @@ public class NetworkEventListener {
                 // First reset the Butterfly Data
                 ButterflyRegistry.reset();
 
-                List<ButterflyData> butterflyData = payload.readCollection(ArrayList::new,
-                        (buffer) -> new ButterflyData.Builder(buffer.readInt())
-                                .speciesId(buffer.readUtf())
-                                .size(buffer.readEnum(ButterflySize.class))
-                                .speed(buffer.readEnum(ButterflySpeed.class))
-                                .rarity(buffer.readEnum(ButterflyRarity.class))
-                                .habitats(buffer.readEnumSet(ButterflyHabitat.class))
-                                .eggLifespan(buffer.readInt())
-                                .caterpillarLifespan(buffer.readInt())
-                                .chrysalisLifespan(buffer.readInt())
-                                .butterflyLifespan(buffer.readInt())
-                                .foodBlock(buffer.readResourceLocation())
-                                .foodItem(buffer.readResourceLocation())
-                                .type(buffer.readEnum(ButterflyType.class))
-                                .diurnality(buffer.readEnum(Diurnality.class))
-                                .extraLandingBlocks(buffer.readCollection(
-                                        FriendlyByteBuf.limitValue(HashSet::new, 4),
-                                        FriendlyByteBuf::readUtf))
-                                .plantEffect(buffer.readEnum(PlantEffect.class))
-                                .eggMultiplier(buffer.readEnum(EggMultiplier.class))
-                                .modelType(buffer.readEnum(ButterflyModelType.class))
-                                .caterpillarSounds(buffer.readBoolean())
-                                .butterflySounds(buffer.readBoolean())
-                                .traits(buffer.readEnumSet(ButterflyTrait.class))
-                                .baseVariant(buffer.readUtf())
-                                .coldVariant(buffer.readUtf())
-                                .mateVariant(buffer.readUtf())
-                                .warmVariant(buffer.readUtf())
-                                .agedVariant(buffer.readUtf())
-                                .build());
+                List<ButterflyData> butterflyData =
+                        payload.readCollection(
+                                ArrayList::new,
+                                buffer ->
+                                        new ButterflyData.Builder(buffer.readInt())
+                                                .speciesId(buffer.readUtf())
+                                                .size(buffer.readEnum(ButterflySize.class))
+                                                .speed(buffer.readEnum(ButterflySpeed.class))
+                                                .rarity(buffer.readEnum(ButterflyRarity.class))
+                                                .habitats(
+                                                        buffer.readEnumSet(ButterflyHabitat.class))
+                                                .eggLifespan(buffer.readInt())
+                                                .caterpillarLifespan(buffer.readInt())
+                                                .chrysalisLifespan(buffer.readInt())
+                                                .butterflyLifespan(buffer.readInt())
+                                                .foodBlock(buffer.readResourceLocation())
+                                                .foodItem(buffer.readResourceLocation())
+                                                .type(buffer.readEnum(ButterflyType.class))
+                                                .diurnality(buffer.readEnum(Diurnality.class))
+                                                .extraLandingBlocks(
+                                                        buffer.readCollection(
+                                                                FriendlyByteBuf.limitValue(
+                                                                        HashSet::new, 4),
+                                                                FriendlyByteBuf::readUtf))
+                                                .plantEffect(buffer.readEnum(PlantEffect.class))
+                                                .eggMultiplier(buffer.readEnum(EggMultiplier.class))
+                                                .modelType(
+                                                        buffer.readEnum(ButterflyModelType.class))
+                                                .caterpillarSounds(buffer.readBoolean())
+                                                .butterflySounds(buffer.readBoolean())
+                                                .traits(buffer.readEnumSet(ButterflyTrait.class))
+                                                .baseVariant(buffer.readUtf())
+                                                .coldVariant(buffer.readUtf())
+                                                .mateVariant(buffer.readUtf())
+                                                .warmVariant(buffer.readUtf())
+                                                .agedVariant(buffer.readUtf())
+                                                .build());
 
                 // Register the new data.
                 for (ButterflyData butterfly : butterflyData) {

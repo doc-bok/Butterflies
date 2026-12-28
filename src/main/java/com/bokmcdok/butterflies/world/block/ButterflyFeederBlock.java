@@ -23,40 +23,39 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/**
- * A butterfly feeder block.
- */
+/** A butterfly feeder block. */
 public class ButterflyFeederBlock extends BaseEntityBlock {
 
     //  The feeder's "model".
-    private static final VoxelShape SHAPE = Shapes.or(
-            Block.box(14.0,  0.0,  0.0, 16.0, 12.0,  2.0),
-            Block.box(14.0,  0.0, 14.0, 16.0, 12.0, 16.0),
-            Block.box( 0.0,  0.0, 14.0,  2.0, 12.0, 16.0),
-            Block.box( 0.0, 12.0,  0.0, 16.0, 14.0, 16.0),
-            Block.box(15.0, 14.0,  0.0, 16.0, 16.0, 16.0),
-            Block.box( 0.0, 14.0,  0.0,  1.0, 16.0, 16.0),
-            Block.box( 1.0, 14.0, 15.0, 15.0, 16.0, 16.0),
-            Block.box( 1.0, 14.0,  0.0, 15.0, 16.0,  1.0),
-            Block.box( 0.0,  0.0,  0.0,  2.0, 12.0,  2.0));
+    private static final VoxelShape SHAPE =
+            Shapes.or(
+                    Block.box(14.0, 0.0, 0.0, 16.0, 12.0, 2.0),
+                    Block.box(14.0, 0.0, 14.0, 16.0, 12.0, 16.0),
+                    Block.box(0.0, 0.0, 14.0, 2.0, 12.0, 16.0),
+                    Block.box(0.0, 12.0, 0.0, 16.0, 14.0, 16.0),
+                    Block.box(15.0, 14.0, 0.0, 16.0, 16.0, 16.0),
+                    Block.box(0.0, 14.0, 0.0, 1.0, 16.0, 16.0),
+                    Block.box(1.0, 14.0, 15.0, 15.0, 16.0, 16.0),
+                    Block.box(1.0, 14.0, 0.0, 15.0, 16.0, 1.0),
+                    Block.box(0.0, 0.0, 0.0, 2.0, 12.0, 2.0));
 
-    /**
-     * Construction.
-     */
+    /** Construction. */
     public ButterflyFeederBlock() {
-        super(BlockBehaviour.Properties.of()
-                .mapColor(MapColor.SAND)
-                .isRedstoneConductor(BlockRegistry::alwaysFalse)
-                .isSuffocating(BlockRegistry::alwaysFalse)
-                .isValidSpawn(BlockRegistry::alwaysFalse)
-                .isViewBlocking(BlockRegistry::alwaysFalse)
-                .noOcclusion()
-                .sound(SoundType.BAMBOO)
-                .strength(0.3F));
+        super(
+                BlockBehaviour.Properties.of()
+                        .mapColor(MapColor.SAND)
+                        .isRedstoneConductor(BlockRegistry::alwaysFalse)
+                        .isSuffocating(BlockRegistry::alwaysFalse)
+                        .isValidSpawn(BlockRegistry::alwaysFalse)
+                        .isViewBlocking(BlockRegistry::alwaysFalse)
+                        .noOcclusion()
+                        .sound(SoundType.BAMBOO)
+                        .strength(0.3F));
     }
 
     /**
      * Get the shape of the block.
+     *
      * @param blockState The current block state.
      * @param blockGetter Access to the block.
      * @param position The block's position.
@@ -66,15 +65,17 @@ public class ButterflyFeederBlock extends BaseEntityBlock {
     @NotNull
     @Override
     @SuppressWarnings("deprecation")
-    public VoxelShape getShape(@NotNull BlockState blockState,
-                               @NotNull BlockGetter blockGetter,
-                               @NotNull BlockPos position,
-                               @NotNull CollisionContext collisionContext) {
+    public VoxelShape getShape(
+            @NotNull BlockState blockState,
+            @NotNull BlockGetter blockGetter,
+            @NotNull BlockPos position,
+            @NotNull CollisionContext collisionContext) {
         return SHAPE;
     }
 
     /**
      * Get the redstone output level for the block.
+     *
      * @param state The current block state.
      * @param level The current level.
      * @param position The block's position.
@@ -82,14 +83,15 @@ public class ButterflyFeederBlock extends BaseEntityBlock {
      */
     @Override
     @SuppressWarnings("deprecation")
-    public int getAnalogOutputSignal(@NotNull BlockState state,
-                                     @NotNull Level level,
-                                     @NotNull BlockPos position) {
-        return AbstractContainerMenu.getRedstoneSignalFromBlockEntity(level.getBlockEntity(position));
+    public int getAnalogOutputSignal(
+            @NotNull BlockState state, @NotNull Level level, @NotNull BlockPos position) {
+        return AbstractContainerMenu.getRedstoneSignalFromBlockEntity(
+                level.getBlockEntity(position));
     }
 
     /**
      * Tell this block to render as a normal block.
+     *
      * @param blockState The current block state.
      * @return Always MODEL.
      */
@@ -101,6 +103,7 @@ public class ButterflyFeederBlock extends BaseEntityBlock {
 
     /**
      * Tells the game that this block outputs a redstone signal.
+     *
      * @param state The current blockstate.
      * @return Always true.
      */
@@ -112,6 +115,7 @@ public class ButterflyFeederBlock extends BaseEntityBlock {
 
     /**
      * Drop the container's items when it is destroyed.
+     *
      * @param blockState The current block state.
      * @param level The current level.
      * @param blockPos The block's position.
@@ -120,15 +124,16 @@ public class ButterflyFeederBlock extends BaseEntityBlock {
      */
     @Override
     @SuppressWarnings("deprecation")
-    public void onRemove(@NotNull BlockState blockState,
-                         @NotNull Level level,
-                         @NotNull BlockPos blockPos,
-                         @NotNull BlockState newBlockState,
-                         boolean isMoving) {
+    public void onRemove(
+            @NotNull BlockState blockState,
+            @NotNull Level level,
+            @NotNull BlockPos blockPos,
+            @NotNull BlockState newBlockState,
+            boolean isMoving) {
         if (!blockState.is(newBlockState.getBlock())) {
             BlockEntity blockEntity = level.getBlockEntity(blockPos);
             if (blockEntity instanceof Container) {
-                Containers.dropContents(level, blockPos, (Container)blockEntity);
+                Containers.dropContents(level, blockPos, (Container) blockEntity);
                 level.updateNeighbourForOutputSignal(blockPos, this);
             }
 
@@ -138,19 +143,20 @@ public class ButterflyFeederBlock extends BaseEntityBlock {
 
     /**
      * Create a block entity for this block.
+     *
      * @param blockPos The position of the block.
      * @param blockState The block's state.
      * @return A new block entity.
      */
     @Nullable
     @Override
-    public BlockEntity newBlockEntity(@NotNull BlockPos blockPos,
-                                      @NotNull BlockState blockState) {
+    public BlockEntity newBlockEntity(@NotNull BlockPos blockPos, @NotNull BlockState blockState) {
         return new ButterflyFeederEntity(blockPos, blockState);
     }
 
     /**
      * Open the menu when the block is interacted with.
+     *
      * @param blockState The block's state.
      * @param level The current level.
      * @param blockPos The block's position.
@@ -162,12 +168,13 @@ public class ButterflyFeederBlock extends BaseEntityBlock {
     @NotNull
     @Override
     @SuppressWarnings("deprecation")
-    public InteractionResult use(@NotNull BlockState blockState,
-                                 Level level,
-                                 @NotNull BlockPos blockPos,
-                                 @NotNull Player player,
-                                 @NotNull InteractionHand interactionHand,
-                                 @NotNull BlockHitResult blockHitResult) {
+    public InteractionResult use(
+            @NotNull BlockState blockState,
+            Level level,
+            @NotNull BlockPos blockPos,
+            @NotNull Player player,
+            @NotNull InteractionHand interactionHand,
+            @NotNull BlockHitResult blockHitResult) {
 
         if (!level.isClientSide) {
             BlockEntity blockEntity = level.getBlockEntity(blockPos);

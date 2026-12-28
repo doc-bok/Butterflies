@@ -19,9 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/**
- * The block entity for a butterfly feeder.
- */
+/** The block entity for a butterfly feeder. */
 public class ButterflyFeederEntity extends RandomizableContainerBlockEntity {
 
     // The size of the container.
@@ -32,42 +30,43 @@ public class ButterflyFeederEntity extends RandomizableContainerBlockEntity {
 
     /**
      * Construction.
+     *
      * @param blockPos The position of the block.
      * @param blockState The state of the block.
      */
-    public ButterflyFeederEntity(BlockPos blockPos,
-                                 BlockState blockState) {
+    public ButterflyFeederEntity(BlockPos blockPos, BlockState blockState) {
         super(BlockEntityTypeRegistry.BUTTERFLY_FEEDER.get(), blockPos, blockState);
         this.items = NonNullList.withSize(CONTAINER_SIZE, ItemStack.EMPTY);
     }
 
     /**
      * Create the container menu.
+     *
      * @param containerId The ID of this container.
      * @param inventory The player's inventory.
      * @return The menu to open.
      */
     @NotNull
     @Override
-    protected AbstractContainerMenu createMenu(int containerId,
-                                               @NotNull Inventory inventory) {
+    protected AbstractContainerMenu createMenu(int containerId, @NotNull Inventory inventory) {
         return new ButterflyFeederMenu(containerId, inventory, this);
     }
 
     /**
      * Checks if an item can be placed in the container.
+     *
      * @param slot The current slot to check.
      * @param stack The stack we are trying to add.
      * @return True if the stack contains a Butterfly food item.
      */
     @Override
-    public boolean canPlaceItem(int slot,
-                                @NotNull ItemStack stack) {
+    public boolean canPlaceItem(int slot, @NotNull ItemStack stack) {
         return stack.is(TagRegistry.BUTTERFLY_FOOD);
     }
 
     /**
      * The size of the container.
+     *
      * @return This is always 1.
      */
     @Override
@@ -77,6 +76,7 @@ public class ButterflyFeederEntity extends RandomizableContainerBlockEntity {
 
     /**
      * Load the inventory from a saved world.
+     *
      * @param compoundTag The compound tag.
      */
     @Override
@@ -90,6 +90,7 @@ public class ButterflyFeederEntity extends RandomizableContainerBlockEntity {
 
     /**
      * Get the default name for the feeder.
+     *
      * @return The relevant localization string.
      */
     @NotNull
@@ -100,6 +101,7 @@ public class ButterflyFeederEntity extends RandomizableContainerBlockEntity {
 
     /**
      * Get the items in this container.
+     *
      * @return The item stack.
      */
     @NotNull
@@ -110,6 +112,7 @@ public class ButterflyFeederEntity extends RandomizableContainerBlockEntity {
 
     /**
      * Create an update packet for this entity.
+     *
      * @return The update packet.
      */
     @Nullable
@@ -120,6 +123,7 @@ public class ButterflyFeederEntity extends RandomizableContainerBlockEntity {
 
     /**
      * Create an update tag that's synced with the client.
+     *
      * @return The update tag.
      */
     @NotNull
@@ -130,6 +134,7 @@ public class ButterflyFeederEntity extends RandomizableContainerBlockEntity {
 
     /**
      * Set the items in the container.
+     *
      * @param items The items to set.
      */
     @Override
@@ -139,6 +144,7 @@ public class ButterflyFeederEntity extends RandomizableContainerBlockEntity {
 
     /**
      * Save the inventory.
+     *
      * @param compoundTag The compound tag.
      */
     @Override
@@ -154,7 +160,8 @@ public class ButterflyFeederEntity extends RandomizableContainerBlockEntity {
         super.setChanged();
 
         if (this.level != null && !this.level.isClientSide) {
-            this.level.sendBlockUpdated(this.getBlockPos(), this.getBlockState(), this.getBlockState(), 2);
+            this.level.sendBlockUpdated(
+                    this.getBlockPos(), this.getBlockState(), this.getBlockState(), 2);
         }
     }
 }

@@ -1,10 +1,10 @@
 package com.bokmcdok.butterflies.world.item;
 
 import com.bokmcdok.butterflies.ButterfliesMod;
-import com.bokmcdok.butterflies.butterfly_data.ButterflyData;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyInfo;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyRegistry;
 import com.bokmcdok.butterflies.world.entity.animal.Caterpillar;
+import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -26,11 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
-
-/**
- * A class to represent a caterpillar in the player's inventory.
- */
+/** A class to represent a caterpillar in the player's inventory. */
 public class CaterpillarItem extends Item {
 
     //  The name this item is registered under.
@@ -42,6 +38,7 @@ public class CaterpillarItem extends Item {
 
     /**
      * Construction
+     *
      * @param species The species of the caterpillar
      */
     public CaterpillarItem(String species) {
@@ -52,20 +49,26 @@ public class CaterpillarItem extends Item {
 
     /**
      * Adds some tooltips.
+     *
      * @param stack The item stack.
      * @param level The current level.
      * @param components The current text components.
      * @param tooltipFlag Is this a tooltip?
      */
     @Override
-    public void appendHoverText(@NotNull ItemStack stack,
-                                @Nullable Level level,
-                                @NotNull List<Component> components,
-                                @NotNull TooltipFlag tooltipFlag) {
+    public void appendHoverText(
+            @NotNull ItemStack stack,
+            @Nullable Level level,
+            @NotNull List<Component> components,
+            @NotNull TooltipFlag tooltipFlag) {
 
-        MutableComponent newComponent = Component.translatable("tooltip.butterflies.place_caterpillar");
-        Style style = newComponent.getStyle().withColor(TextColor.fromLegacyFormat(ChatFormatting.GRAY))
-                .withItalic(true);
+        MutableComponent newComponent =
+                Component.translatable("tooltip.butterflies.place_caterpillar");
+        Style style =
+                newComponent
+                        .getStyle()
+                        .withColor(TextColor.fromLegacyFormat(ChatFormatting.GRAY))
+                        .withItalic(true);
         newComponent.setStyle(style);
         components.add(newComponent);
 
@@ -74,9 +77,9 @@ public class CaterpillarItem extends Item {
 
     /**
      * Overridden so we can use a single localisation string for all instances.
+     *
      * @param itemStack The stack to get the name for.
-     * @return The description ID, which is a reference to the localisation
-     *         string.
+     * @return The description ID, which is a reference to the localisation string.
      */
     @NotNull
     @Override
@@ -86,6 +89,7 @@ public class CaterpillarItem extends Item {
 
     /**
      * Places the butterfly scroll on a block.
+     *
      * @param context Contains information about the block the user clicked on.
      * @return The result of the interaction.
      */
@@ -103,7 +107,12 @@ public class CaterpillarItem extends Item {
             } else {
                 if (!context.getLevel().isClientSide()) {
                     Direction clickedFace = context.getClickedFace();
-                    Caterpillar.spawn((ServerLevel) context.getLevel(), this.species, clickedPos.relative(clickedFace), clickedFace.getOpposite(), false);
+                    Caterpillar.spawn(
+                            (ServerLevel) context.getLevel(),
+                            this.species,
+                            clickedPos.relative(clickedFace),
+                            clickedFace.getOpposite(),
+                            false);
                 } else {
                     player.playSound(SoundEvents.SLIME_SQUISH_SMALL, 1F, 1F);
                 }

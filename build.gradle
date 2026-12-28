@@ -3,6 +3,7 @@ plugins {
     id 'idea'
     id 'maven-publish'
     id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+    id 'com.diffplug.spotless' version '8.12.0'
 }
 
 version = mod_version
@@ -204,4 +205,15 @@ publishing {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+}
+
+// Static analysis with spotless
+spotless {
+    java {
+        target 'src/main/java/**/*.java'
+        targetExclude 'src/generated/**'
+        googleJavaFormat().aosp()
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
 }

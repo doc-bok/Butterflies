@@ -2,6 +2,8 @@ package com.bokmcdok.butterflies.data.tags;
 
 import com.bokmcdok.butterflies.ButterfliesMod;
 import com.bokmcdok.butterflies.registries.PoiTypeRegistry;
+import java.util.Objects;
+import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.PoiTypeTagsProvider;
@@ -10,28 +12,26 @@ import net.minecraftforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Objects;
-import java.util.concurrent.CompletableFuture;
-
-/**
- * Generates POI tags.
- */
+/** Generates POI tags. */
 public class ModPoiTypeTagsProvider extends PoiTypeTagsProvider {
 
     /**
      * Construction.
+     *
      * @param packOutput The pack to output to.
      * @param lookupProvider Helps with registry lookups.
      * @param existingFileHelper Helps to check existing files.
      */
-    public ModPoiTypeTagsProvider(PackOutput packOutput,
-                                  CompletableFuture<HolderLookup.Provider> lookupProvider,
-                                  @Nullable ExistingFileHelper existingFileHelper) {
+    public ModPoiTypeTagsProvider(
+            PackOutput packOutput,
+            CompletableFuture<HolderLookup.Provider> lookupProvider,
+            @Nullable ExistingFileHelper existingFileHelper) {
         super(packOutput, lookupProvider, ButterfliesMod.MOD_ID, existingFileHelper);
     }
 
     /**
      * Entry point.
+     *
      * @param lookupProvider Helps with registry lookups.
      */
     @Override

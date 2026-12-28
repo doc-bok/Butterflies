@@ -4,6 +4,7 @@ import com.bokmcdok.butterflies.butterfly_data.ButterflyData;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyInfo;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyRegistry;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyType;
+import java.util.List;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -19,11 +20,7 @@ import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
-
-/**
- * Represents a bottled butterfly held in a player's hand.
- */
+/** Represents a bottled butterfly held in a player's hand. */
 public class BottledButterflyItem extends BlockItem implements ButterflyContainerItem {
 
     //  The name this item is registered under.
@@ -40,11 +37,11 @@ public class BottledButterflyItem extends BlockItem implements ButterflyContaine
 
     /**
      * Construction
+     *
      * @param block The block related to this item.
      * @param butterflyIndex The index of the butterfly species.
      */
-    public BottledButterflyItem(RegistryObject<Block> block,
-                                int butterflyIndex) {
+    public BottledButterflyItem(RegistryObject<Block> block, int butterflyIndex) {
         super(block.get(), new Item.Properties().stacksTo(1));
 
         this.butterflyIndex = butterflyIndex;
@@ -52,16 +49,18 @@ public class BottledButterflyItem extends BlockItem implements ButterflyContaine
 
     /**
      * Adds some helper text.
+     *
      * @param stack The item stack.
      * @param level The current level.
      * @param components The current text components.
      * @param tooltipFlag Is this a tooltip?
      */
     @Override
-    public void appendHoverText(@NotNull ItemStack stack,
-                                @Nullable Level level,
-                                @NotNull List<Component> components,
-                                @NotNull TooltipFlag tooltipFlag) {
+    public void appendHoverText(
+            @NotNull ItemStack stack,
+            @Nullable Level level,
+            @NotNull List<Component> components,
+            @NotNull TooltipFlag tooltipFlag) {
         appendButterflyNameToHoverText(components);
         components.add(helperTooltip("tooltip.butterflies.release_butterfly"));
         super.appendHoverText(stack, level, components, tooltipFlag);
@@ -69,6 +68,7 @@ public class BottledButterflyItem extends BlockItem implements ButterflyContaine
 
     /**
      * Get the butterfly index.
+     *
      * @return The butterfly index.
      */
     @Override
@@ -78,9 +78,9 @@ public class BottledButterflyItem extends BlockItem implements ButterflyContaine
 
     /**
      * Overridden so we can use a single localization string for all instances.
+     *
      * @param itemStack The stack to get the name for.
-     * @return The description ID, which is a reference to the localization
-     *         string.
+     * @return The description ID, which is a reference to the localization string.
      */
     @NotNull
     @Override
@@ -95,6 +95,7 @@ public class BottledButterflyItem extends BlockItem implements ButterflyContaine
 
     /**
      * Right-clicking with a full bottle will release the butterfly.
+     *
      * @param level The current level.
      * @param player The player holding the net.
      * @param hand The player's hand.
@@ -102,9 +103,8 @@ public class BottledButterflyItem extends BlockItem implements ButterflyContaine
      */
     @Override
     @NotNull
-    public InteractionResultHolder<ItemStack> use(@NotNull Level level,
-                                                  @NotNull Player player,
-                                                  @NotNull InteractionHand hand) {
+    public InteractionResultHolder<ItemStack> use(
+            @NotNull Level level, @NotNull Player player, @NotNull InteractionHand hand) {
         return releaseButterfly(level, player, hand, Items.GLASS_BOTTLE);
     }
 }

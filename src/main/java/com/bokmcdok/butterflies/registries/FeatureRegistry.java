@@ -19,6 +19,9 @@ public class FeatureRegistry {
     static {
         FEATURES = DeferredRegister.create(ForgeRegistries.FEATURES, ButterfliesMod.MOD_ID);
 
-        PEACEMAKER_LAIR = FEATURES.register("peacemaker_lair", () -> new PeacemakerLair(NoneFeatureConfiguration.CODEC));
+        PEACEMAKER_LAIR =
+                FEATURES.register(
+                        "peacemaker_lair",
+                        () -> new PeacemakerLair(NoneFeatureConfiguration.CODEC));
     }
 }

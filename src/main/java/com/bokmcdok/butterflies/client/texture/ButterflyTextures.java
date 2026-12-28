@@ -5,9 +5,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-/**
- * Holds the textures used for butterfly items and entities.
- */
+/** Holds the textures used for butterfly items and entities. */
 @OnlyIn(Dist.CLIENT)
 public final class ButterflyTextures {
 
@@ -26,15 +24,14 @@ public final class ButterflyTextures {
     public static final ResourceLocation SCROLL =
             modResource("textures/gui/butterfly_scroll/blank.png");
 
-    /**
-     * Prevent instantiation of utility class.
-     */
+    /** Prevent instantiation of utility class. */
     private ButterflyTextures() {
         throw new IllegalStateException("Utility class should not be instantiated");
     }
 
     /**
      * Helper method for creating resource locations.
+     *
      * @param path The path to the resource.
      * @return A ResourceLocation instance.
      */

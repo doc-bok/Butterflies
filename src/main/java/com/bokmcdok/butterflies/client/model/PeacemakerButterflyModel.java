@@ -2,6 +2,7 @@ package com.bokmcdok.butterflies.client.model;
 
 import com.bokmcdok.butterflies.ButterfliesMod;
 import com.bokmcdok.butterflies.world.entity.monster.PeacemakerButterfly;
+import java.util.Objects;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -13,11 +14,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Objects;
-
-/**
- * The model and animations for a Peacemaker Butterfly.
- */
+/** The model and animations for a Peacemaker Butterfly. */
 @OnlyIn(Dist.CLIENT)
 public class PeacemakerButterflyModel extends HierarchicalModel<PeacemakerButterfly> {
 
@@ -30,7 +27,8 @@ public class PeacemakerButterflyModel extends HierarchicalModel<PeacemakerButter
     private static final String HEAD = "head";
 
     public static final ModelLayerLocation LAYER_LOCATION =
-            new ModelLayerLocation(new ResourceLocation(ButterfliesMod.MOD_ID, "peacemaker_butterfly"), "main");
+            new ModelLayerLocation(
+                    new ResourceLocation(ButterfliesMod.MOD_ID, "peacemaker_butterfly"), "main");
 
     //  The parts of the model
     private final ModelPart root;
@@ -40,36 +38,73 @@ public class PeacemakerButterflyModel extends HierarchicalModel<PeacemakerButter
 
     /**
      * Creates the 3D model.
+     *
      * @return A layer definition defining the Peacemaker Butterfly's model.
      */
     public static LayerDefinition createBodyLayer() {
         MeshDefinition meshdefinition = new MeshDefinition();
         PartDefinition partdefinition = meshdefinition.getRoot();
 
-        PartDefinition body = partdefinition.addOrReplaceChild(BODY, CubeListBuilder.create()
-                .texOffs(0, 24).addBox(-2.0F, -5.0F, -3.0F, 2.0F, 2.0F, 10.0F, new CubeDeformation(0.0F)),
-                PartPose.offset(1.0F, 23.0F, 0.0F));
+        PartDefinition body =
+                partdefinition.addOrReplaceChild(
+                        BODY,
+                        CubeListBuilder.create()
+                                .texOffs(0, 24)
+                                .addBox(
+                                        -2.0F,
+                                        -5.0F,
+                                        -3.0F,
+                                        2.0F,
+                                        2.0F,
+                                        10.0F,
+                                        new CubeDeformation(0.0F)),
+                        PartPose.offset(1.0F, 23.0F, 0.0F));
 
-        body.addOrReplaceChild(LEFT_WING, CubeListBuilder.create()
-                .texOffs(0, 17).addBox(0.0F, 0.0F, -6.0F, 10.0F, 0.0F, 17.0F, new CubeDeformation(0.0F)),
+        body.addOrReplaceChild(
+                LEFT_WING,
+                CubeListBuilder.create()
+                        .texOffs(0, 17)
+                        .addBox(0.0F, 0.0F, -6.0F, 10.0F, 0.0F, 17.0F, new CubeDeformation(0.0F)),
                 PartPose.offset(0.0F, -5.0F, 0.0F));
 
-        body.addOrReplaceChild(RIGHT_WING, CubeListBuilder.create()
-                .texOffs(0, 0).addBox(-12.0F, 0.0F, -6.0F, 10.0F, 0.0F, 17.0F, new CubeDeformation(0.0F)),
+        body.addOrReplaceChild(
+                RIGHT_WING,
+                CubeListBuilder.create()
+                        .texOffs(0, 0)
+                        .addBox(-12.0F, 0.0F, -6.0F, 10.0F, 0.0F, 17.0F, new CubeDeformation(0.0F)),
                 PartPose.offset(0.0F, -5.0F, 0.0F));
 
-        PartDefinition head = body.addOrReplaceChild(HEAD, CubeListBuilder.create()
-                .texOffs(0, 0).addBox(-1.0F, -0.5F, -4.0F, 2.0F, 1.0F, 4.0F, new CubeDeformation(0.0F)),
-                PartPose.offset(-1.0F, -4.5F, -3.0F));
+        PartDefinition head =
+                body.addOrReplaceChild(
+                        HEAD,
+                        CubeListBuilder.create()
+                                .texOffs(0, 0)
+                                .addBox(
+                                        -1.0F,
+                                        -0.5F,
+                                        -4.0F,
+                                        2.0F,
+                                        1.0F,
+                                        4.0F,
+                                        new CubeDeformation(0.0F)),
+                        PartPose.offset(-1.0F, -4.5F, -3.0F));
 
-        head.addOrReplaceChild(ANTENNAE, CubeListBuilder.create()
-                .texOffs(6, 2).addBox(-2.0F, -7.0F, -9.0F, 0.0F, 2.0F, 3.0F, new CubeDeformation(0.0F))
-                .texOffs(0, 2).addBox(0.0F, -7.0F, -9.0F, 0.0F, 2.0F, 3.0F, new CubeDeformation(0.0F)),
+        head.addOrReplaceChild(
+                ANTENNAE,
+                CubeListBuilder.create()
+                        .texOffs(6, 2)
+                        .addBox(-2.0F, -7.0F, -9.0F, 0.0F, 2.0F, 3.0F, new CubeDeformation(0.0F))
+                        .texOffs(0, 2)
+                        .addBox(0.0F, -7.0F, -9.0F, 0.0F, 2.0F, 3.0F, new CubeDeformation(0.0F)),
                 PartPose.offset(1.0F, 4.5F, 2.0F));
 
-        partdefinition.addOrReplaceChild(LEGS, CubeListBuilder.create()
-                .texOffs(0, 4).addBox(1.0F, -4.0F, -2.0F, 0.0F, 4.0F, 8.0F, new CubeDeformation(0.0F))
-                .texOffs(0, 0).addBox(-1.0F, -4.0F, -2.0F, 0.0F, 4.0F, 8.0F, new CubeDeformation(0.0F)),
+        partdefinition.addOrReplaceChild(
+                LEGS,
+                CubeListBuilder.create()
+                        .texOffs(0, 4)
+                        .addBox(1.0F, -4.0F, -2.0F, 0.0F, 4.0F, 8.0F, new CubeDeformation(0.0F))
+                        .texOffs(0, 0)
+                        .addBox(-1.0F, -4.0F, -2.0F, 0.0F, 4.0F, 8.0F, new CubeDeformation(0.0F)),
                 PartPose.offset(0.0F, 24.0F, 0.0F));
 
         return LayerDefinition.create(meshdefinition, 64, 64);
@@ -77,6 +112,7 @@ public class PeacemakerButterflyModel extends HierarchicalModel<PeacemakerButter
 
     /**
      * Construct a Peacemaker Butterfly model.
+     *
      * @param root The root of the hierarchical model.
      */
     public PeacemakerButterflyModel(@NotNull ModelPart root) {
@@ -90,6 +126,7 @@ public class PeacemakerButterflyModel extends HierarchicalModel<PeacemakerButter
 
     /**
      * Get the root of the hierarchical model.
+     *
      * @return The root node.
      */
     @Override
@@ -99,6 +136,7 @@ public class PeacemakerButterflyModel extends HierarchicalModel<PeacemakerButter
 
     /**
      * Animate the Peacemaker Butterfly.
+     *
      * @param entity The entity.
      * @param limbSwing Unused
      * @param limbSwingAmount Unused
@@ -107,12 +145,13 @@ public class PeacemakerButterflyModel extends HierarchicalModel<PeacemakerButter
      * @param headPitch The current pitch of the head.
      */
     @Override
-    public void setupAnim(@NotNull PeacemakerButterfly entity,
-                          float limbSwing,
-                          float limbSwingAmount,
-                          float ageInTicks,
-                          float netHeadYaw,
-                          float headPitch) {
+    public void setupAnim(
+            @NotNull PeacemakerButterfly entity,
+            float limbSwing,
+            float limbSwingAmount,
+            float ageInTicks,
+            float netHeadYaw,
+            float headPitch) {
 
         final float WING_SPEED = 0.85F;
         final float WING_ARC = 0.25F;
@@ -124,6 +163,5 @@ public class PeacemakerButterflyModel extends HierarchicalModel<PeacemakerButter
         //  Wings
         this.right_wing.zRot = Mth.sin(ageInTicks * WING_SPEED) * Mth.PI * WING_ARC;
         this.left_wing.zRot = -this.right_wing.zRot;
-
     }
 }

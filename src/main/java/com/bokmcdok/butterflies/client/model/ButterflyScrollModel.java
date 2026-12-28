@@ -21,31 +21,35 @@ import org.jetbrains.annotations.NotNull;
 @OnlyIn(Dist.CLIENT)
 public class ButterflyScrollModel extends Model {
 
-    /**
-     * The root of the model.
-     */
+    /** The root of the model. */
     private final ModelPart root;
 
-    /**
-     * The layer location to register with Forge.
-     */
+    /** The layer location to register with Forge. */
     public static final ModelLayerLocation LAYER_LOCATION =
-            new ModelLayerLocation(new ResourceLocation(ButterfliesMod.MOD_ID, "butterfly_scroll"), "main");
-
+            new ModelLayerLocation(
+                    new ResourceLocation(ButterfliesMod.MOD_ID, "butterfly_scroll"), "main");
 
     /**
      * Defines a simple model for the Butterfly Scroll.
+     *
      * @return A new layer definition.
      */
     public static LayerDefinition createBodyLayer() {
         MeshDefinition meshDefinition = new MeshDefinition();
         PartDefinition partDefinition = meshDefinition.getRoot();
 
-
-        partDefinition.addOrReplaceChild("main",
+        partDefinition.addOrReplaceChild(
+                "main",
                 CubeListBuilder.create()
                         .texOffs(26, 8)
-                        .addBox(-128.0F, -165.0F, 0.0F, 128.0F, 165.0F, 0.0F, new CubeDeformation(0.0F)),
+                        .addBox(
+                                -128.0F,
+                                -165.0F,
+                                0.0F,
+                                128.0F,
+                                165.0F,
+                                0.0F,
+                                new CubeDeformation(0.0F)),
                 PartPose.offset(8.0F, 24.0F, -8.0F));
 
         return LayerDefinition.create(meshDefinition, 256, 256);
@@ -53,6 +57,7 @@ public class ButterflyScrollModel extends Model {
 
     /**
      * Construction.
+     *
      * @param root The root of the model.
      */
     public ButterflyScrollModel(ModelPart root) {
@@ -62,6 +67,7 @@ public class ButterflyScrollModel extends Model {
 
     /**
      * Render the model to the specified buffer.
+     *
      * @param poseStack The current translation stack.
      * @param vertexConsumer The vertices to render.
      * @param packedLight The current light.
@@ -72,14 +78,16 @@ public class ButterflyScrollModel extends Model {
      * @param alpha Alpha tint.
      */
     @Override
-    public void renderToBuffer(@NotNull PoseStack poseStack,
-                               @NotNull VertexConsumer vertexConsumer,
-                               int packedLight,
-                               int packedOverlay,
-                               float red,
-                               float green,
-                               float blue,
-                               float alpha) {
-        this.root.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+    public void renderToBuffer(
+            @NotNull PoseStack poseStack,
+            @NotNull VertexConsumer vertexConsumer,
+            int packedLight,
+            int packedOverlay,
+            float red,
+            float green,
+            float blue,
+            float alpha) {
+        this.root.render(
+                poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
     }
 }

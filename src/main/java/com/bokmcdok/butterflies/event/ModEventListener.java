@@ -4,27 +4,27 @@ import com.bokmcdok.butterflies.ButterfliesMod;
 import com.bokmcdok.butterflies.registries.CreativeTabRegistry;
 import com.bokmcdok.butterflies.registries.ItemRegistry;
 import com.bokmcdok.butterflies.registries.SpawnEggRegistry;
+import java.util.Objects;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Objects;
-
-/**
- * Handles creative tab content building for Butterflies Mod
- */
+/** Handles creative tab content building for Butterflies Mod */
 @Mod.EventBusSubscriber(modid = ButterfliesMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ModEventListener {
 
     /**
      * Registers items with the relevant creative tab
+     *
      * @param event The event information
      */
     @SubscribeEvent
-    public static void onBuildCreativeModeTabContents(@NotNull BuildCreativeModeTabContentsEvent event) {
+    public static void onBuildCreativeModeTabContents(
+            @NotNull BuildCreativeModeTabContentsEvent event) {
 
-        if (!Objects.equals(event.getTabKey(), CreativeTabRegistry.BUTTERFLY_CREATIVE_TAB.getKey())) {
+        if (!Objects.equals(
+                event.getTabKey(), CreativeTabRegistry.BUTTERFLY_CREATIVE_TAB.getKey())) {
             return;
         }
 

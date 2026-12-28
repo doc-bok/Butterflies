@@ -13,9 +13,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * Goal that enables butterflies to feed from Butterfly Feeders.
- */
+/** Goal that enables butterflies to feed from Butterfly Feeders. */
 public class ButterflyFeedGoal extends MoveToBlockGoal {
 
     private static final int POST_EAT_LINGER_TICKS = 10;
@@ -32,16 +30,15 @@ public class ButterflyFeedGoal extends MoveToBlockGoal {
 
     /**
      * Construction
+     *
      * @param mob The instance of the butterfly.
      * @param speedModifier The speed modifier applied when this goal is in progress.
      * @param searchRange The range to search for blocks.
      * @param verticalSearchRange The vertical range to search for blocks.
      */
     @SuppressWarnings("deprecation")
-    public ButterflyFeedGoal(Butterfly mob,
-                             double speedModifier,
-                             int searchRange,
-                             int verticalSearchRange) {
+    public ButterflyFeedGoal(
+            Butterfly mob, double speedModifier, int searchRange, int verticalSearchRange) {
         super(mob, speedModifier, searchRange, verticalSearchRange);
         butterfly = mob;
 
@@ -55,6 +52,7 @@ public class ButterflyFeedGoal extends MoveToBlockGoal {
 
     /**
      * Increase the accepted distance.
+     *
      * @return A distance of 2 blocks.
      */
     @Override
@@ -64,6 +62,7 @@ public class ButterflyFeedGoal extends MoveToBlockGoal {
 
     /**
      * Stop using if time of day changes to inactive.
+     *
      * @return Whether the goal can continue being active.
      */
     @Override
@@ -81,6 +80,7 @@ public class ButterflyFeedGoal extends MoveToBlockGoal {
 
     /**
      * Butterflies can only pollinate when active.
+     *
      * @return TRUE if the butterfly can pollinate right now.
      */
     @Override
@@ -88,9 +88,7 @@ public class ButterflyFeedGoal extends MoveToBlockGoal {
         return canFeedNow() && super.canUse();
     }
 
-    /**
-     * Start using the goal - ensure the butterfly is not landed.
-     */
+    /** Start using the goal - ensure the butterfly is not landed. */
     @Override
     public void start() {
         hasFedAtTarget = false;
@@ -98,9 +96,7 @@ public class ButterflyFeedGoal extends MoveToBlockGoal {
         super.start();
     }
 
-    /**
-     * Ensure state is reset when we stop.
-     */
+    /** Ensure state is reset when we stop. */
     @Override
     public void stop() {
         hasFedAtTarget = false;
@@ -108,9 +104,7 @@ public class ButterflyFeedGoal extends MoveToBlockGoal {
         super.stop();
     }
 
-    /**
-     * Update the butterfly after it has landed.
-     */
+    /** Update the butterfly after it has landed. */
     @Override
     public void tick() {
         super.tick();
@@ -135,27 +129,32 @@ public class ButterflyFeedGoal extends MoveToBlockGoal {
 
     /**
      * Used for debug information.
+     *
      * @return The name of the goal.
      */
     @NotNull
     @Override
     public String toString() {
-        return "Feed / Target = [" + getMoveToTarget() +
-                "] / Reached Target = [" + isReachedTarget() +
-                "] / Has Tried = [" + hasFedAtTarget +
-                "] / Num Eggs = [" + butterfly.getNumEggs() +
-                "]";
+        return "Feed / Target = ["
+                + getMoveToTarget()
+                + "] / Reached Target = ["
+                + isReachedTarget()
+                + "] / Has Tried = ["
+                + hasFedAtTarget
+                + "] / Num Eggs = ["
+                + butterfly.getNumEggs()
+                + "]";
     }
 
     /**
      * Tells the base goal which blocks are valid targets.
+     *
      * @param levelReader Gives access to the level.
      * @param blockPos The block position to check.
      * @return TRUE if the block is a valid target.
      */
     @Override
-    protected boolean isValidTarget(@NotNull LevelReader levelReader,
-                                    @NotNull BlockPos blockPos) {
+    protected boolean isValidTarget(@NotNull LevelReader levelReader, @NotNull BlockPos blockPos) {
         if (foodSourceItem == null) {
             return false;
         }
@@ -173,6 +172,7 @@ public class ButterflyFeedGoal extends MoveToBlockGoal {
 
     /**
      * Check if the butterfly can feed right now.
+     *
      * @return True if the butterfly can feed.
      */
     private boolean canFeedNow() {
@@ -187,9 +187,7 @@ public class ButterflyFeedGoal extends MoveToBlockGoal {
         return butterfly.getNumEggs() == 0;
     }
 
-    /**
-     * Attempt to eat from a butterfly feeder.
-     */
+    /** Attempt to eat from a butterfly feeder. */
     private void tryEatFromFeeder() {
         if (!canFeedNow()) {
             return;

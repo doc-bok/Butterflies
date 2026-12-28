@@ -5,9 +5,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.MoveTowardsTargetGoal;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * A goal for butterflies that want to mate.
- */
+/** A goal for butterflies that want to mate. */
 public class ButterflyMatingGoal extends MoveTowardsTargetGoal {
 
     // The squared distance at which butterflies can mate.
@@ -18,9 +16,10 @@ public class ButterflyMatingGoal extends MoveTowardsTargetGoal {
 
     /**
      * Construction
+     *
      * @param pathfinderMob The mob that owns this goal.
      * @param speedModifier The speed modifier applied when using this goal.
-     * @param within        The distance within which to search for a target.
+     * @param within The distance within which to search for a target.
      */
     public ButterflyMatingGoal(Butterfly pathfinderMob, double speedModifier, float within) {
         super(pathfinderMob, speedModifier, within);
@@ -29,6 +28,7 @@ public class ButterflyMatingGoal extends MoveTowardsTargetGoal {
 
     /**
      * Stop using if time of day changes to inactive.
+     *
      * @return Whether the goal can continue being active.
      */
     @Override
@@ -38,6 +38,7 @@ public class ButterflyMatingGoal extends MoveTowardsTargetGoal {
 
     /**
      * Can only use the goal if butterflies have eggs that need fertilising.
+     *
      * @return TRUE if the butterfly can mate.
      */
     @Override
@@ -45,9 +46,7 @@ public class ButterflyMatingGoal extends MoveTowardsTargetGoal {
         return this.butterfly.getIsActive() && super.canUse();
     }
 
-    /**
-     * Do the actual mating if the butterflies get close enough to each other.
-     */
+    /** Do the actual mating if the butterflies get close enough to each other. */
     @Override
     public void tick() {
         super.tick();
@@ -65,13 +64,16 @@ public class ButterflyMatingGoal extends MoveTowardsTargetGoal {
 
     /**
      * Used for debug information.
+     *
      * @return The name of the goal.
      */
     @NotNull
     @Override
     public String toString() {
-        return "Mating / Fertile = [" + this.butterfly.getIsFertile() +
-                "] / Num Eggs = [" + this.butterfly.getNumEggs() +
-                "]";
+        return "Mating / Fertile = ["
+                + this.butterfly.getIsFertile()
+                + "] / Num Eggs = ["
+                + this.butterfly.getNumEggs()
+                + "]";
     }
 }

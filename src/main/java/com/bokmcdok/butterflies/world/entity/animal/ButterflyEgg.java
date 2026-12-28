@@ -27,15 +27,17 @@ public class ButterflyEgg extends DirectionalCreature {
 
     /**
      * Spawns a butterfly egg into the world.
+     *
      * @param level The level to spawn the entity.
      * @param location The resource location of the entity to spawn.
      * @param spawnBlock The block to spawn the entity on.
      * @param surfaceDirection The direction the entity is facing.
      */
-    public static void spawn(ServerLevel level,
-                             ResourceLocation location,
-                             BlockPos spawnBlock,
-                             Direction surfaceDirection) {
+    public static void spawn(
+            ServerLevel level,
+            ResourceLocation location,
+            BlockPos spawnBlock,
+            Direction surfaceDirection) {
         EntityType<?> entityType = ForgeRegistries.ENTITY_TYPES.getValue(location);
         if (entityType != null) {
             Entity entity = entityType.create(level);
@@ -57,7 +59,8 @@ public class ButterflyEgg extends DirectionalCreature {
                 egg.moveTo(x, y, z, 0.0F, 0.0F);
                 egg.setSurfaceDirection(surfaceDirection);
 
-                egg.finalizeSpawn(level,
+                egg.finalizeSpawn(
+                        level,
                         level.getCurrentDifficultyAt(spawnBlock),
                         MobSpawnType.NATURAL,
                         null,
@@ -70,6 +73,7 @@ public class ButterflyEgg extends DirectionalCreature {
 
     /**
      * Reduce the size of the butterfly egg - they are small!
+     *
      * @return The new size of the caterpillar.
      */
     public float getRenderScale() {
@@ -78,20 +82,21 @@ public class ButterflyEgg extends DirectionalCreature {
 
     /**
      * If a player hits a butterfly egg it will be converted to an item in their inventory.
+     *
      * @param damageSource The source of the damage.
      * @param damage The amount of damage.
      * @return The result from hurting the caterpillar.
      */
     @Override
-    public boolean hurt(@NotNull DamageSource damageSource,
-                        float damage) {
+    public boolean hurt(@NotNull DamageSource damageSource, float damage) {
         if (damageSource.getEntity() instanceof Player player) {
             if (level().isClientSide) {
                 player.playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1F, 1F);
             } else {
                 this.remove(RemovalReason.DISCARDED);
 
-                Item itemToAdd = ForgeRegistries.ITEMS.getValue(this.getData().getButterflyEggItem());
+                Item itemToAdd =
+                        ForgeRegistries.ITEMS.getValue(this.getData().getButterflyEggItem());
                 if (itemToAdd != null) {
                     ItemStack itemStack = new ItemStack(itemToAdd);
                     player.addItem(itemStack);
@@ -106,6 +111,7 @@ public class ButterflyEgg extends DirectionalCreature {
 
     /**
      * Eggs can't be fed by players.
+     *
      * @param stack The item stack the player tried to feed the butterfly egg.
      * @return FALSE, indicating it isn't food.
      */
@@ -115,8 +121,9 @@ public class ButterflyEgg extends DirectionalCreature {
     }
 
     /**
-     * Overrides how an entity handles triggers such as tripwires and pressure
-     * plates. Butterfly eggs aren't heavy enough to trigger either.
+     * Overrides how an entity handles triggers such as tripwires and pressure plates. Butterfly
+     * eggs aren't heavy enough to trigger either.
+     *
      * @return Always TRUE, so butterfly eggs ignore block triggers.
      */
     @Override
@@ -126,6 +133,7 @@ public class ButterflyEgg extends DirectionalCreature {
 
     /**
      * Ignore wall collisions entirely.
+     *
      * @return Always returns false.
      */
     @Override
@@ -133,17 +141,15 @@ public class ButterflyEgg extends DirectionalCreature {
         return false;
     }
 
-    /**
-     * Butterfly eggs ignore gravity.
-     */
+    /** Butterfly eggs ignore gravity. */
     @Override
     public boolean isNoGravity() {
         return true;
     }
 
     /**
-     * Override this to control if an entity can be pushed or not. Butterfly eggs
-     * can't be pushed by other entities.
+     * Override this to control if an entity can be pushed or not. Butterfly eggs can't be pushed by
+     * other entities.
      *
      * @return Always FALSE.
      */
@@ -154,6 +160,7 @@ public class ButterflyEgg extends DirectionalCreature {
 
     /**
      * Override so that the bounding box isn't recalculated for "babies".
+     *
      * @param age The age of the entity.
      */
     @Override
@@ -163,6 +170,7 @@ public class ButterflyEgg extends DirectionalCreature {
 
     /**
      * Overridden so that butterfly entities will render at a decent distance.
+     *
      * @param distance The distance to check.
      * @return TRUE if we should render the entity.
      */
@@ -179,11 +187,11 @@ public class ButterflyEgg extends DirectionalCreature {
 
     /**
      * Construction
+     *
      * @param entityType The type of the entity.
-     * @param level      The current level.
+     * @param level The current level.
      */
-    public ButterflyEgg(EntityType<? extends ButterflyEgg> entityType,
-                        Level level) {
+    public ButterflyEgg(EntityType<? extends ButterflyEgg> entityType, Level level) {
         super(entityType, level);
 
         String species = ButterflyRegistry.getSpeciesString(this);
@@ -191,9 +199,7 @@ public class ButterflyEgg extends DirectionalCreature {
         setAge(-getData().eggLifespan());
     }
 
-    /**
-     * A custom step for the AI update loop.
-     */
+    /** A custom step for the AI update loop. */
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
@@ -207,14 +213,20 @@ public class ButterflyEgg extends DirectionalCreature {
         // Spawn Butterfly.
         if (this.getAge() >= 0 && this.random.nextInt(0, 15) == 0) {
             ResourceLocation newLocation = this.getData().getCaterpillarEntity();
-            Caterpillar.spawn((ServerLevel) level, newLocation, this.blockPosition(), this.getDirection(), false);
+            Caterpillar.spawn(
+                    (ServerLevel) level,
+                    newLocation,
+                    this.blockPosition(),
+                    this.getDirection(),
+                    false);
             this.remove(RemovalReason.DISCARDED);
         }
     }
 
     /**
-     * Override to change how pushing other entities affects them. Butterfly eggs
-     * don't push other entities.
+     * Override to change how pushing other entities affects them. Butterfly eggs don't push other
+     * entities.
+     *
      * @param otherEntity The other entity pushing/being pushed.
      */
     @Override
@@ -223,8 +235,9 @@ public class ButterflyEgg extends DirectionalCreature {
     }
 
     /**
-     * Override to control what kind of movement events the entity will emit.
-     * Butterfly eggs will not emit sounds.
+     * Override to control what kind of movement events the entity will emit. Butterfly eggs will
+     * not emit sounds.
+     *
      * @return Movement events only.
      */
     @NotNull
@@ -235,6 +248,7 @@ public class ButterflyEgg extends DirectionalCreature {
 
     /**
      * Override to control an entity's relative volume. Butterfly eggs are silent.
+     *
      * @return Always zero, so caterpillars are silent.
      */
     @Override
@@ -243,8 +257,8 @@ public class ButterflyEgg extends DirectionalCreature {
     }
 
     /**
-     * Override to change how pushing other entities affects them. Butterfly eggs
-     * don't push other entities.
+     * Override to change how pushing other entities affects them. Butterfly eggs don't push other
+     * entities.
      */
     @Override
     protected void pushEntities() {

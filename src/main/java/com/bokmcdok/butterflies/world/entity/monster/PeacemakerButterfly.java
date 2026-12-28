@@ -1,16 +1,19 @@
 package com.bokmcdok.butterflies.world.entity.monster;
 
 import com.bokmcdok.butterflies.ButterfliesMod;
+import com.bokmcdok.butterflies.config.ButterfliesConfig;
 import com.bokmcdok.butterflies.event.entity.living.MobSpawnEventListener;
 import com.bokmcdok.butterflies.registries.ItemRegistry;
-import com.bokmcdok.butterflies.config.ButterfliesConfig;
 import com.bokmcdok.butterflies.world.entity.DebugInfoSupplier;
 import com.bokmcdok.butterflies.world.entity.EntityBehaviours;
 import com.bokmcdok.butterflies.world.entity.PeacemakerEntity;
 import com.bokmcdok.butterflies.world.entity.ai.navigation.ButterflyFlyingPathNavigation;
 import com.bokmcdok.butterflies.world.entity.npc.PeacemakerVillager;
-import net.minecraft.core.BlockPos;
 import com.bokmcdok.butterflies.world.entity.npc.PeacemakerWanderingTrader;
+import java.util.Optional;
+import java.util.UUID;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -53,19 +56,12 @@ import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 
-import javax.annotation.Nullable;
-import java.util.Optional;
-import java.util.UUID;
-
-public class PeacemakerButterfly
-        extends Monster
-        implements DebugInfoSupplier, PeacemakerEntity {
+public class PeacemakerButterfly extends Monster implements DebugInfoSupplier, PeacemakerEntity {
 
     // Data accessors
     protected static final EntityDataAccessor<String> DATA_DEBUG_INFO =
             SynchedEntityData.defineId(PeacemakerButterfly.class, EntityDataSerializers.STRING);
     protected static final EntityDataAccessor<Optional<UUID>> DATA_FRIEND_UUID;
-
 
     // Constants for Peacemaker Butterfly attributes.
     private static final double PEACEMAKER_BUTTERFLY_ATTACK_DAMAGE = 3.0d;
@@ -74,6 +70,7 @@ public class PeacemakerButterfly
 
     /**
      * Generates attributes for the Peacemaker Butterfly.
+     *
      * @return A builder containing the mob's attributes.
      */
     public static AttributeSupplier.Builder createAttributes() {
@@ -86,6 +83,7 @@ public class PeacemakerButterfly
 
     /**
      * Respawns a peacemaker butterfly after its host has died
+     *
      * @param entity The host entity
      */
     public static void spawn(LivingEntity entity) {
@@ -97,14 +95,14 @@ public class PeacemakerButterfly
 
     /**
      * Try to possess a specific entity.
+     *
      * @param level The current level accessor (WorldGen, ServerLevel, etc.)
      * @param entity The entity to try and possess.
      * @param spawnType The type of spawn that we are trying to possess.
      * @return TRUE if the entity is successfully possessed.
      */
-    public static boolean tryPossess(ServerLevelAccessor level,
-                                     LivingEntity entity,
-                                     MobSpawnType spawnType) {
+    public static boolean tryPossess(
+            ServerLevelAccessor level, LivingEntity entity, MobSpawnType spawnType) {
 
         // Peacemaker butterflies can be disabled via a config.
         if (!ButterfliesConfig.Common.enableHostileButterflies.get()) {
@@ -123,15 +121,18 @@ public class PeacemakerButterfly
 
         // Only villagers, wandering traders, and pillagers can be infested.
         if (entity instanceof Villager villager) {
-            if (villager.getRandom().nextInt(1000) < ButterfliesConfig.Common.villagerPossessionChance.get()) {
+            if (villager.getRandom().nextInt(1000)
+                    < ButterfliesConfig.Common.villagerPossessionChance.get()) {
                 return possess(level, villager);
             }
         } else if (entity instanceof WanderingTrader wanderingTrader) {
-            if (wanderingTrader.getRandom().nextInt(1000) < ButterfliesConfig.Common.wanderingTraderPossessionChance.get()) {
+            if (wanderingTrader.getRandom().nextInt(1000)
+                    < ButterfliesConfig.Common.wanderingTraderPossessionChance.get()) {
                 return possess(level, wanderingTrader);
             }
         } else if (entity instanceof Raider raider) {
-            if (raider.getRandom().nextInt(1000) < ButterfliesConfig.Common.illagerPossessionChance.get()) {
+            if (raider.getRandom().nextInt(1000)
+                    < ButterfliesConfig.Common.illagerPossessionChance.get()) {
                 return possess(level, raider);
             }
         }
@@ -141,17 +142,16 @@ public class PeacemakerButterfly
 
     /**
      * Spawns a peacemaker butterfly at the specified position.
+     *
      * @param level The current level.
      * @param position The position to spawn the butterfly.
      */
-    public static void spawn(ServerLevel level,
-                             BlockPos position) {
+    public static void spawn(ServerLevel level, BlockPos position) {
 
         final ResourceLocation PEACEMAKER_BUTTERFLY =
                 new ResourceLocation(ButterfliesMod.MOD_ID, "peacemaker_butterfly");
 
-        EntityType<?> entityType =
-                ForgeRegistries.ENTITY_TYPES.getValue(PEACEMAKER_BUTTERFLY);
+        EntityType<?> entityType = ForgeRegistries.ENTITY_TYPES.getValue(PEACEMAKER_BUTTERFLY);
 
         if (entityType != null) {
             Entity newEntity = entityType.create(level);
@@ -159,7 +159,8 @@ public class PeacemakerButterfly
             if (newEntity instanceof PeacemakerButterfly butterfly) {
                 butterfly.setPos(position.getCenter());
 
-                butterfly.finalizeSpawn(level,
+                butterfly.finalizeSpawn(
+                        level,
                         level.getCurrentDifficultyAt(butterfly.getOnPos()),
                         MobSpawnType.CONVERSION,
                         null,
@@ -172,11 +173,11 @@ public class PeacemakerButterfly
 
     /**
      * Construction
+     *
      * @param entityType The type of this entity.
      * @param level The currently loaded level.
      */
-    public PeacemakerButterfly(EntityType<? extends Monster> entityType,
-                               Level level) {
+    public PeacemakerButterfly(EntityType<? extends Monster> entityType, Level level) {
         super(entityType, level);
 
         // Setup for a flying mob.
@@ -185,22 +186,22 @@ public class PeacemakerButterfly
     }
 
     /**
-     * Overrides how fall damage is applied to the entity. Butterflies ignore
-     * all fall damage.
+     * Overrides how fall damage is applied to the entity. Butterflies ignore all fall damage.
+     *
      * @param fallDistance The distance fallen.
      * @param blockModifier The damage modifier for the block landed on.
      * @param damageSource The source of the damage.
      * @return Always false, as no damage is applied.
      */
     @Override
-    public boolean causeFallDamage(float fallDistance,
-                                   float blockModifier,
-                                   @NotNull DamageSource damageSource) {
+    public boolean causeFallDamage(
+            float fallDistance, float blockModifier, @NotNull DamageSource damageSource) {
         return false;
     }
 
     /**
      * Set persistence if we are spawning from a spawn egg.
+     *
      * @param levelAccessor Access to the level.
      * @param difficulty The local difficulty.
      * @param spawnType The type of spawn.
@@ -210,11 +211,12 @@ public class PeacemakerButterfly
      */
     @SuppressWarnings("deprecation")
     @Override
-    public SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor levelAccessor,
-                                        @NotNull DifficultyInstance difficulty,
-                                        @NotNull MobSpawnType spawnType,
-                                        @Nullable SpawnGroupData groupData,
-                                        @Nullable CompoundTag compoundTag) {
+    public SpawnGroupData finalizeSpawn(
+            @NotNull ServerLevelAccessor levelAccessor,
+            @NotNull DifficultyInstance difficulty,
+            @NotNull MobSpawnType spawnType,
+            @Nullable SpawnGroupData groupData,
+            @Nullable CompoundTag compoundTag) {
         if (spawnType == MobSpawnType.SPAWN_EGG) {
             setPersistenceRequired();
         }
@@ -224,6 +226,7 @@ public class PeacemakerButterfly
 
     /**
      * Get debug info for the Peacemaker Butterfly.
+     *
      * @return Any info that needs rendering.
      */
     @Override
@@ -233,6 +236,7 @@ public class PeacemakerButterfly
 
     /**
      * Handles events sent from the server.
+     *
      * @param eventId The ID of the event.
      */
     @Override
@@ -248,12 +252,12 @@ public class PeacemakerButterfly
 
     /**
      * Convert villagers and pillagers to Peacemaker mobs
+     *
      * @param level The current level
      * @param victim The entity just "killed"
      */
     @Override
-    public boolean killedEntity(@NotNull ServerLevel level,
-                                @NotNull LivingEntity victim) {
+    public boolean killedEntity(@NotNull ServerLevel level, @NotNull LivingEntity victim) {
 
         // Skip all of this if the entity was already possessed.
         if (!(victim instanceof PeacemakerEntity)) {
@@ -286,21 +290,21 @@ public class PeacemakerButterfly
 
     /**
      * Handles a player attempting to feed a Peacemaker Butterfly.
+     *
      * @param player The player interacting with the entity.
      * @param hand The hand they are using.
      * @return The result of the interaction.
      */
     @NotNull
     @Override
-    public InteractionResult mobInteract(@NotNull Player player,
-                                         @NotNull InteractionHand hand) {
+    public InteractionResult mobInteract(@NotNull Player player, @NotNull InteractionHand hand) {
         ItemStack itemStack = player.getItemInHand(hand);
 
         Level level = level();
         if (level.isClientSide()) {
             boolean shouldConsume =
-                    this.getFriendUUID() != player.getUUID() &&
-                    itemStack.is(ItemRegistry.PEACEMAKER_HONEY_BOTTLE.get());
+                    this.getFriendUUID() != player.getUUID()
+                            && itemStack.is(ItemRegistry.PEACEMAKER_HONEY_BOTTLE.get());
             return shouldConsume ? InteractionResult.CONSUME : InteractionResult.PASS;
         }
 
@@ -326,6 +330,7 @@ public class PeacemakerButterfly
 
     /**
      * Peacemaker Butterflies are never on a climbable block.
+     *
      * @return Always false.
      */
     public boolean onClimbable() {
@@ -334,6 +339,7 @@ public class PeacemakerButterfly
 
     /**
      * Use custom travel code for flying creatures.
+     *
      * @param velocity The current velocity.
      */
     @Override
@@ -343,22 +349,24 @@ public class PeacemakerButterfly
 
     /**
      * Peacemaker Butterflies don't take fall damage.
+     *
      * @param fallDistance The distance the entity has fallen.
      * @param onGround Whether the entity is on the ground.
      * @param blockState The current block state.
      * @param blockPos The current position.
      */
     @Override
-    protected void checkFallDamage(double fallDistance,
-                                   boolean onGround,
-                                   @NotNull BlockState blockState,
-                                   @NotNull BlockPos blockPos) {
+    protected void checkFallDamage(
+            double fallDistance,
+            boolean onGround,
+            @NotNull BlockState blockState,
+            @NotNull BlockPos blockPos) {
         // No-op
     }
 
     /**
-     * Create a flying navigator for the Peacemaker Butterfly. Uses the
-     * butterfly navigation class.
+     * Create a flying navigator for the Peacemaker Butterfly. Uses the butterfly navigation class.
+     *
      * @param level The current level.
      * @return The flying navigation.
      */
@@ -368,9 +376,7 @@ public class PeacemakerButterfly
         return new ButterflyFlyingPathNavigation(this, level);
     }
 
-    /**
-     * A custom step for the AI update loop.
-     */
+    /** A custom step for the AI update loop. */
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
@@ -389,9 +395,7 @@ public class PeacemakerButterfly
         }
     }
 
-    /**
-     * Override to define extra data to be synced between server and client.
-     */
+    /** Override to define extra data to be synced between server and client. */
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
@@ -401,6 +405,7 @@ public class PeacemakerButterfly
 
     /**
      * Get the current friend UUID (if any)
+     *
      * @return The UUID of the friend.
      */
     @Nullable
@@ -409,27 +414,26 @@ public class PeacemakerButterfly
     }
 
     /**
-     * Set the eye height of the Peacemaker Butterfly. Ensures the bounding box
-     * is correct.
+     * Set the eye height of the Peacemaker Butterfly. Ensures the bounding box is correct.
+     *
      * @param pose The current pose of the entity.
      * @param entityDimensions The dimensions of the entity.
      * @return The height of the entity's eyes.
      */
     @Override
-    protected float getStandingEyeHeight(@NotNull Pose pose,
-                                         @NotNull EntityDimensions entityDimensions) {
+    protected float getStandingEyeHeight(
+            @NotNull Pose pose, @NotNull EntityDimensions entityDimensions) {
         return 0.4f;
     }
 
-    /**
-     * Register the goals for the Peacemaker Butterfly AI.
-     */
+    /** Register the goals for the Peacemaker Butterfly AI. */
     @Override
     protected void registerGoals() {
 
         //  Movement goals
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        //this.goalSelector.addGoal(6, new MoveThroughVillageGoal(this, 1.0D, false, 4, () -> false));
+        // this.goalSelector.addGoal(6, new MoveThroughVillageGoal(this, 1.0D, false, 4, () ->
+        // false));
         this.goalSelector.addGoal(7, new WaterAvoidingRandomFlyingGoal(this, 1.0D));
 
         //  Look at goals
@@ -440,19 +444,27 @@ public class PeacemakerButterfly
         this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.0D, false));
 
         //  Targets
-        this.targetSelector.addGoal(1, (new HurtByTargetGoal(this))
-                .setAlertOthers(PeacemakerEntity.class));
+        this.targetSelector.addGoal(
+                1, (new HurtByTargetGoal(this)).setAlertOthers(PeacemakerEntity.class));
 
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true,
-                (x) -> x.getUUID() != this.getFriendUUID()));
-        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Raider.class, false,
-                PeacemakerEntity::isNotPeacemaker));
-        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, AbstractVillager.class, false,
-                PeacemakerEntity::isNotPeacemaker));
-        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, IronGolem.class, true));
+        this.targetSelector.addGoal(
+                2,
+                new NearestAttackableTargetGoal<>(
+                        this, Player.class, true, x -> x.getUUID() != this.getFriendUUID()));
+        this.targetSelector.addGoal(
+                3,
+                new NearestAttackableTargetGoal<>(
+                        this, Raider.class, false, PeacemakerEntity::isNotPeacemaker));
+        this.targetSelector.addGoal(
+                3,
+                new NearestAttackableTargetGoal<>(
+                        this, AbstractVillager.class, false, PeacemakerEntity::isNotPeacemaker));
+        this.targetSelector.addGoal(
+                3, new NearestAttackableTargetGoal<>(this, IronGolem.class, true));
 
         //  Tempt goals
-        this.goalSelector.addGoal(1,
+        this.goalSelector.addGoal(
+                1,
                 new TemptGoal(
                         this,
                         1.25D,
@@ -462,14 +474,15 @@ public class PeacemakerButterfly
 
     /**
      * Finalizes the possession for villager-based entities.
+     *
      * @param level The current level.
      * @param unpossessed The unpossessed version of the entity to be removed.
      * @param possessed The possessed version of the entity to replace it with.
      */
-    private static boolean finalizePossess(ServerLevelAccessor level,
-                                           AbstractVillager unpossessed,
-                                           AbstractVillager possessed) {
-        possessed.finalizeSpawn(level,
+    private static boolean finalizePossess(
+            ServerLevelAccessor level, AbstractVillager unpossessed, AbstractVillager possessed) {
+        possessed.finalizeSpawn(
+                level,
                 level.getCurrentDifficultyAt(possessed.blockPosition()),
                 MobSpawnType.CONVERSION,
                 null,
@@ -501,11 +514,11 @@ public class PeacemakerButterfly
 
     /**
      * Convert a raider to one with a butterfly host
-     * @param level   The current level
+     *
+     * @param level The current level
      * @param raider The raider to convert
      */
-    private static boolean possess(ServerLevelAccessor level,
-                                   Raider raider) {
+    private static boolean possess(ServerLevelAccessor level, Raider raider) {
 
         // Don't do any of this if the entity is already possessed.
         if (raider instanceof PeacemakerEntity) {
@@ -538,13 +551,13 @@ public class PeacemakerButterfly
 
     /**
      * Convert a Villager to one with a Butterfly host
+     *
      * @param level The current level
      * @param villager The villager to convert
      * @return TRUE if the possession succeeds.
      */
     @SuppressWarnings({"unchecked"})
-    private static boolean possess(ServerLevelAccessor level,
-                                   Villager villager) {
+    private static boolean possess(ServerLevelAccessor level, Villager villager) {
 
         // Don't do any of this if the villager is already possessed.
         if (villager instanceof PeacemakerEntity) {
@@ -557,15 +570,18 @@ public class PeacemakerButterfly
                 return false;
             }
 
-            ResourceLocation location = new ResourceLocation(ButterfliesMod.MOD_ID, "peacemaker_villager");
-            EntityType<PeacemakerVillager> entityType = (EntityType<PeacemakerVillager>)ForgeRegistries.ENTITY_TYPES.getValue(location);
+            ResourceLocation location =
+                    new ResourceLocation(ButterfliesMod.MOD_ID, "peacemaker_villager");
+            EntityType<PeacemakerVillager> entityType =
+                    (EntityType<PeacemakerVillager>)
+                            ForgeRegistries.ENTITY_TYPES.getValue(location);
             if (entityType == null) {
                 return false;
             }
 
-            if (ForgeEventFactory.canLivingConvert(villager, entityType, (x) -> {
-            })) {
-                PeacemakerVillager peacemakerVillager = MobSpawnEventListener.tryConvertMob(level, villager, entityType, true);
+            if (ForgeEventFactory.canLivingConvert(villager, entityType, x -> {})) {
+                PeacemakerVillager peacemakerVillager =
+                        MobSpawnEventListener.tryConvertMob(level, villager, entityType, true);
                 if (peacemakerVillager != null) {
                     peacemakerVillager.setVillagerData(villager.getVillagerData());
                     peacemakerVillager.setGossips(villager.getGossips().store(NbtOps.INSTANCE));
@@ -582,12 +598,12 @@ public class PeacemakerButterfly
 
     /**
      * Convert a Wandering Trader to one with a Butterfly host
+     *
      * @param level The current level
      * @param wanderingTrader The wanderingTrader to convert
      */
     @SuppressWarnings({"unchecked"})
-    private static boolean possess(ServerLevelAccessor level,
-                                   WanderingTrader wanderingTrader) {
+    private static boolean possess(ServerLevelAccessor level, WanderingTrader wanderingTrader) {
 
         // Don't do any of this if the trader is already possessed.
         if (wanderingTrader instanceof PeacemakerEntity) {
@@ -600,15 +616,19 @@ public class PeacemakerButterfly
                 return false;
             }
 
-            ResourceLocation location = new ResourceLocation(ButterfliesMod.MOD_ID, "peacemaker_wandering_trader");
-            EntityType<PeacemakerWanderingTrader> entityType = (EntityType<PeacemakerWanderingTrader>)ForgeRegistries.ENTITY_TYPES.getValue(location);
+            ResourceLocation location =
+                    new ResourceLocation(ButterfliesMod.MOD_ID, "peacemaker_wandering_trader");
+            EntityType<PeacemakerWanderingTrader> entityType =
+                    (EntityType<PeacemakerWanderingTrader>)
+                            ForgeRegistries.ENTITY_TYPES.getValue(location);
             if (entityType == null) {
                 return false;
             }
 
-            if (ForgeEventFactory.canLivingConvert(wanderingTrader, entityType, (x) -> {
-            })) {
-                PeacemakerWanderingTrader peacemakerWanderingTrader = MobSpawnEventListener.tryConvertMob(level, wanderingTrader, entityType, true);
+            if (ForgeEventFactory.canLivingConvert(wanderingTrader, entityType, x -> {})) {
+                PeacemakerWanderingTrader peacemakerWanderingTrader =
+                        MobSpawnEventListener.tryConvertMob(
+                                level, wanderingTrader, entityType, true);
                 if (peacemakerWanderingTrader != null) {
 
                     return finalizePossess(level, wanderingTrader, peacemakerWanderingTrader);
@@ -621,25 +641,25 @@ public class PeacemakerButterfly
 
     /**
      * Convert a raider to one with a butterfly host
-     * @param level    The current level
-     * @param raider  The raider to convert
+     *
+     * @param level The current level
+     * @param raider The raider to convert
      * @param entityId The ID of the entity
-     * @param <T>      The entity class
+     * @param <T> The entity class
      */
     @SuppressWarnings({"deprecation", "OverrideOnly", "unchecked"})
-    private static <T extends Mob> boolean possess(ServerLevelAccessor level,
-                                                   Raider raider,
-                                                   String entityId) {
+    private static <T extends Mob> boolean possess(
+            ServerLevelAccessor level, Raider raider, String entityId) {
 
         ResourceLocation location = new ResourceLocation(ButterfliesMod.MOD_ID, entityId);
         EntityType<T> entityType = (EntityType<T>) ForgeRegistries.ENTITY_TYPES.getValue(location);
         if (entityType != null) {
 
-            if (ForgeEventFactory.canLivingConvert(raider, entityType, (x) -> {
-            })) {
+            if (ForgeEventFactory.canLivingConvert(raider, entityType, x -> {})) {
                 T newMob = MobSpawnEventListener.tryConvertMob(level, raider, entityType, true);
                 if (newMob != null) {
-                    newMob.finalizeSpawn(level,
+                    newMob.finalizeSpawn(
+                            level,
                             level.getCurrentDifficultyAt(newMob.blockPosition()),
                             MobSpawnType.CONVERSION,
                             null,
@@ -658,9 +678,10 @@ public class PeacemakerButterfly
 
         return false;
     }
-    
+
     /**
      * Set the debug info so it can be synchronized with the client for display.
+     *
      * @param debugInfo The debug info to set.
      */
     private void setDebugInfo(String debugInfo) {
@@ -669,6 +690,7 @@ public class PeacemakerButterfly
 
     /**
      * Set the friend's UUID.
+     *
      * @param uuid The UUID of the friend.
      */
     private void setFriendUUID(@Nullable UUID uuid) {
@@ -676,8 +698,8 @@ public class PeacemakerButterfly
     }
 
     /**
-     * Spawns particles based on whether the player successfully befriends the
-     * Peacemaker Butterfly.
+     * Spawns particles based on whether the player successfully befriends the Peacemaker Butterfly.
+     *
      * @param success True if the befriending attempt succeeds.
      */
     private void spawnFriendParticles(boolean success) {
@@ -686,26 +708,27 @@ public class PeacemakerButterfly
             particleType = ParticleTypes.SMOKE;
         }
 
-        for(int i = 0; i < 7; ++i) {
+        for (int i = 0; i < 7; ++i) {
             double d0 = this.random.nextGaussian() * 0.02;
             double d1 = this.random.nextGaussian() * 0.02;
             double d2 = this.random.nextGaussian() * 0.02;
             level().addParticle(
-                    particleType,
-                    this.getRandomX(1.0F),
-                    this.getRandomY() + (double)0.5F,
-                    this.getRandomZ(1.0F),
-                    d0,
-                    d1,
-                    d2);
+                            particleType,
+                            this.getRandomX(1.0F),
+                            this.getRandomY() + (double) 0.5F,
+                            this.getRandomZ(1.0F),
+                            d0,
+                            d1,
+                            d2);
         }
-
     }
 
     /*
-      Static initialisation.
-     */
+     Static initialisation.
+    */
     static {
-        DATA_FRIEND_UUID = SynchedEntityData.defineId(PeacemakerButterfly.class, EntityDataSerializers.OPTIONAL_UUID);
+        DATA_FRIEND_UUID =
+                SynchedEntityData.defineId(
+                        PeacemakerButterfly.class, EntityDataSerializers.OPTIONAL_UUID);
     }
 }

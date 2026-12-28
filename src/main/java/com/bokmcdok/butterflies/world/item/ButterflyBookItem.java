@@ -1,10 +1,11 @@
 package com.bokmcdok.butterflies.world.item;
 
+import com.bokmcdok.butterflies.butterfly_data.ButterflyData;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyRegistry;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyType;
 import com.bokmcdok.butterflies.client.gui.screens.ButterflyBookScreen;
-import com.bokmcdok.butterflies.butterfly_data.ButterflyData;
 import com.bokmcdok.butterflies.world.CompoundTagId;
+import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.CompoundTag;
@@ -28,20 +29,18 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
-
 public class ButterflyBookItem extends Item {
 
     public static final String NAME = "butterfly_book";
 
     /**
      * Add a new page to the butterfly book.
+     *
      * @param newBook The book being crafted.
-     * @param index   The butterfly index.
+     * @param index The butterfly index.
      * @return True if a new page was added.
      */
-    public static boolean addPage(@NotNull ItemStack newBook,
-                                  int index) {
+    public static boolean addPage(@NotNull ItemStack newBook, int index) {
 
         boolean result = false;
 
@@ -89,9 +88,7 @@ public class ButterflyBookItem extends Item {
         return result;
     }
 
-    /**
-     * Construction
-     */
+    /** Construction */
     public ButterflyBookItem() {
         super(new Item.Properties().stacksTo(1));
     }
@@ -99,16 +96,17 @@ public class ButterflyBookItem extends Item {
     /**
      * Adds some helper text that tells us what butterfly is in the net (if any).
      *
-     * @param stack       The item stack.
-     * @param level       The current level.
-     * @param components  The current text components.
+     * @param stack The item stack.
+     * @param level The current level.
+     * @param components The current text components.
      * @param tooltipFlag Is this a tooltip?
      */
     @Override
-    public void appendHoverText(@NotNull ItemStack stack,
-                                @Nullable Level level,
-                                @NotNull List<Component> components,
-                                @NotNull TooltipFlag tooltipFlag) {
+    public void appendHoverText(
+            @NotNull ItemStack stack,
+            @Nullable Level level,
+            @NotNull List<Component> components,
+            @NotNull TooltipFlag tooltipFlag) {
 
         String localisation = "tooltip.butterflies.pages";
 
@@ -120,8 +118,11 @@ public class ButterflyBookItem extends Item {
         }
 
         MutableComponent newComponent = Component.translatable(localisation, numPages);
-        Style style = newComponent.getStyle().withColor(TextColor.fromLegacyFormat(ChatFormatting.DARK_RED))
-                .withItalic(true);
+        Style style =
+                newComponent
+                        .getStyle()
+                        .withColor(TextColor.fromLegacyFormat(ChatFormatting.DARK_RED))
+                        .withItalic(true);
         newComponent.setStyle(style);
         components.add(newComponent);
 
@@ -130,6 +131,7 @@ public class ButterflyBookItem extends Item {
 
     /**
      * Open the GUI when the item is used.
+     *
      * @param level The current level.
      * @param player The current player.
      * @param hand The hand holding the item.
@@ -137,9 +139,8 @@ public class ButterflyBookItem extends Item {
      */
     @Override
     @NotNull
-    public InteractionResultHolder<ItemStack> use(Level level,
-                                                  Player player,
-                                                  @NotNull InteractionHand hand) {
+    public InteractionResultHolder<ItemStack> use(
+            Level level, Player player, @NotNull InteractionHand hand) {
         ItemStack itemStack = player.getItemInHand(hand);
 
         if (level.isClientSide()) {
@@ -152,6 +153,7 @@ public class ButterflyBookItem extends Item {
 
     /**
      * Open the screen. Kept separate, so it can be excluded from server builds.
+     *
      * @param book The book to display.
      */
     @OnlyIn(Dist.CLIENT)

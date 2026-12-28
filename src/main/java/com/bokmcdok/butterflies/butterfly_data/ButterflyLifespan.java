@@ -2,17 +2,19 @@ package com.bokmcdok.butterflies.butterfly_data;
 
 import net.minecraft.network.chat.Component;
 
-/**
- * Helper enum to determine a butterflies overall lifespan.
- */
+/** Helper enum to determine a butterflies overall lifespan. */
 public enum ButterflyLifespan {
-    SHORT(0, "short"), MEDIUM(1, "average"), LONG(2, "long"), IMMORTAL(3, "immortal");
+    SHORT(0, "short"),
+    MEDIUM(1, "average"),
+    LONG(2, "long"),
+    IMMORTAL(3, "immortal");
 
     private final int index;
     private final String key;
 
     /**
      * Initialize the enumerations values.
+     *
      * @param index The index of the enumeration.
      * @param key The string key of the enumeration.
      */
@@ -23,6 +25,7 @@ public enum ButterflyLifespan {
 
     /**
      * Get the enumeration's index.
+     *
      * @return The index.
      */
     public int getIndex() {
@@ -31,6 +34,7 @@ public enum ButterflyLifespan {
 
     /**
      * Get the translation key for this enumeration.
+     *
      * @return The display name as a translation key.
      */
     public Component getDisplayName() {

@@ -14,7 +14,8 @@ public class MothWanderGoal extends ButterflyWanderGoal {
 
     /**
      * Construction - set this to a movement goal.
-     * @param butterfly     The entity this goal belongs to.
+     *
+     * @param butterfly The entity this goal belongs to.
      * @param speedModifier The speed modifier to apply to this goal.
      */
     public MothWanderGoal(Butterfly butterfly, double speedModifier) {
@@ -22,9 +23,7 @@ public class MothWanderGoal extends ButterflyWanderGoal {
         this.butterfly = butterfly;
     }
 
-    /**
-     * Fix to force the animation into the "not landed" state.
-     */
+    /** Fix to force the animation into the "not landed" state. */
     @Override
     public void start() {
         this.butterfly.setNotLanded();
@@ -33,6 +32,7 @@ public class MothWanderGoal extends ButterflyWanderGoal {
 
     /**
      * Used for debug information.
+     *
      * @return The name of the goal.
      */
     @NotNull
@@ -43,6 +43,7 @@ public class MothWanderGoal extends ButterflyWanderGoal {
 
     /**
      * Moths will tend toward brighter areas.
+     *
      * @return The target position, if a valid position is found.
      */
     @Nullable
@@ -52,7 +53,9 @@ public class MothWanderGoal extends ButterflyWanderGoal {
 
         if (pos != null) {
             Level level = mob.level();
-            int targetBrightness = level.getRawBrightness(new BlockPos((int)pos.x(), (int)pos.y(), (int)pos.z()), 0);
+            int targetBrightness =
+                    level.getRawBrightness(
+                            new BlockPos((int) pos.x(), (int) pos.y(), (int) pos.z()), 0);
             int localBrightness = level.getRawBrightness(this.mob.blockPosition(), 0);
 
             if (targetBrightness < localBrightness) {

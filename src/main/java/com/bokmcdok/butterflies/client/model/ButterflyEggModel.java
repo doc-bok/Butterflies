@@ -18,21 +18,21 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * Model for a butterfly egg entity.
- */
+/** Model for a butterfly egg entity. */
 @OnlyIn(Dist.CLIENT)
 public class ButterflyEggModel extends EntityModel<ButterflyEgg> {
 
     // Holds the layers for the model.
     public static final ModelLayerLocation LAYER_LOCATION =
-            new ModelLayerLocation(new ResourceLocation(ButterfliesMod.MOD_ID, "butterfly_egg"), "main");
+            new ModelLayerLocation(
+                    new ResourceLocation(ButterfliesMod.MOD_ID, "butterfly_egg"), "main");
 
     //  The core of the model
     private final ModelPart main;
 
     /**
      * Constructor
+     *
      * @param root The root of the model.
      */
     public ButterflyEggModel(ModelPart root) {
@@ -41,23 +41,28 @@ public class ButterflyEggModel extends EntityModel<ButterflyEgg> {
 
     /**
      * Create a simple model for the butterfly egg.
+     *
      * @return The new layer definition.
      */
     public static LayerDefinition createBodyLayer() {
         MeshDefinition meshdefinition = new MeshDefinition();
         PartDefinition partdefinition = meshdefinition.getRoot();
 
-        partdefinition.addOrReplaceChild("main",
+        partdefinition.addOrReplaceChild(
+                "main",
                 CubeListBuilder.create()
-                        .texOffs(0, 0).addBox(-8.0F, -16.0F, 0.0F, 16.0F, 16.0F, 0.0F, new CubeDeformation(0.0F))
-                        .texOffs(0, -16).addBox(0.0F, -16.0F, -8.0F, 0.0F, 16.0F, 16.0F, new CubeDeformation(0.0F)),
-                        PartPose.offset(0.0F, 24.0F, 0.0F));
+                        .texOffs(0, 0)
+                        .addBox(-8.0F, -16.0F, 0.0F, 16.0F, 16.0F, 0.0F, new CubeDeformation(0.0F))
+                        .texOffs(0, -16)
+                        .addBox(0.0F, -16.0F, -8.0F, 0.0F, 16.0F, 16.0F, new CubeDeformation(0.0F)),
+                PartPose.offset(0.0F, 24.0F, 0.0F));
 
         return LayerDefinition.create(meshdefinition, 16, 16);
     }
 
     /**
      * Animate the model (or rather, don't)
+     *
      * @param entity The entity.
      * @param limbSwing The limb swing.
      * @param limbSwingAmount The limb swing amount.
@@ -66,17 +71,19 @@ public class ButterflyEggModel extends EntityModel<ButterflyEgg> {
      * @param headPitch The head's pitch.
      */
     @Override
-    public void setupAnim(@NotNull ButterflyEgg entity,
-                          float limbSwing,
-                          float limbSwingAmount,
-                          float ageInTicks,
-                          float netHeadYaw,
-                          float headPitch) {
+    public void setupAnim(
+            @NotNull ButterflyEgg entity,
+            float limbSwing,
+            float limbSwingAmount,
+            float ageInTicks,
+            float netHeadYaw,
+            float headPitch) {
         // No-op
     }
 
     /**
      * Render the model.
+     *
      * @param poseStack The pose stack.
      * @param vertexConsumer The vertex consumer.
      * @param packedLight The packed light.
@@ -87,14 +94,16 @@ public class ButterflyEggModel extends EntityModel<ButterflyEgg> {
      * @param alpha The alpha channel.
      */
     @Override
-    public void renderToBuffer(@NotNull PoseStack poseStack,
-                               @NotNull VertexConsumer vertexConsumer,
-                               int packedLight,
-                               int packedOverlay,
-                               float red,
-                               float green,
-                               float blue,
-                               float alpha) {
-        this.main.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+    public void renderToBuffer(
+            @NotNull PoseStack poseStack,
+            @NotNull VertexConsumer vertexConsumer,
+            int packedLight,
+            int packedOverlay,
+            float red,
+            float green,
+            float blue,
+            float alpha) {
+        this.main.render(
+                poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
     }
 }

@@ -9,23 +9,26 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * Renderer for a butterfly egg entity.
- */
+/** Renderer for a butterfly egg entity. */
 @OnlyIn(Dist.CLIENT)
 public class ButterflyEggRenderer extends DirectionalBaseRenderer<ButterflyEgg, ButterflyEggModel> {
 
     /**
      * Construction
+     *
      * @param context The current rendering context.
      */
     public ButterflyEggRenderer(EntityRendererProvider.Context context) {
-        super(context, new ButterflyEggModel(context.bakeLayer(ButterflyEggModel.LAYER_LOCATION)), 0.05F);
+        super(
+                context,
+                new ButterflyEggModel(context.bakeLayer(ButterflyEggModel.LAYER_LOCATION)),
+                0.05F);
     }
 
     /**
      * Gets the texture to use.
-     * @param entity The  entity.
+     *
+     * @param entity The entity.
      * @return The texture to use for this entity.
      */
     @Override
@@ -36,14 +39,13 @@ public class ButterflyEggRenderer extends DirectionalBaseRenderer<ButterflyEgg, 
 
     /**
      * Scale the entity down.
-     * @param entity The  entity.
+     *
+     * @param entity The entity.
      * @param poses The current entity pose.
      * @param scale The scale that should be applied.
      */
     @Override
-    protected void scale(@NotNull ButterflyEgg entity,
-                         PoseStack poses,
-                         float scale) {
+    protected void scale(@NotNull ButterflyEgg entity, PoseStack poses, float scale) {
         float s = entity.getRenderScale();
         poses.scale(s, s, s);
     }
