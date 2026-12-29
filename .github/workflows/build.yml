@@ -63,6 +63,36 @@ jobs:
       - run: git diff --exit-code -- src/generated
       - run: python scripts/check_resources.py
 
+  server-boot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x ./gradlew
+      - name: Dedicated server boot test
+        run: |
+          mkdir -p run
+          echo "eula=true" > run/eula.txt
+          ./gradlew runServer --no-daemon > server.log 2>&1 &
+          PID=$!
+          for i in $(seq 1 90); do
+            if grep -q 'Done (' server.log; then
+              echo "Server booted OK"
+              pkill -f gradle || true
+              exit 0
+            fi
+            if ! kill -0 $PID 2>/dev/null; then break; fi
+            sleep 5
+          done
+          echo "Server failed to boot"
+          tail -n 100 server.log
+          pkill -f gradle || true
+          exit 1
+
   leftovers:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
