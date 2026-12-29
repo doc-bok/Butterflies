@@ -393,7 +393,8 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
                 // If the caterpillar is not on a valid block it will starve instead.
                 Level level = level();
                 ButterflyData data = getData();
-                if (data != null && data.isValidLandingBlock(level.getBlockState(surfaceBlockPos))) {
+                if (data != null
+                        && data.isValidLandingBlock(level.getBlockState(surfaceBlockPos))) {
                     ResourceLocation newLocation = data.getChrysalisEntity();
                     Chrysalis.spawn(
                             (ServerLevel) level,

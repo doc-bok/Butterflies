@@ -3,15 +3,13 @@ package com.bokmcdok.butterflies.world.block;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyData;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyRegistry;
 import com.bokmcdok.butterflies.world.entity.animal.Caterpillar;
+import java.util.Objects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.Objects;
 
 public class BottledCaterpillarBlock extends BottledEntityBlock<Caterpillar> {
 
@@ -43,8 +41,8 @@ public class BottledCaterpillarBlock extends BottledEntityBlock<Caterpillar> {
     protected ResourceLocation getContainedEntityId(int butterflyIndex) {
 
         ButterflyData data = ButterflyRegistry.getEntry(butterflyIndex);
-        return Objects.requireNonNullElse(data, ButterflyData.EMPTY_BUTTERFLY_DATA).getCaterpillarEntity();
-
+        return Objects.requireNonNullElse(data, ButterflyData.EMPTY_BUTTERFLY_DATA)
+                .getCaterpillarEntity();
     }
 
     /**

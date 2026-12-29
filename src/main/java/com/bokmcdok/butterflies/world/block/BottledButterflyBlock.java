@@ -3,13 +3,11 @@ package com.bokmcdok.butterflies.world.block;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyData;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyRegistry;
 import com.bokmcdok.butterflies.world.entity.animal.Butterfly;
+import java.util.Objects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.Objects;
 
 /** A Bottled Butterfly block that holds a butterfly. */
 public class BottledButterflyBlock extends BottledEntityBlock<Butterfly> {
@@ -42,8 +40,8 @@ public class BottledButterflyBlock extends BottledEntityBlock<Butterfly> {
     protected ResourceLocation getContainedEntityId(int butterflyIndex) {
 
         ButterflyData data = ButterflyRegistry.getEntry(butterflyIndex);
-        return Objects.requireNonNullElse(data, ButterflyData.EMPTY_BUTTERFLY_DATA).getButterflyEntity();
-
+        return Objects.requireNonNullElse(data, ButterflyData.EMPTY_BUTTERFLY_DATA)
+                .getButterflyEntity();
     }
 
     /**

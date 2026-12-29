@@ -145,15 +145,14 @@ public abstract class DirectionalCreature extends Animal {
         if (getIsReleased()) {
             if (levelAccessor.hasChunkAt(getSurfaceBlockPos())) {
                 ButterflyData butterflyData = this.getData();
-                if (butterflyData != null && !butterflyData
-                        .isValidLandingBlock(
+                if (butterflyData != null
+                        && !butterflyData.isValidLandingBlock(
                                 levelAccessor.getBlockState(getSurfaceBlockPos()))) {
 
                     for (Direction direction : Direction.values()) {
                         BlockPos surfacePosition = this.blockPosition().relative(direction);
                         if (levelAccessor.hasChunkAt(surfacePosition)
-                                && butterflyData
-                                .isValidLandingBlock(
+                                && butterflyData.isValidLandingBlock(
                                         levelAccessor.getBlockState(surfacePosition))) {
 
                             this.setSurfaceDirection(direction);
@@ -248,8 +247,7 @@ public abstract class DirectionalCreature extends Animal {
      * @param level The current level.
      */
     protected DirectionalCreature(
-            EntityType<? extends DirectionalCreature> entityType,
-            Level level) {
+            EntityType<? extends DirectionalCreature> entityType, Level level) {
         super(entityType, level);
     }
 

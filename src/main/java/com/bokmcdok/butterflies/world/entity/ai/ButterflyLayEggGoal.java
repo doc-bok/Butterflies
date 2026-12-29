@@ -79,8 +79,9 @@ public class ButterflyLayEggGoal extends ButterflyLandOnBlockGoal {
                         ButterflyData butterflyData = this.butterfly.getData();
                         ButterflyData data = null;
                         if (butterflyData != null) {
-                            data = ButterflyRegistry.getEntry(
-                                    butterflyData.getBaseButterflyIndex());
+                            data =
+                                    ButterflyRegistry.getEntry(
+                                            butterflyData.getBaseButterflyIndex());
                         }
 
                         if (data != null) {

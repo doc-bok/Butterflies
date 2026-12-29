@@ -118,8 +118,7 @@ public class EntityForgeEventListener {
         if (entity instanceof Butterfly butterfly) {
             ButterflyData data = butterfly.getData();
             if (data != null) {
-                return !data.hasTrait(ButterflyTrait.CATFRIEND)
-                        && isButterflyEdible(entity);
+                return !data.hasTrait(ButterflyTrait.CATFRIEND) && isButterflyEdible(entity);
             }
         }
 

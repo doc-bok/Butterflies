@@ -1,6 +1,5 @@
 package com.bokmcdok.butterflies.client.renderer.entity;
 
-import com.bokmcdok.butterflies.ButterfliesMod;
 import com.bokmcdok.butterflies.client.model.ButterflyEggModel;
 import com.bokmcdok.butterflies.world.entity.animal.ButterflyEgg;
 import com.mojang.blaze3d.vertex.PoseStack;

@@ -87,8 +87,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
     private static final double BUTTERFLY_SPEED = 1.8d;
 
     // The butterfly's data - created on access.
-    @Nullable
-    private ButterflyData data = null;
+    @Nullable private ButterflyData data = null;
 
     // The location of the texture that the renderer should use.
     private final ResourceLocation texture;
@@ -303,8 +302,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
             switch (data.eggMultiplier()) {
                 case NONE -> numEggs = 0;
-                case NORMAL -> {
-                }
+                case NORMAL -> {}
                 case DOUBLE -> numEggs *= 2;
             }
 
@@ -360,7 +358,8 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
                 case NOCTURNAL -> level.isNight();
 
-                case CREPUSCULAR -> !level.dimensionType().hasFixedTime() && level.getSkyDarken() == 4;
+                case CREPUSCULAR ->
+                        !level.dimensionType().hasFixedTime() && level.getSkyDarken() == 4;
 
                 case CATHEMERAL -> true;
             };
@@ -750,8 +749,9 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
         this.goalSelector.addGoal(6, new ButterflyRestGoal(this, 0.8, 8, 8));
 
         // Heath butterflies and moths are drawn to light.
-        if (butterflyData != null && (butterflyData.type() == ButterflyType.MOTH
-                || butterflyData.hasTrait(ButterflyTrait.MOTHWANDERER))) {
+        if (butterflyData != null
+                && (butterflyData.type() == ButterflyType.MOTH
+                        || butterflyData.hasTrait(ButterflyTrait.MOTHWANDERER))) {
             this.goalSelector.addGoal(8, new MothWanderGoal(this, 1.0));
         }
 
@@ -900,7 +900,8 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
         // has been set to persistent (e.g. by using a name tag).
         if (ButterfliesConfig.Common.enableLifespan.get()) {
             ButterflyData butterflyData = getData();
-            if (butterflyData != null && butterflyData.getOverallLifeSpan() != ButterflyLifespan.IMMORTAL) {
+            if (butterflyData != null
+                    && butterflyData.getOverallLifeSpan() != ButterflyLifespan.IMMORTAL) {
                 if (!this.isPersistenceRequired()
                         && this.getAge() >= 0
                         && this.random.nextInt(0, 15) == 0) {
@@ -1160,7 +1161,8 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
                 null);
 
         ButterflyData data = butterfly.getData();
-        if (persistent || (data != null && data.getOverallLifeSpan() == ButterflyLifespan.IMMORTAL)) {
+        if (persistent
+                || (data != null && data.getOverallLifeSpan() == ButterflyLifespan.IMMORTAL)) {
             butterfly.setInvulnerable(true);
             butterfly.setPersistenceRequired();
         }

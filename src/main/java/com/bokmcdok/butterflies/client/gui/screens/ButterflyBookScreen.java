@@ -338,8 +338,7 @@ public class ButterflyBookScreen extends Screen {
      * @param access Contains the pages available for this book.
      * @param playTurnSound Whether to play the turn sound.
      */
-    private ButterflyBookScreen(BookAccess access,
-                                boolean playTurnSound) {
+    private ButterflyBookScreen(BookAccess access, boolean playTurnSound) {
         super(GameNarrator.NO_TITLE);
         this.bookAccess = access;
         this.playTurnSound = playTurnSound;

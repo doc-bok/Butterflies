@@ -322,7 +322,10 @@ public class ButterflyDataLoader {
                 } catch (IllegalArgumentException e) {
 
                     // The value specified is invalid, so make sure it's written to the log.
-                    logIllegalArgument(EXTRA_LANDING_BLOCKS, jsonData.get(i).getAsString(), tryGetSpeciesId(object));
+                    logIllegalArgument(
+                            EXTRA_LANDING_BLOCKS,
+                            jsonData.get(i).getAsString(),
+                            tryGetSpeciesId(object));
                 }
             }
 

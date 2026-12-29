@@ -136,7 +136,8 @@ public class ModAdvancementGenerator implements ForgeAdvancementProvider.Advance
             Advancement.Builder fillButterflyBookBuilder =
                     challenge(ItemRegistry.BUTTERFLY_BOOK.get(), "fill_butterfly_book", 200);
             fillButterflyBookBuilder.addCriterion(
-                    "butterflies", InventoryChangeTrigger.TriggerInstance.hasItems(fullButterflyBook));
+                    "butterflies",
+                    InventoryChangeTrigger.TriggerInstance.hasItems(fullButterflyBook));
             fillButterflyBookBuilder.addCriterion(
                     "both", InventoryChangeTrigger.TriggerInstance.hasItems(fullBothBook));
             save(

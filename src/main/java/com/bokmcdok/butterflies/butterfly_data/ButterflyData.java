@@ -2,18 +2,15 @@ package com.bokmcdok.butterflies.butterfly_data;
 
 import com.bokmcdok.butterflies.ButterfliesMod;
 import java.util.*;
-
+import javax.annotation.Nullable;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.BlockState;
-
-import javax.annotation.Nullable;
 
 /** Helper for converting entity ID to index and vice versa. */
 public final class ButterflyData {
 
-    public static final ButterflyData EMPTY_BUTTERFLY_DATA = new ButterflyData(
-            new Builder(-1, "unknown")
-    );
+    public static final ButterflyData EMPTY_BUTTERFLY_DATA =
+            new ButterflyData(new Builder(-1, "unknown"));
 
     private final int butterflyIndex;
     private final SpeciesId speciesId;
@@ -419,8 +416,7 @@ public final class ButterflyData {
          *
          * @param butterflyIndex The index of the butterfly
          */
-        public Builder(int butterflyIndex,
-                       String speciesId) {
+        public Builder(int butterflyIndex, String speciesId) {
             this.butterflyIndex = butterflyIndex;
             this.speciesId = new SpeciesId(speciesId);
             this.baseVariant = this.speciesId;
