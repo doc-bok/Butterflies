@@ -93,7 +93,7 @@ jobs:
           pkill -f gradle || true
           exit 1
 
-  leftovers:
+  static-checks:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
@@ -120,3 +120,10 @@ jobs:
             echo "$BAD"
             exit 1
           fi
+
+      - name: Version metadata
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          REQUIRE_BUMP: ${{ github.base_ref == 'main' }}
+        run: python3 scripts/check_version.py
