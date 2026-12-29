@@ -111,3 +111,12 @@ jobs:
           if grep -nE 'TODO|FIXME' added.txt; then
             echo "::warning::TODO/FIXME added"
           fi
+
+      - name: Client imports outside client package
+        run: |
+          BAD=$(grep -rl 'import net\.minecraft\.client' src/main/java | grep -v '/client/' || true)
+          if [ -n "$BAD" ]; then
+            echo "::error::Client imports outside client package:"
+            echo "$BAD"
+            exit 1
+          fi
