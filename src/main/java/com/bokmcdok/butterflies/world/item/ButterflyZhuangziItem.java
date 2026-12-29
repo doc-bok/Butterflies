@@ -1,7 +1,7 @@
 package com.bokmcdok.butterflies.world.item;
 
 import com.bokmcdok.butterflies.client.gui.screens.ButterflyZhuangziScreen;
-import net.minecraft.client.Minecraft;
+import com.bokmcdok.butterflies.client.gui.screens.ClientScreens;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -47,6 +47,6 @@ public class ButterflyZhuangziItem extends Item {
     /** Open the screen. Kept separate so it can be excluded from server builds. */
     @OnlyIn(Dist.CLIENT)
     private void openScreen() {
-        Minecraft.getInstance().setScreen(new ButterflyZhuangziScreen());
+        ClientScreens.open(new ButterflyZhuangziScreen());
     }
 }

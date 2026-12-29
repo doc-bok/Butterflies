@@ -4,10 +4,10 @@ import com.bokmcdok.butterflies.butterfly_data.ButterflyData;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyRegistry;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyType;
 import com.bokmcdok.butterflies.client.gui.screens.ButterflyBookScreen;
+import com.bokmcdok.butterflies.client.gui.screens.ClientScreens;
 import com.bokmcdok.butterflies.world.CompoundTagId;
 import java.util.List;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.IntTag;
 import net.minecraft.nbt.ListTag;
@@ -158,6 +158,6 @@ public class ButterflyBookItem extends Item {
      */
     @OnlyIn(Dist.CLIENT)
     private void openScreen(ItemStack book) {
-        Minecraft.getInstance().setScreen(new ButterflyBookScreen(book));
+        ClientScreens.open(new ButterflyBookScreen(book));
     }
 }
