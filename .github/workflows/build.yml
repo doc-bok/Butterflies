@@ -58,3 +58,22 @@ jobs:
       # Test that data builds
       - run: ./gradlew runData
       - run: git diff --exit-code -- src/generated
+
+  leftovers:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scan added lines
+        run: |
+          git diff -U0 "origin/${{ github.base_ref }}...HEAD" -- 'src/main/java/*.java' \
+            | grep -E '^\+[^+]' > added.txt || true
+          if grep -nE 'System\.(out|err)\.print|printStackTrace\(' added.txt; then
+            echo "::error::Debug output found in added lines"
+            exit 1
+          fi
+          if grep -nE 'TODO|FIXME' added.txt; then
+            echo "::warning::TODO/FIXME added"
+          fi
