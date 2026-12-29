@@ -58,6 +58,7 @@ jobs:
       # Test that data builds
       - run: ./gradlew runData
       - run: git diff --exit-code -- src/generated
+      - run: python scripts/check_resources.py
 
   leftovers:
     if: github.event_name == 'pull_request'
