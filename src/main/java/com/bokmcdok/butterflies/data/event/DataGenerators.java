@@ -7,6 +7,7 @@ import com.bokmcdok.butterflies.client.model.generators.ModItemModelProvider;
 import com.bokmcdok.butterflies.common.data.ModAdvancementGenerator;
 import com.bokmcdok.butterflies.common.data.ModGlobalLootModifierProvider;
 import com.bokmcdok.butterflies.common.data.ModWorldGenProvider;
+import com.bokmcdok.butterflies.data.lang.LangValidator;
 import com.bokmcdok.butterflies.data.loot.ModLootTableProvider;
 import com.bokmcdok.butterflies.data.recipes.ModRecipeProvider;
 import com.bokmcdok.butterflies.data.tags.*;
@@ -90,6 +91,8 @@ public class DataGenerators {
                 event.includeClient(), new ModItemModelProvider(packOutput, existingFileHelper));
         generator.addProvider(
                 event.includeClient(), new ModBlockStateProvider(packOutput, existingFileHelper));
+        generator.addProvider(
+                event.includeClient(), new LangValidator(event.getExistingFileHelper()));
     }
 
     /** Loads the butterfly data so it is ready for the data generators to reference. */
