@@ -9,6 +9,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /** Helper to hold a set of species advancements. */
 public class SpeciesAdvancementSet {
@@ -16,7 +17,7 @@ public class SpeciesAdvancementSet {
     private final EnumMap<ActionType, ActionDefinition> actions = new EnumMap<>(ActionType.class);
 
     // Used by the scroll advancement.
-    private AdvancementHolder catchOneAdvancement;
+    @Nullable private AdvancementHolder catchOneAdvancement;
 
     /**
      * Construction.
@@ -117,14 +118,17 @@ public class SpeciesAdvancementSet {
      *
      * @return The Advancement Holder.
      */
+    @Nullable
     public AdvancementHolder getCatchOneAdvancement() {
         return catchOneAdvancement;
     }
 
     private void addCriterion(ActionType type, RegistryObject<Item> item) {
         ActionDefinition def = actions.get(type);
-        generator.addItemCriterion(def.oneBuilder(), item);
-        generator.addItemCriterion(def.allBuilder(), item);
+        if (def != null) {
+            generator.addItemCriterion(def.oneBuilder(), item);
+            generator.addItemCriterion(def.allBuilder(), item);
+        }
     }
 
     /**
@@ -139,10 +143,15 @@ public class SpeciesAdvancementSet {
         savePair(saver, root, ActionType.FIND_EGG);
         BuiltAction crawlerAction = savePair(saver, root, ActionType.FIND_CRAWLER);
 
-        catchOneAdvancement = catchAction.oneHolder();
+        if (catchAction != null) {
+            catchOneAdvancement = catchAction.oneHolder();
 
-        savePair(saver, catchAction.oneHolder(), ActionType.BOTTLE);
-        savePair(saver, crawlerAction.oneHolder(), ActionType.BOTTLE_CRAWLER);
+            savePair(saver, catchAction.oneHolder(), ActionType.BOTTLE);
+        }
+
+        if (crawlerAction != null) {
+            savePair(saver, crawlerAction.oneHolder(), ActionType.BOTTLE_CRAWLER);
+        }
     }
 
     /**
@@ -152,25 +161,30 @@ public class SpeciesAdvancementSet {
      * @param parent The parent advancement.
      * @return Advancement holder for the single species advancement.
      */
+    @Nullable
     private BuiltAction savePair(
             @NotNull Consumer<AdvancementHolder> saver, AdvancementHolder parent, ActionType type) {
         ActionDefinition def = actions.get(type);
 
-        AdvancementHolder oneHolder =
-                generator.save(
-                        saver,
-                        def.oneBuilder(),
-                        parent,
-                        AdvancementRequirements.Strategy.OR,
-                        def.oneId());
+        if (def != null) {
+            AdvancementHolder oneHolder =
+                    generator.save(
+                            saver,
+                            def.oneBuilder(),
+                            parent,
+                            AdvancementRequirements.Strategy.OR,
+                            def.oneId());
 
-        generator.save(
-                saver,
-                def.allBuilder(),
-                oneHolder,
-                AdvancementRequirements.Strategy.AND,
-                def.allId());
+            generator.save(
+                    saver,
+                    def.allBuilder(),
+                    oneHolder,
+                    AdvancementRequirements.Strategy.AND,
+                    def.allId());
 
-        return new BuiltAction(def, oneHolder);
+            return new BuiltAction(def, oneHolder);
+        }
+
+        return null;
     }
 }

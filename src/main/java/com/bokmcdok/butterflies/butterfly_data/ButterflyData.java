@@ -2,11 +2,16 @@ package com.bokmcdok.butterflies.butterfly_data;
 
 import com.bokmcdok.butterflies.ButterfliesMod;
 import java.util.*;
+import javax.annotation.Nullable;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Helper for converting entity ID to index and vice versa. */
 public final class ButterflyData {
+
+    public static final ButterflyData EMPTY_BUTTERFLY_DATA =
+            new ButterflyData(new Builder(401, "unknown"));
+
     private final int butterflyIndex;
     private final SpeciesId speciesId;
     private final ButterflySize size;
@@ -374,29 +379,30 @@ public final class ButterflyData {
     public static final class Builder {
 
         private final int butterflyIndex;
-        private SpeciesId speciesId;
-        private ButterflySize size;
-        private ButterflySpeed speed;
-        private ButterflyRarity rarity;
-        private ResourceLocation foodBlock;
-        private ResourceLocation foodItem;
-        private ButterflyType type;
-        private Diurnality diurnality;
-        private PlantEffect plantEffect;
-        private EggMultiplier eggMultiplier;
-        private ButterflyModelType modelType;
 
-        private Set<ButterflyHabitat> habitats;
-        private Set<String> extraLandingBlocks;
-        private Set<ButterflyTrait> traits;
-        private boolean caterpillarSounds;
-        private boolean butterflySounds;
+        private final SpeciesId speciesId;
+        private ButterflySize size = ButterflySize.MEDIUM;
+        private ButterflySpeed speed = ButterflySpeed.MODERATE;
+        private ButterflyRarity rarity = ButterflyRarity.COMMON;
+        @Nullable ResourceLocation foodBlock = new ResourceLocation("poppy");
+        @Nullable ResourceLocation foodItem = new ResourceLocation("poppy");
+        private ButterflyType type = ButterflyType.BUTTERFLY;
+        private Diurnality diurnality = Diurnality.DIURNAL;
+        private PlantEffect plantEffect = PlantEffect.POLLINATE;
+        private EggMultiplier eggMultiplier = EggMultiplier.NORMAL;
+        private ButterflyModelType modelType = ButterflyModelType.BASE;
+
+        private Set<ButterflyHabitat> habitats = Set.of();
+        private Set<String> extraLandingBlocks = Set.of();
+        private Set<ButterflyTrait> traits = Set.of();
+        private boolean caterpillarSounds = false;
+        private boolean butterflySounds = false;
 
         // Lifespan
-        private int eggLifespan;
-        private int caterpillarLifespan;
-        private int chrysalisLifespan;
-        private int butterflyLifespan;
+        private int eggLifespan = ButterflyDataLoader.LIFESPAN[1];
+        private int caterpillarLifespan = ButterflyDataLoader.LIFESPAN[1];
+        private int chrysalisLifespan = ButterflyDataLoader.LIFESPAN[1];
+        private int butterflyLifespan = ButterflyDataLoader.LIFESPAN[1];
 
         // Variants (default to entityId)
         private SpeciesId baseVariant;
@@ -410,13 +416,14 @@ public final class ButterflyData {
          *
          * @param butterflyIndex The index of the butterfly
          */
-        public Builder(int butterflyIndex) {
+        public Builder(int butterflyIndex, String speciesId) {
             this.butterflyIndex = butterflyIndex;
-        }
-
-        public Builder speciesId(String speciesId) {
             this.speciesId = new SpeciesId(speciesId);
-            return this;
+            this.baseVariant = this.speciesId;
+            this.coldVariant = this.speciesId;
+            this.mateVariant = this.speciesId;
+            this.warmVariant = this.speciesId;
+            this.agedVariant = this.speciesId;
         }
 
         public Builder size(ButterflySize size) {

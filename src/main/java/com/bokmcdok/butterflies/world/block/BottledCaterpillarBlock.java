@@ -3,6 +3,7 @@ package com.bokmcdok.butterflies.world.block;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyData;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyRegistry;
 import com.bokmcdok.butterflies.world.entity.animal.Caterpillar;
+import java.util.Objects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -35,15 +36,13 @@ public class BottledCaterpillarBlock extends BottledEntityBlock<Caterpillar> {
      *
      * @return The entity held in this item, if any.
      */
+    @NotNull
     @Override
     protected ResourceLocation getContainedEntityId(int butterflyIndex) {
 
         ButterflyData data = ButterflyRegistry.getEntry(butterflyIndex);
-        if (data != null) {
-            return data.getCaterpillarEntity();
-        }
-
-        return null;
+        return Objects.requireNonNullElse(data, ButterflyData.EMPTY_BUTTERFLY_DATA)
+                .getCaterpillarEntity();
     }
 
     /**

@@ -1,7 +1,6 @@
 package com.bokmcdok.butterflies.event.entity;
 
 import com.bokmcdok.butterflies.ButterfliesMod;
-import com.bokmcdok.butterflies.butterfly_data.ButterflyTrait;
 import com.bokmcdok.butterflies.registries.ButterflyEntityTypeRegistry;
 import com.bokmcdok.butterflies.registries.EntityTypeRegistry;
 import com.bokmcdok.butterflies.registries.PeacemakerEntityTypeRegistry;
@@ -188,19 +187,5 @@ public class EntityModEventListener {
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Mob::checkMobSpawnRules,
                 SpawnPlacementRegisterEvent.Operation.AND);
-    }
-
-    /**
-     * Used to stop entities from attacking inedible butterflies.
-     *
-     * @param entity The entity the cat wants to target.
-     * @return TRUE if the entity is any butterfly except for a Forester.
-     */
-    private static boolean isButterflyEdible(LivingEntity entity) {
-        if (entity instanceof Butterfly butterfly) {
-            return !butterfly.getData().hasTrait(ButterflyTrait.INEDIBLE);
-        }
-
-        return false;
     }
 }

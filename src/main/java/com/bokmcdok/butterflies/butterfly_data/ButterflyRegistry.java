@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.zip.DataFormatException;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
+import org.jetbrains.annotations.Nullable;
 
 public class ButterflyRegistry {
 
@@ -64,6 +65,7 @@ public class ButterflyRegistry {
      *
      * @return A valid butterfly data entry.
      */
+    @Nullable
     public static ButterflyData getButterflyDataForEntity(LivingEntity entity) {
         String species = getSpeciesString(entity);
         ResourceLocation location = new ResourceLocation(ButterfliesMod.MOD_ID, species);
@@ -135,7 +137,10 @@ public class ButterflyRegistry {
         // Another workaround. In the future don't use underscores in butterfly
         // IDs.
         if (species.contains("domestic_silk")) {
-            return ENTITY_ID_TO_INDEX_MAP.get("domestic_silk");
+            Integer butterflyIndex = ENTITY_ID_TO_INDEX_MAP.get("domestic_silk");
+            if (butterflyIndex != null) {
+                return butterflyIndex;
+            }
         }
 
         String[] components = species.split("_");
@@ -154,6 +159,7 @@ public class ButterflyRegistry {
      * @param index The butterfly index.
      * @return The butterfly entry.
      */
+    @Nullable
     public static ButterflyData getEntry(int index) {
         if (BUTTERFLY_ENTRIES.containsKey(index)) {
             return BUTTERFLY_ENTRIES.get(index);
@@ -168,6 +174,7 @@ public class ButterflyRegistry {
      * @param location The resource location of the butterfly.
      * @return The butterfly entry.
      */
+    @Nullable
     public static ButterflyData getEntry(ResourceLocation location) {
         int index = getButterflyIndex(location);
         return getEntry(index);

@@ -26,7 +26,7 @@ public class ButterflyConsumeGoal extends MoveToBlockGoal {
     private final Butterfly butterfly;
 
     // The flower this butterfly prefers.
-    private Block foodSource = null;
+    @Nullable private Block foodSource = null;
 
     // Has consumption been attempted yet?
     private boolean hasTried;
@@ -132,7 +132,7 @@ public class ButterflyConsumeGoal extends MoveToBlockGoal {
     @Override
     public String toString() {
         return "Eat Crop / Food Source = ["
-                + Objects.toString(foodSource.toString(), "<none>")
+                + Objects.toString(Objects.requireNonNull(foodSource).toString(), "<none>")
                 + "] / Target = ["
                 + getMoveToTarget()
                 + "] / Reached Target = ["

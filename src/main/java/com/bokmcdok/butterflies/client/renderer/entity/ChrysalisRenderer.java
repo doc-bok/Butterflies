@@ -4,6 +4,7 @@ import com.bokmcdok.butterflies.client.model.ChrysalisModel;
 import com.bokmcdok.butterflies.world.entity.animal.Chrysalis;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -30,7 +31,8 @@ public class ChrysalisRenderer extends DirectionalBaseRenderer<Chrysalis, Chrysa
     @Override
     @NotNull
     public ResourceLocation getTextureLocation(@NotNull Chrysalis entity) {
-        return entity.getTexture();
+        ResourceLocation texture = entity.getTexture();
+        return texture != null ? texture : MissingTextureAtlasSprite.getLocation();
     }
 
     /**

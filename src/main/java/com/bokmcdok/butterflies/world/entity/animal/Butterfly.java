@@ -87,7 +87,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
     private static final double BUTTERFLY_SPEED = 1.8d;
 
     // The butterfly's data - created on access.
-    private ButterflyData data = null;
+    @Nullable private ButterflyData data = null;
 
     // The location of the texture that the renderer should use.
     private final ResourceLocation texture;
@@ -221,21 +221,24 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
         String species = ButterflyRegistry.getSpeciesString(this);
 
         // Support for Christmas Butterfly texture change.
-        if (getData().hasTrait(ButterflyTrait.CHRISTMASSY)) {
-            Calendar calendar = Calendar.getInstance();
-            if (calendar.get(Calendar.MONTH) + 1 == 12
-                    && calendar.get(Calendar.DAY_OF_MONTH) >= 24
-                    && calendar.get(Calendar.DAY_OF_MONTH) <= 26) {
-                species = "christmas_alt";
+        ButterflyData data = getData();
+        if (data != null) {
+            if (data.hasTrait(ButterflyTrait.CHRISTMASSY)) {
+                Calendar calendar = Calendar.getInstance();
+                if (calendar.get(Calendar.MONTH) + 1 == 12
+                        && calendar.get(Calendar.DAY_OF_MONTH) >= 24
+                        && calendar.get(Calendar.DAY_OF_MONTH) <= 26) {
+                    species = "christmas_alt";
+                }
             }
+
+            setAge(-data.butterflyLifespan());
         }
 
         this.texture =
                 new ResourceLocation(
                         ButterfliesMod.MOD_ID,
                         "textures/entity/butterfly/butterfly_" + species + ".png");
-
-        setAge(-getData().butterflyLifespan());
     }
 
     /**
@@ -284,23 +287,27 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
             @NotNull MobSpawnType spawnType,
             @Nullable SpawnGroupData groupData,
             @Nullable CompoundTag compoundTag) {
-        if (spawnType == MobSpawnType.SPAWN_EGG) {
-            setPersistenceRequired();
-        }
+        ButterflyData data = getData();
 
-        //  Small chance the butterfly has more eggs.
-        int numEggs = ButterfliesConfig.Common.eggLimit.get();
-        if (this.random.nextDouble() < ButterfliesConfig.Common.doubleEggChance.get()) {
-            numEggs *= 2;
-        }
+        if (data != null) {
+            if (spawnType == MobSpawnType.SPAWN_EGG) {
+                setPersistenceRequired();
+            }
 
-        switch (getData().eggMultiplier()) {
-            case NONE -> numEggs = 0;
-            case NORMAL -> {}
-            case DOUBLE -> numEggs *= 2;
-        }
+            //  Small chance the butterfly has more eggs.
+            int numEggs = ButterfliesConfig.Common.eggLimit.get();
+            if (this.random.nextDouble() < ButterfliesConfig.Common.doubleEggChance.get()) {
+                numEggs *= 2;
+            }
 
-        setNumEggs(numEggs);
+            switch (data.eggMultiplier()) {
+                case NONE -> numEggs = 0;
+                case NORMAL -> {}
+                case DOUBLE -> numEggs *= 2;
+            }
+
+            setNumEggs(numEggs);
+        }
 
         return super.finalizeSpawn(levelAccessor, difficulty, spawnType, groupData, compoundTag);
     }
@@ -324,7 +331,8 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
      * @return The butterfly index.
      */
     public int getButterflyIndex() {
-        return getData().butterflyIndex();
+        ButterflyData butterflyData = getData();
+        return butterflyData != null ? butterflyData.butterflyIndex() : -1;
     }
 
     /**
@@ -342,16 +350,22 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
      * @return TRUE if the butterfly is active at this time of day.
      */
     public boolean getIsActive() {
-        Level level = level();
-        return switch (getData().diurnality()) {
-            case DIURNAL -> level.isDay();
+        ButterflyData data = getData();
+        if (data != null) {
+            Level level = level();
+            return switch (data.diurnality()) {
+                case DIURNAL -> level.isDay();
 
-            case NOCTURNAL -> level.isNight();
+                case NOCTURNAL -> level.isNight();
 
-            case CREPUSCULAR -> !level.dimensionType().hasFixedTime() && level.getSkyDarken() == 4;
+                case CREPUSCULAR ->
+                        !level.dimensionType().hasFixedTime() && level.getSkyDarken() == 4;
 
-            case CATHEMERAL -> true;
-        };
+                case CATHEMERAL -> true;
+            };
+        }
+
+        return false;
     }
 
     /**
@@ -378,7 +392,8 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
      * @return TRUE if this is actually a moth.
      */
     public boolean getIsMoth() {
-        return getData().type() == ButterflyType.MOTH;
+        ButterflyData butterflyData = getData();
+        return (butterflyData != null ? butterflyData.type() : null) == ButterflyType.MOTH;
     }
 
     /**
@@ -405,13 +420,18 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
      * @return A scale value based on the butterfly's size.
      */
     public float getRenderScale() {
-        return switch (getData().size()) {
-            case TINY -> 0.15f;
-            case SMALL -> 0.25f;
-            case LARGE -> 0.45f;
-            case HUGE -> 0.55f;
-            default -> 0.35f;
-        };
+        ButterflyData butterflyData = getData();
+        if (butterflyData != null) {
+            return switch (butterflyData.size()) {
+                case TINY -> 0.15f;
+                case SMALL -> 0.25f;
+                case LARGE -> 0.45f;
+                case HUGE -> 0.55f;
+                default -> 0.35f;
+            };
+        }
+
+        return 0.35f;
     }
 
     /**
@@ -435,10 +455,16 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
      */
     @Override
     public boolean isFood(@NotNull ItemStack stack) {
-        ResourceLocation location = this.getData().foodItem();
-        @SuppressWarnings("deprecation")
-        Item item = BuiltInRegistries.ITEM.get(location);
-        return stack.is(item);
+        ButterflyData butterflyData = this.getData();
+        if (butterflyData != null) {
+            ResourceLocation location = butterflyData.foodItem();
+
+            @SuppressWarnings("deprecation")
+            Item item = BuiltInRegistries.ITEM.get(location);
+            return stack.is(item);
+        }
+
+        return false;
     }
 
     /**
@@ -448,10 +474,15 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
      * @return TRUE if the block can be landed on by this butterfly.
      */
     public boolean isValidLandingBlock(BlockState blockState) {
-        return this.getData().isValidLandingBlock(blockState);
+        ButterflyData butterflyData = this.getData();
+        if (butterflyData != null) {
+            return butterflyData.isValidLandingBlock(blockState);
+        }
+
+        return false;
     }
 
-    /** Reduce vertical movement to minimise collision errors. */
+    /** Reduce vertical movement to minimize collision errors. */
     @Override
     public void tick() {
         super.tick();
@@ -472,7 +503,8 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
     public @NotNull InteractionResult mobInteract(
             @NotNull Player player, @NotNull InteractionHand interactionHand) {
         ItemStack itemstack = player.getItemInHand(interactionHand);
-        if (getData().eggMultiplier() != EggMultiplier.NONE) {
+        ButterflyData butterflyData = getData();
+        if (butterflyData != null && butterflyData.eggMultiplier() != EggMultiplier.NONE) {
             if (this.isFood(itemstack)) {
 
                 Level level = level();
@@ -523,10 +555,13 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
     protected PathNavigation createNavigation(@NotNull Level level) {
         FlyingPathNavigation navigation = new ButterflyFlyingPathNavigation(this, level);
 
-        switch (getData().speed()) {
-            case SLOW -> navigation.setSpeedModifier(0.8);
-            case MODERATE -> navigation.setSpeedModifier(1.0);
-            case FAST -> navigation.setSpeedModifier(1.2);
+        ButterflyData data = getData();
+        if (data != null) {
+            switch (data.speed()) {
+                case SLOW -> navigation.setSpeedModifier(0.8);
+                case MODERATE -> navigation.setSpeedModifier(1.0);
+                case FAST -> navigation.setSpeedModifier(1.2);
+            }
         }
 
         return navigation;
@@ -537,6 +572,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
      *
      * @return A valid butterfly data entry.
      */
+    @Nullable
     public ButterflyData getData() {
         if (this.data == null) {
             this.data = ButterflyRegistry.getButterflyDataForEntity(this);
@@ -662,7 +698,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
         ButterflyData butterflyData = getData();
 
         // Some butterflies are fearless.
-        if (!butterflyData.hasTrait(ButterflyTrait.FEARLESS)) {
+        if (butterflyData != null && !butterflyData.hasTrait(ButterflyTrait.FEARLESS)) {
 
             // Some butterflies are not scared of cats.
             Predicate<LivingEntity> predicateOnAvoidEntity = Butterfly::isScaredOfEverything;
@@ -689,21 +725,23 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
         // Pollination can be configured to be off.
         if (ButterfliesConfig.Common.enablePollination.get()) {
-            switch (butterflyData.plantEffect()) {
-                case NONE:
-                    break;
+            if (butterflyData != null) {
+                switch (butterflyData.plantEffect()) {
+                    case NONE:
+                        break;
 
-                case POLLINATE:
-                    this.goalSelector.addGoal(3, new ButterflyPollinateGoal(this, 0.8d, 8, 8));
-                    break;
+                    case POLLINATE:
+                        this.goalSelector.addGoal(3, new ButterflyPollinateGoal(this, 0.8d, 8, 8));
+                        break;
 
-                case CONSUME:
-                    this.goalSelector.addGoal(3, new ButterflyConsumeGoal(this, 0.8d, 8, 8));
-                    break;
+                    case CONSUME:
+                        this.goalSelector.addGoal(3, new ButterflyConsumeGoal(this, 0.8d, 8, 8));
+                        break;
+                }
             }
         }
 
-        if (butterflyData.eggMultiplier() != EggMultiplier.NONE) {
+        if (butterflyData != null && butterflyData.eggMultiplier() != EggMultiplier.NONE) {
             this.goalSelector.addGoal(3, new ButterflyFeedGoal(this, 0.8d, 8, 8));
         }
 
@@ -711,11 +749,10 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
         this.goalSelector.addGoal(6, new ButterflyRestGoal(this, 0.8, 8, 8));
 
         // Heath butterflies and moths are drawn to light.
-        if (butterflyData.type() == ButterflyType.MOTH
-                || butterflyData.hasTrait(ButterflyTrait.MOTHWANDERER)) {
+        if (butterflyData != null
+                && (butterflyData.type() == ButterflyType.MOTH
+                        || butterflyData.hasTrait(ButterflyTrait.MOTHWANDERER))) {
             this.goalSelector.addGoal(8, new MothWanderGoal(this, 1.0));
-        } else {
-            this.goalSelector.addGoal(8, new ButterflyWanderGoal(this, 1.0));
         }
 
         // Butterflies use targets to select mates.
@@ -862,14 +899,16 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
         // If the butterfly gets too old it will die. This won't happen if it
         // has been set to persistent (e.g. by using a name tag).
         if (ButterfliesConfig.Common.enableLifespan.get()) {
-            if (getData().getOverallLifeSpan() != ButterflyLifespan.IMMORTAL) {
+            ButterflyData butterflyData = getData();
+            if (butterflyData != null
+                    && butterflyData.getOverallLifeSpan() != ButterflyLifespan.IMMORTAL) {
                 if (!this.isPersistenceRequired()
                         && this.getAge() >= 0
                         && this.random.nextInt(0, 15) == 0) {
 
                     // Check for aged variants
-                    int agedIndex = getData().getAgedButterflyIndex();
-                    if (agedIndex != getData().butterflyIndex()) {
+                    int agedIndex = butterflyData.getAgedButterflyIndex();
+                    if (agedIndex != butterflyData.butterflyIndex()) {
                         ButterflyData data = ButterflyRegistry.getEntry(agedIndex);
                         if (data != null) {
                             ResourceLocation newLocation = data.getButterflyEntity();
@@ -954,10 +993,13 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {
-        if (getIsActive() && getData().butterflySounds()) {
-            return SoundEvent.createVariableRangeEvent(
-                    new ResourceLocation(
-                            ButterfliesMod.MOD_ID, ButterflyRegistry.getSpeciesString(this)));
+        if (getIsActive()) {
+            ButterflyData butterflyData = getData();
+            if (butterflyData != null && butterflyData.butterflySounds()) {
+                return SoundEvent.createVariableRangeEvent(
+                        new ResourceLocation(
+                                ButterfliesMod.MOD_ID, ButterflyRegistry.getSpeciesString(this)));
+            }
         }
 
         return super.getAmbientSound();
@@ -1055,7 +1097,12 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
      * @return True if this is a peacemaker butterfly.
      */
     private static boolean isPeacemaker(ResourceLocation location) {
-        return ButterflyRegistry.getEntry(location).hasTrait(ButterflyTrait.PEACEMAKER);
+        ButterflyData data = ButterflyRegistry.getEntry(location);
+        if (data != null) {
+            return data.hasTrait(ButterflyTrait.PEACEMAKER);
+        }
+
+        return false;
     }
 
     /**
@@ -1113,7 +1160,9 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
                 null,
                 null);
 
-        if (persistent || butterfly.getData().getOverallLifeSpan() == ButterflyLifespan.IMMORTAL) {
+        ButterflyData data = butterfly.getData();
+        if (persistent
+                || (data != null && data.getOverallLifeSpan() == ButterflyLifespan.IMMORTAL)) {
             butterfly.setInvulnerable(true);
             butterfly.setPersistenceRequired();
         }
@@ -1134,9 +1183,12 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
                 int butterflyIndex = butterfly.getButterflyIndex();
 
                 // Warm and cold variants can mate with each other.
-                return butterflyIndex == this.getData().getMateButterflyIndex()
-                        || butterflyIndex == this.getData().getWarmButterflyIndex()
-                        || butterflyIndex == this.getData().getColdButterflyIndex();
+                ButterflyData butterflyData = this.getData();
+                if (butterflyData != null) {
+                    return butterflyIndex == butterflyData.getMateButterflyIndex()
+                            || butterflyIndex == butterflyData.getWarmButterflyIndex()
+                            || butterflyIndex == butterflyData.getColdButterflyIndex();
+                }
             }
         }
 

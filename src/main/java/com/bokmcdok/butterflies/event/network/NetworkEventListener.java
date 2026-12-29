@@ -76,8 +76,8 @@ public class NetworkEventListener {
                         payload.readCollection(
                                 ArrayList::new,
                                 buffer ->
-                                        new ButterflyData.Builder(buffer.readInt())
-                                                .speciesId(buffer.readUtf())
+                                        new ButterflyData.Builder(
+                                                        buffer.readInt(), buffer.readUtf())
                                                 .size(buffer.readEnum(ButterflySize.class))
                                                 .speed(buffer.readEnum(ButterflySpeed.class))
                                                 .rarity(buffer.readEnum(ButterflyRarity.class))

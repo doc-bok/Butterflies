@@ -99,7 +99,8 @@ public class ButterflyOrigamiBlock extends Block {
             @NotNull BlockPos pos,
             @NotNull CollisionContext collisionContext) {
         Direction direction = blockState.getValue(ORIENTATION).front();
-        return SHAPES.get(direction);
+        VoxelShape shape = SHAPES.get(direction);
+        return shape == null ? Block.box(1.0, 0.0, 1.0, 15.0, 4.0, 15.0) : shape;
     }
 
     /**

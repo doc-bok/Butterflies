@@ -12,13 +12,16 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class ButterflyDataLoader {
 
     // Constants representing the base life spans of each butterfly cycle.
-    private static final int[] LIFESPAN = {
+    public static final int[] LIFESPAN = {
         24000 * 2, 24000 * 4, 24000 * 7, ButterflyData.IMMORTAL_LIFESPAN
     };
+
+    private static final String EXTRA_LANDING_BLOCKS = "extraLandingBlocks";
 
     /**
      * Load the butterfly data.
@@ -57,12 +60,13 @@ public class ButterflyDataLoader {
         /**
          * Deserializes a JSON object into a butterfly entry
          *
-         * @param json The Json data being deserialized
+         * @param json The JSON data being deserialized
          * @param typeOfT The type of the Object to deserialize to
          * @param context Language context (ignored)
          * @return A new butterfly entry
          * @throws IllegalArgumentException Unused
          */
+        @Nullable
         @Override
         public ButterflyData deserialize(
                 JsonElement json, Type typeOfT, JsonDeserializationContext context)
@@ -124,7 +128,7 @@ public class ButterflyDataLoader {
                         getEnumValue(object, ButterflyType.class, "type", ButterflyType.BUTTERFLY);
                 Diurnality diurnality =
                         getEnumValue(object, Diurnality.class, "diurnality", Diurnality.DIURNAL);
-                Set<String> extraLandingBlocks = getStringCollection(object, "extraLandingBlocks");
+                Set<String> extraLandingBlocks = getExtraLandingBlocks(object);
                 PlantEffect plantEffect =
                         getEnumValue(object, PlantEffect.class, "plantEffect", PlantEffect.NONE);
 
@@ -162,8 +166,7 @@ public class ButterflyDataLoader {
                 String agedVariant = getOptionalString(variants, "aged");
 
                 entry =
-                        new ButterflyData.Builder(index)
-                                .speciesId(entityId)
+                        new ButterflyData.Builder(index, entityId)
                                 .size(size)
                                 .speed(speed)
                                 .rarity(rarity)
@@ -292,14 +295,13 @@ public class ButterflyDataLoader {
         }
 
         /**
-         * Helper method for pulling out a collection of strings.
+         * Helper method for pulling out a collection of extra landing blocks.
          *
          * @param object The JSON object to read the value from.
-         * @param key The key to look for.
          * @return A value of the enumerated type.
          */
-        private static Set<String> getStringCollection(JsonObject object, String key) {
-            JsonArray jsonData = getOptionalArray(object, key);
+        private static Set<String> getExtraLandingBlocks(JsonObject object) {
+            JsonArray jsonData = getOptionalArray(object, EXTRA_LANDING_BLOCKS);
             Set<String> result = new HashSet<>();
             for (int i = 0; i < jsonData.size(); ++i) {
                 JsonElement element = jsonData.get(i);
@@ -307,7 +309,7 @@ public class ButterflyDataLoader {
                     LogUtils.getLogger()
                             .error(
                                     "[BUTTERFLY_DATA_LOADER] Non-primitive string value for [{}] in [{}]",
-                                    key,
+                                    EXTRA_LANDING_BLOCKS,
                                     object.has("entityId")
                                             ? object.get("entityId").getAsString()
                                             : "unknown");
@@ -320,7 +322,10 @@ public class ButterflyDataLoader {
                 } catch (IllegalArgumentException e) {
 
                     // The value specified is invalid, so make sure it's written to the log.
-                    logIllegalArgument(key, jsonData.get(i).getAsString(), tryGetSpeciesId(object));
+                    logIllegalArgument(
+                            EXTRA_LANDING_BLOCKS,
+                            jsonData.get(i).getAsString(),
+                            tryGetSpeciesId(object));
                 }
             }
 

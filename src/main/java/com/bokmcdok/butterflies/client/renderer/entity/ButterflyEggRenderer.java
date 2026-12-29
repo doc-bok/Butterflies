@@ -4,6 +4,7 @@ import com.bokmcdok.butterflies.client.model.ButterflyEggModel;
 import com.bokmcdok.butterflies.world.entity.animal.ButterflyEgg;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -34,7 +35,8 @@ public class ButterflyEggRenderer extends DirectionalBaseRenderer<ButterflyEgg, 
     @Override
     @NotNull
     public ResourceLocation getTextureLocation(@NotNull ButterflyEgg entity) {
-        return entity.getTexture();
+        ResourceLocation texture = entity.getTexture();
+        return texture != null ? texture : MissingTextureAtlasSprite.getLocation();
     }
 
     /**

@@ -1,6 +1,7 @@
 package com.bokmcdok.butterflies.world.entity.animal;
 
 import com.bokmcdok.butterflies.ButterfliesMod;
+import com.bokmcdok.butterflies.butterfly_data.ButterflyData;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyInfo;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyRegistry;
 import com.bokmcdok.butterflies.world.entity.DebugInfoSupplier;
@@ -128,7 +129,12 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
         float scale = (float) getAge() / -24000.0f;
         scale = scale * 0.04f;
         scale = scale + 0.08f;
-        return scale * getData().getSizeMultiplier();
+        ButterflyData data = getData();
+        if (data != null) {
+            scale *= data.getSizeMultiplier();
+        }
+
+        return scale;
     }
 
     /**
@@ -146,8 +152,12 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
             } else {
                 this.remove(RemovalReason.DISCARDED);
 
-                Item caterpillarItem =
-                        ForgeRegistries.ITEMS.getValue(this.getData().getCaterpillarItem());
+                ButterflyData data = this.getData();
+                Item caterpillarItem = null;
+                if (data != null) {
+                    caterpillarItem = ForgeRegistries.ITEMS.getValue(data.getCaterpillarItem());
+                }
+
                 if (caterpillarItem != null) {
                     ItemStack itemStack = new ItemStack(caterpillarItem);
                     player.addItem(itemStack);
@@ -264,7 +274,10 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
                 "textures/entity/caterpillar/caterpillar_"
                         + ButterflyRegistry.getSpeciesString(this)
                         + ".png");
-        setAge(-getData().caterpillarLifespan());
+        ButterflyData data = getData();
+        if (data != null) {
+            setAge(-data.caterpillarLifespan());
+        }
     }
 
     /**
@@ -379,8 +392,10 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
 
                 // If the caterpillar is not on a valid block it will starve instead.
                 Level level = level();
-                if (getData().isValidLandingBlock(level.getBlockState(surfaceBlockPos))) {
-                    ResourceLocation newLocation = this.getData().getChrysalisEntity();
+                ButterflyData data = getData();
+                if (data != null
+                        && data.isValidLandingBlock(level.getBlockState(surfaceBlockPos))) {
+                    ResourceLocation newLocation = data.getChrysalisEntity();
                     Chrysalis.spawn(
                             (ServerLevel) level,
                             newLocation,
@@ -389,8 +404,6 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
                             this.position(),
                             this.getYRot());
                     this.remove(RemovalReason.DISCARDED);
-                } else {
-                    this.hurt(this.damageSources().starve(), 1.0f);
                 }
             }
         }
@@ -422,7 +435,8 @@ public class Caterpillar extends DirectionalCreature implements DebugInfoSupplie
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {
-        if (getData().caterpillarSounds()) {
+        ButterflyData data = getData();
+        if (data != null && data.caterpillarSounds()) {
             return SoundEvent.createVariableRangeEvent(
                     new ResourceLocation(
                             ButterfliesMod.MOD_ID, ButterflyRegistry.getSpeciesString(this)));

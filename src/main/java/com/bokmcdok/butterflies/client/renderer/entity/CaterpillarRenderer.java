@@ -5,6 +5,7 @@ import com.bokmcdok.butterflies.world.entity.animal.Caterpillar;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -35,7 +36,8 @@ public class CaterpillarRenderer extends DirectionalBaseRenderer<Caterpillar, Ca
     @Override
     @NotNull
     public ResourceLocation getTextureLocation(@NotNull Caterpillar entity) {
-        return entity.getTexture();
+        ResourceLocation texture = entity.getTexture();
+        return texture != null ? texture : MissingTextureAtlasSprite.getLocation();
     }
 
     /**

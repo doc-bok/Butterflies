@@ -5,6 +5,7 @@ import com.bokmcdok.butterflies.butterfly_data.ButterflyInfo;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyRegistry;
 import com.bokmcdok.butterflies.world.entity.animal.Caterpillar;
 import java.util.List;
+import java.util.Objects;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -102,7 +103,8 @@ public class CaterpillarItem extends Item {
             BlockPos clickedPos = context.getClickedPos();
 
             BlockState blockState = context.getLevel().getBlockState(clickedPos);
-            if (!(ButterflyRegistry.getEntry(this.species).isValidLandingBlock(blockState))) {
+            if (!(Objects.requireNonNull(ButterflyRegistry.getEntry(this.species))
+                    .isValidLandingBlock(blockState))) {
                 return InteractionResult.FAIL;
             } else {
                 if (!context.getLevel().isClientSide()) {

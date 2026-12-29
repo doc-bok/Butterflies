@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /** Goal that enables butterflies to pollinate flowers. */
 public class ButterflyPollinateGoal extends MoveToBlockGoal {
@@ -72,7 +73,7 @@ public class ButterflyPollinateGoal extends MoveToBlockGoal {
     private final Butterfly butterfly;
 
     // The flower this butterfly prefers.
-    private final Block preferredFlower;
+    @Nullable private final Block preferredFlower;
 
     // The RNG.
     private final RandomSource random;
@@ -236,6 +237,7 @@ public class ButterflyPollinateGoal extends MoveToBlockGoal {
      *
      * @return A suitable position for a flower to grow, if any.
      */
+    @Nullable
     private BlockPos findNearestFlowerSpot(LevelReader level, Block flowerBlock) {
         BlockPos.MutableBlockPos candidate = new BlockPos.MutableBlockPos();
 
@@ -311,7 +313,9 @@ public class ButterflyPollinateGoal extends MoveToBlockGoal {
      * @param flowerBlock The base flower block.
      * @return The block state for the related flower bud.
      */
+    @Nullable
     private BlockState getBudState(Block flowerBlock) {
-        return FLOWER_BUD_STATES.get(flowerBlock).get();
+        Supplier<BlockState> blockState = FLOWER_BUD_STATES.get(flowerBlock);
+        return blockState != null ? blockState.get() : null;
     }
 }
