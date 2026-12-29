@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class ButterflyData {
 
     public static final ButterflyData EMPTY_BUTTERFLY_DATA =
-            new ButterflyData(new Builder(-1, "unknown"));
+            new ButterflyData(new Builder(401, "unknown"));
 
     private final int butterflyIndex;
     private final SpeciesId speciesId;
@@ -384,8 +384,8 @@ public final class ButterflyData {
         private ButterflySize size = ButterflySize.MEDIUM;
         private ButterflySpeed speed = ButterflySpeed.MODERATE;
         private ButterflyRarity rarity = ButterflyRarity.COMMON;
-        @Nullable ResourceLocation foodBlock = null;
-        @Nullable ResourceLocation foodItem = null;
+        @Nullable ResourceLocation foodBlock = new ResourceLocation("poppy");
+        @Nullable ResourceLocation foodItem = new ResourceLocation("poppy");
         private ButterflyType type = ButterflyType.BUTTERFLY;
         private Diurnality diurnality = Diurnality.DIURNAL;
         private PlantEffect plantEffect = PlantEffect.POLLINATE;
