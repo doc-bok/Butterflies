@@ -19,6 +19,9 @@ jobs:
       # Check out the branch
       - uses: actions/checkout@v4
 
+      # Check for errors in handwritten JSON
+      - run: python scripts/check_json.py
+
       # Set up the Java environment
       - uses: actions/setup-java@v4
         with:
