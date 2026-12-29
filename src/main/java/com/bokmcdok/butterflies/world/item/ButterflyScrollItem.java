@@ -5,11 +5,11 @@ import com.bokmcdok.butterflies.butterfly_data.ButterflyInfo;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyRegistry;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyType;
 import com.bokmcdok.butterflies.client.gui.screens.ButterflyScrollScreen;
+import com.bokmcdok.butterflies.client.gui.screens.ClientScreens;
 import com.bokmcdok.butterflies.registries.EntityTypeRegistry;
 import com.bokmcdok.butterflies.world.CompoundTagId;
 import com.bokmcdok.butterflies.world.entity.decoration.ButterflyScroll;
 import java.util.List;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -205,7 +205,7 @@ public class ButterflyScrollItem extends Item implements ButterflyContainerItem 
      */
     @OnlyIn(Dist.CLIENT)
     private void openScreen(int butterflyIndex) {
-        Minecraft.getInstance().setScreen(new ButterflyScrollScreen(butterflyIndex));
+        ClientScreens.open(new ButterflyScrollScreen(butterflyIndex));
     }
 
     /**
