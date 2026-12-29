@@ -1,5 +1,6 @@
 package com.bokmcdok.butterflies.world.entity.animal;
 
+import com.bokmcdok.butterflies.butterfly_data.ButterflyData;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyInfo;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyRegistry;
 import net.minecraft.core.BlockPos;
@@ -77,7 +78,12 @@ public class ButterflyEgg extends DirectionalCreature {
      * @return The new size of the caterpillar.
      */
     public float getRenderScale() {
-        return 0.05f * getData().getSizeMultiplier();
+        ButterflyData data = getData();
+        if (data != null) {
+            return 0.05f * data.getSizeMultiplier();
+        }
+
+        return 1.0f;
     }
 
     /**
@@ -95,8 +101,12 @@ public class ButterflyEgg extends DirectionalCreature {
             } else {
                 this.remove(RemovalReason.DISCARDED);
 
-                Item itemToAdd =
-                        ForgeRegistries.ITEMS.getValue(this.getData().getButterflyEggItem());
+                ButterflyData data = this.getData();
+                Item itemToAdd = null;
+                if (data != null) {
+                    itemToAdd = ForgeRegistries.ITEMS.getValue(data.getButterflyEggItem());
+                }
+
                 if (itemToAdd != null) {
                     ItemStack itemStack = new ItemStack(itemToAdd);
                     player.addItem(itemStack);
@@ -196,7 +206,10 @@ public class ButterflyEgg extends DirectionalCreature {
 
         String species = ButterflyRegistry.getSpeciesString(this);
         setTexture("textures/item/butterfly_egg/" + species + "_egg.png");
-        setAge(-getData().eggLifespan());
+        ButterflyData data = getData();
+        if (data != null) {
+            setAge(-data.eggLifespan());
+        }
     }
 
     /** A custom step for the AI update loop. */
@@ -212,13 +225,19 @@ public class ButterflyEgg extends DirectionalCreature {
 
         // Spawn Butterfly.
         if (this.getAge() >= 0 && this.random.nextInt(0, 15) == 0) {
-            ResourceLocation newLocation = this.getData().getCaterpillarEntity();
-            Caterpillar.spawn(
-                    (ServerLevel) level,
-                    newLocation,
-                    this.blockPosition(),
-                    this.getDirection(),
-                    false);
+            ButterflyData data = this.getData();
+            ResourceLocation newLocation = null;
+            if (data != null) {
+                newLocation = data.getCaterpillarEntity();
+
+                Caterpillar.spawn(
+                        (ServerLevel) level,
+                        newLocation,
+                        this.blockPosition(),
+                        this.getDirection(),
+                        false);
+            }
+
             this.remove(RemovalReason.DISCARDED);
         }
     }

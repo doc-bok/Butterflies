@@ -38,10 +38,10 @@ public class ButterflyBookScreen extends Screen {
     private Component pageMsg = CommonComponents.EMPTY;
 
     // Widget for button to go back a page.
-    private PageButton backButton;
+    @Nullable private PageButton backButton;
 
     // Widget for button to go forward a page.
-    private PageButton forwardButton;
+    @Nullable private PageButton forwardButton;
 
     // Defines what pages are available on this screen.
     private final BookAccess bookAccess;
@@ -150,11 +150,17 @@ public class ButterflyBookScreen extends Screen {
         } else {
             return switch (key) {
                 case 266 -> {
-                    this.backButton.onPress();
+                    if (this.backButton != null) {
+                        this.backButton.onPress();
+                    }
+
                     yield true;
                 }
                 case 267 -> {
-                    this.forwardButton.onPress();
+                    if (this.forwardButton != null) {
+                        this.forwardButton.onPress();
+                    }
+
                     yield true;
                 }
                 default -> false;
@@ -301,7 +307,7 @@ public class ButterflyBookScreen extends Screen {
         return this.setPage(page);
     }
 
-    /** Initialise the gui. */
+    /** Initialize the gui. */
     @Override
     protected void init() {
         this.createMenuControls();
@@ -332,7 +338,8 @@ public class ButterflyBookScreen extends Screen {
      * @param access Contains the pages available for this book.
      * @param playTurnSound Whether to play the turn sound.
      */
-    private ButterflyBookScreen(BookAccess access, boolean playTurnSound) {
+    private ButterflyBookScreen(BookAccess access,
+                                boolean playTurnSound) {
         super(GameNarrator.NO_TITLE);
         this.bookAccess = access;
         this.playTurnSound = playTurnSound;
@@ -349,14 +356,19 @@ public class ButterflyBookScreen extends Screen {
 
     /** Update the visibility of the buttons. */
     private void updateButtonVisibility() {
-        this.forwardButton.visible = this.currentPage < this.getNumPages() - 1;
-        this.backButton.visible = this.currentPage > 0;
+        if (this.forwardButton != null) {
+            this.forwardButton.visible = this.currentPage < this.getNumPages() - 1;
+        }
+
+        if (this.backButton != null) {
+            this.backButton.visible = this.currentPage > 0;
+        }
     }
 
     /** Class that contains a list of all the pages available in this book. */
     @OnlyIn(Dist.CLIENT)
     public static class BookAccess {
-        private ListTag pages;
+        @Nullable private ListTag pages;
 
         /**
          * Construct access based on an item stack.
@@ -390,6 +402,7 @@ public class ButterflyBookScreen extends Screen {
          * @param page The page number to get.
          * @return The formatted text for the page.
          */
+        @Nullable
         public FormattedText getPage(int page) {
             return page >= 0 && page < this.getPageCount()
                     ? this.getPageRaw(page)
@@ -415,6 +428,7 @@ public class ButterflyBookScreen extends Screen {
          * @param page The page number to get.
          * @return The formatted text for the page.
          */
+        @Nullable
         public FormattedText getPageRaw(int page) {
             if (pages != null) {
                 int butterflyIndex = pages.getInt((page - 1) / 2);

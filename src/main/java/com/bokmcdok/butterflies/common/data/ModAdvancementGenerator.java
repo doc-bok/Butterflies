@@ -119,43 +119,46 @@ public class ModAdvancementGenerator implements ForgeAdvancementProvider.Advance
 
         butterflyAdvancements.saveAll(saver, root);
         mothAdvancements.saveAll(saver, root);
-        AdvancementHolder createButterflyScroll =
-                save(
-                        saver,
-                        createButterflyScrollBuilder,
-                        butterflyAdvancements.getCatchOneAdvancement(),
-                        AdvancementRequirements.Strategy.AND,
-                        "create_butterfly_scroll");
+        AdvancementHolder catchOneAdvancement = butterflyAdvancements.getCatchOneAdvancement();
+        if (catchOneAdvancement != null) {
+            AdvancementHolder createButterflyScroll =
+                    save(
+                            saver,
+                            createButterflyScrollBuilder,
+                            catchOneAdvancement,
+                            AdvancementRequirements.Strategy.AND,
+                            "create_butterfly_scroll");
 
-        ItemPredicate.Builder fullButterflyBook = butterflyBookWithModelData(BOOK_BUTTERFLIES);
-        ItemPredicate.Builder fullMothBook = butterflyBookWithModelData(BOOK_MOTHS);
-        ItemPredicate.Builder fullBothBook = butterflyBookWithModelData(BOOK_BOTH);
+            ItemPredicate.Builder fullButterflyBook = butterflyBookWithModelData(BOOK_BUTTERFLIES);
+            ItemPredicate.Builder fullMothBook = butterflyBookWithModelData(BOOK_MOTHS);
+            ItemPredicate.Builder fullBothBook = butterflyBookWithModelData(BOOK_BOTH);
 
-        Advancement.Builder fillButterflyBookBuilder =
-                challenge(ItemRegistry.BUTTERFLY_BOOK.get(), "fill_butterfly_book", 200);
-        fillButterflyBookBuilder.addCriterion(
-                "butterflies", InventoryChangeTrigger.TriggerInstance.hasItems(fullButterflyBook));
-        fillButterflyBookBuilder.addCriterion(
-                "both", InventoryChangeTrigger.TriggerInstance.hasItems(fullBothBook));
-        save(
-                saver,
-                fillButterflyBookBuilder,
-                createButterflyScroll,
-                AdvancementRequirements.Strategy.OR,
-                "fill_butterfly_book");
+            Advancement.Builder fillButterflyBookBuilder =
+                    challenge(ItemRegistry.BUTTERFLY_BOOK.get(), "fill_butterfly_book", 200);
+            fillButterflyBookBuilder.addCriterion(
+                    "butterflies", InventoryChangeTrigger.TriggerInstance.hasItems(fullButterflyBook));
+            fillButterflyBookBuilder.addCriterion(
+                    "both", InventoryChangeTrigger.TriggerInstance.hasItems(fullBothBook));
+            save(
+                    saver,
+                    fillButterflyBookBuilder,
+                    createButterflyScroll,
+                    AdvancementRequirements.Strategy.OR,
+                    "fill_butterfly_book");
 
-        Advancement.Builder fillMothBookBuilder =
-                challenge(ItemRegistry.BUTTERFLY_BOOK.get(), "fill_moth_book", 200);
-        fillMothBookBuilder.addCriterion(
-                "moths", InventoryChangeTrigger.TriggerInstance.hasItems(fullMothBook));
-        fillMothBookBuilder.addCriterion(
-                "both", InventoryChangeTrigger.TriggerInstance.hasItems(fullBothBook));
-        save(
-                saver,
-                fillMothBookBuilder,
-                createButterflyScroll,
-                AdvancementRequirements.Strategy.OR,
-                "fill_moth_book");
+            Advancement.Builder fillMothBookBuilder =
+                    challenge(ItemRegistry.BUTTERFLY_BOOK.get(), "fill_moth_book", 200);
+            fillMothBookBuilder.addCriterion(
+                    "moths", InventoryChangeTrigger.TriggerInstance.hasItems(fullMothBook));
+            fillMothBookBuilder.addCriterion(
+                    "both", InventoryChangeTrigger.TriggerInstance.hasItems(fullBothBook));
+            save(
+                    saver,
+                    fillMothBookBuilder,
+                    createButterflyScroll,
+                    AdvancementRequirements.Strategy.OR,
+                    "fill_moth_book");
+        }
     }
 
     /**

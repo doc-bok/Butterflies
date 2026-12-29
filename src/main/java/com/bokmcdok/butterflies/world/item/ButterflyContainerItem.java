@@ -19,6 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /** Holds code common to all butterfly container items. */
 public interface ButterflyContainerItem {
@@ -58,6 +59,7 @@ public interface ButterflyContainerItem {
      *
      * @return The entity held in this item, if any.
      */
+    @Nullable
     default ResourceLocation getContainedButterflyEntityId() {
 
         ButterflyData data = ButterflyRegistry.getEntry(getButterflyIndex());

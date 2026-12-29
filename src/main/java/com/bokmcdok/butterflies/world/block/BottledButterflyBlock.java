@@ -7,6 +7,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.Objects;
 
 /** A Bottled Butterfly block that holds a butterfly. */
 public class BottledButterflyBlock extends BottledEntityBlock<Butterfly> {
@@ -34,15 +37,13 @@ public class BottledButterflyBlock extends BottledEntityBlock<Butterfly> {
      *
      * @return The entity held in this item, if any.
      */
+    @NotNull
     @Override
     protected ResourceLocation getContainedEntityId(int butterflyIndex) {
 
         ButterflyData data = ButterflyRegistry.getEntry(butterflyIndex);
-        if (data != null) {
-            return data.getButterflyEntity();
-        }
+        return Objects.requireNonNullElse(data, ButterflyData.EMPTY_BUTTERFLY_DATA).getButterflyEntity();
 
-        return null;
     }
 
     /**

@@ -71,7 +71,12 @@ public class Chrysalis extends DirectionalCreature {
         float scale = (float) getAge() / -24000.0f;
         scale = scale * 0.06f;
         scale = scale + 0.1f;
-        return scale * getData().getSizeMultiplier();
+        ButterflyData data = getData();
+        if (data != null) {
+            scale *= data.getSizeMultiplier();
+        }
+
+        return scale;
     }
 
     /**
@@ -173,7 +178,10 @@ public class Chrysalis extends DirectionalCreature {
         }
 
         setTexture("textures/entity/chrysalis/chrysalis_" + species + ".png");
-        setAge(-getData().chrysalisLifespan());
+        ButterflyData data = getData();
+        if (data != null) {
+            setAge(-data.chrysalisLifespan());
+        }
     }
 
     /** A custom step for the AI update loop. */
@@ -191,38 +199,42 @@ public class Chrysalis extends DirectionalCreature {
         if (this.getAge() >= 0 && this.random.nextInt(0, 15) == 0) {
 
             // The base, fallback variant.
-            int butterflyIndex = getData().getBaseButterflyIndex();
+            ButterflyData butterflyData = getData();
+            if (butterflyData != null) {
+                int butterflyIndex = butterflyData.getBaseButterflyIndex();
 
-            // Check for cold and warm variants.
-            float temperature =
-                    level.getBiome(this.blockPosition())
-                            .get()
-                            .getModifiedClimateSettings()
-                            .temperature();
-            if (temperature < 0.5) {
-                int coldIndex = getData().getColdButterflyIndex();
-                if (coldIndex >= 0) {
-                    butterflyIndex = coldIndex;
+                // Check for cold and warm variants.
+                float temperature =
+                        level.getBiome(this.blockPosition())
+                                .get()
+                                .getModifiedClimateSettings()
+                                .temperature();
+                if (temperature < 0.5) {
+                    int coldIndex = butterflyData.getColdButterflyIndex();
+                    if (coldIndex >= 0) {
+                        butterflyIndex = coldIndex;
+                    }
+                } else {
+                    int warmIndex = butterflyData.getWarmButterflyIndex();
+                    if (warmIndex >= 0) {
+                        butterflyIndex = warmIndex;
+                    }
                 }
-            } else {
-                int warmIndex = getData().getWarmButterflyIndex();
-                if (warmIndex >= 0) {
-                    butterflyIndex = warmIndex;
-                }
-            }
 
-            // Check for dimorphic variants.
-            if (random.nextInt() % 2 == 0) {
-                int mateIndex = getData().getMateButterflyIndex();
-                if (mateIndex >= 0) {
-                    butterflyIndex = mateIndex;
+                // Check for dimorphic variants.
+                if (random.nextInt() % 2 == 0) {
+                    int mateIndex = butterflyData.getMateButterflyIndex();
+                    if (mateIndex >= 0) {
+                        butterflyIndex = mateIndex;
+                    }
                 }
-            }
 
-            ButterflyData data = ButterflyRegistry.getEntry(butterflyIndex);
-            if (data != null) {
-                ResourceLocation newLocation = data.getButterflyEntity();
-                Butterfly.spawnFree(level, newLocation, this.blockPosition());
+                ButterflyData data = ButterflyRegistry.getEntry(butterflyIndex);
+                if (data != null) {
+                    ResourceLocation newLocation = data.getButterflyEntity();
+                    Butterfly.spawnFree(level, newLocation, this.blockPosition());
+                }
+
                 this.remove(RemovalReason.DISCARDED);
             }
         }

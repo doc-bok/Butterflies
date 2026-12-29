@@ -57,7 +57,10 @@ public class ModBiomeModifiers {
         // Populate the data.
         for (ButterflyData data : ButterflyRegistry.getButterflyDataCollection()) {
             for (ButterflyHabitat habitat : data.habitats()) {
-                addButterflySpawn(spawners.get(habitat), data);
+                List<MobSpawnSettings.SpawnerData> spawnerData = spawners.get(habitat);
+                if (spawnerData != null) {
+                    addButterflySpawn(spawnerData, data);
+                }
             }
         }
 
@@ -65,13 +68,19 @@ public class ModBiomeModifiers {
         for (ButterflyHabitat habitat : ButterflyHabitat.values()) {
             if (BIOME_PROFILES.containsKey(habitat)) {
                 BiomeProfile profile = BIOME_PROFILES.get(habitat);
-                registerSpawnModifier(
-                        context, biomes, profile.key, profile.biomeTag, spawners.get(habitat));
+                List<MobSpawnSettings.SpawnerData> spawnerData = spawners.get(habitat);
+                if (spawnerData != null) {
+                    registerSpawnModifier(
+                            context, biomes, profile.key, profile.biomeTag, spawnerData);
+                }
             }
         }
 
         // Add the village biome modifiers.
-        registerVillageSpawnModifiers(context, biomes, spawners.get(ButterflyHabitat.VILLAGES));
+        List<MobSpawnSettings.SpawnerData> spawnerData = spawners.get(ButterflyHabitat.VILLAGES);
+        if (spawnerData != null) {
+            registerVillageSpawnModifiers(context, biomes, spawnerData);
+        }
 
         // Finally register the structures.
         context.register(

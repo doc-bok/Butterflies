@@ -1,6 +1,7 @@
 package com.bokmcdok.butterflies.event.entity;
 
 import com.bokmcdok.butterflies.ButterfliesMod;
+import com.bokmcdok.butterflies.butterfly_data.ButterflyData;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyTrait;
 import com.bokmcdok.butterflies.world.entity.animal.*;
 import com.bokmcdok.butterflies.world.entity.monster.*;
@@ -98,7 +99,10 @@ public class EntityForgeEventListener {
      */
     private static boolean isButterflyEdible(LivingEntity entity) {
         if (entity instanceof Butterfly butterfly) {
-            return !butterfly.getData().hasTrait(ButterflyTrait.INEDIBLE);
+            ButterflyData data = butterfly.getData();
+            if (data != null) {
+                return !data.hasTrait(ButterflyTrait.INEDIBLE);
+            }
         }
 
         return false;
@@ -112,8 +116,11 @@ public class EntityForgeEventListener {
      */
     private static boolean isButterflyAttackableByCat(LivingEntity entity) {
         if (entity instanceof Butterfly butterfly) {
-            return !butterfly.getData().hasTrait(ButterflyTrait.CATFRIEND)
-                    && isButterflyEdible(entity);
+            ButterflyData data = butterfly.getData();
+            if (data != null) {
+                return !data.hasTrait(ButterflyTrait.CATFRIEND)
+                        && isButterflyEdible(entity);
+            }
         }
 
         return false;

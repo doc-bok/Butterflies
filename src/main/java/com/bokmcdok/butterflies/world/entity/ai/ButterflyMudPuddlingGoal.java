@@ -71,10 +71,10 @@ public class ButterflyMudPuddlingGoal extends MoveToBlockGoal {
 
             // Don't allow butterflies to have an age outside its lifespan
             ButterflyData data = this.butterfly.getData();
-            if (data.getOverallLifeSpan() != ButterflyLifespan.IMMORTAL) {
+            if (data != null && data.getOverallLifeSpan() != ButterflyLifespan.IMMORTAL) {
                 int newAge =
                         Math.max(
-                                this.butterfly.getData().butterflyLifespan(),
+                                data.butterflyLifespan(),
                                 this.butterfly.getAge() - 2);
                 this.butterfly.setAge(newAge);
             }

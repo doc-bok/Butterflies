@@ -12,6 +12,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /** Goal that enables butterflies to feed from Butterfly Feeders. */
 public class ButterflyFeedGoal extends MoveToBlockGoal {
@@ -22,7 +23,7 @@ public class ButterflyFeedGoal extends MoveToBlockGoal {
     private final Butterfly butterfly;
 
     // The flower this butterfly prefers.
-    private final Item foodSourceItem;
+    @Nullable private final Item foodSourceItem;
 
     // Has pollination been attempted yet?
     private boolean hasFedAtTarget;

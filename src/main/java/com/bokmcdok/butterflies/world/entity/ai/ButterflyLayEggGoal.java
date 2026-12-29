@@ -76,9 +76,13 @@ public class ButterflyLayEggGoal extends ButterflyLandOnBlockGoal {
                     if (level.getBlockState(this.blockPos.relative(direction)).isAir()) {
 
                         // Always use the base butterfly type for eggs.
-                        ButterflyData data =
-                                ButterflyRegistry.getEntry(
-                                        this.butterfly.getData().getBaseButterflyIndex());
+                        ButterflyData butterflyData = this.butterfly.getData();
+                        ButterflyData data = null;
+                        if (butterflyData != null) {
+                            data = ButterflyRegistry.getEntry(
+                                    butterflyData.getBaseButterflyIndex());
+                        }
+
                         if (data != null) {
                             ResourceLocation eggEntity = data.getButterflyEggEntity();
                             ButterflyEgg.spawn(

@@ -39,10 +39,10 @@ public abstract class DirectionalCreature extends Animal {
     protected static final String DIRECTION = "direction";
 
     // The butterfly's data - created on access.
-    private ButterflyData data = null;
+    @Nullable private ButterflyData data = null;
 
     // The location of the texture that the renderer should use.
-    private ResourceLocation texture;
+    @Nullable private ResourceLocation texture = null;
 
     /**
      * Check if a directional creature can spawn in this position.
@@ -143,37 +143,39 @@ public abstract class DirectionalCreature extends Animal {
         }
 
         if (getIsReleased()) {
-            if (levelAccessor.hasChunkAt(getSurfaceBlockPos())
-                    && !this.getData()
-                            .isValidLandingBlock(
-                                    levelAccessor.getBlockState(getSurfaceBlockPos()))) {
+            if (levelAccessor.hasChunkAt(getSurfaceBlockPos())) {
+                ButterflyData butterflyData = this.getData();
+                if (butterflyData != null && !butterflyData
+                        .isValidLandingBlock(
+                                levelAccessor.getBlockState(getSurfaceBlockPos()))) {
 
-                for (Direction direction : Direction.values()) {
-                    BlockPos surfacePosition = this.blockPosition().relative(direction);
-                    if (levelAccessor.hasChunkAt(surfacePosition)
-                            && this.getData()
-                                    .isValidLandingBlock(
-                                            levelAccessor.getBlockState(surfacePosition))) {
+                    for (Direction direction : Direction.values()) {
+                        BlockPos surfacePosition = this.blockPosition().relative(direction);
+                        if (levelAccessor.hasChunkAt(surfacePosition)
+                                && butterflyData
+                                .isValidLandingBlock(
+                                        levelAccessor.getBlockState(surfacePosition))) {
 
-                        this.setSurfaceDirection(direction);
+                            this.setSurfaceDirection(direction);
 
-                        Vec3 position = this.position();
-                        double x = position.x();
-                        double y = position.y();
-                        double z = position.z();
+                            Vec3 position = this.position();
+                            double x = position.x();
+                            double y = position.y();
+                            double z = position.z();
 
-                        switch (direction) {
-                            case DOWN -> y = Math.floor(position.y());
-                            case UP -> y = Math.floor(position.y()) + 1.0d;
-                            case NORTH -> z = Math.floor(position.z());
-                            case SOUTH -> z = Math.floor(position.z()) + 1.0d;
-                            case WEST -> x = Math.floor(position.x());
-                            case EAST -> x = Math.floor(position.x()) + 1.0d;
+                            switch (direction) {
+                                case DOWN -> y = Math.floor(position.y());
+                                case UP -> y = Math.floor(position.y()) + 1.0d;
+                                case NORTH -> z = Math.floor(position.z());
+                                case SOUTH -> z = Math.floor(position.z()) + 1.0d;
+                                case WEST -> x = Math.floor(position.x());
+                                case EAST -> x = Math.floor(position.x()) + 1.0d;
+                            }
+
+                            this.moveTo(x, y, z, 0.0F, 0.0F);
+
+                            break;
                         }
-
-                        this.moveTo(x, y, z, 0.0F, 0.0F);
-
-                        break;
                     }
                 }
             }
@@ -246,7 +248,8 @@ public abstract class DirectionalCreature extends Animal {
      * @param level The current level.
      */
     protected DirectionalCreature(
-            EntityType<? extends DirectionalCreature> entityType, Level level) {
+            EntityType<? extends DirectionalCreature> entityType,
+            Level level) {
         super(entityType, level);
     }
 
@@ -271,6 +274,7 @@ public abstract class DirectionalCreature extends Animal {
      *
      * @return A valid butterfly data entry.
      */
+    @Nullable
     protected ButterflyData getData() {
         if (this.data == null) {
             this.data = ButterflyRegistry.getButterflyDataForEntity(this);
@@ -305,6 +309,7 @@ public abstract class DirectionalCreature extends Animal {
      *
      * @return The resource location of the texture.
      */
+    @Nullable
     public ResourceLocation getTexture() {
         return texture;
     }
