@@ -1,14 +1,15 @@
 package com.bokmcdok.butterflies.world.item;
 
+import com.bokmcdok.butterflies.butterfly_data.ButterflyData;
+import com.bokmcdok.butterflies.butterfly_data.ButterflyInfo;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyRegistry;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyType;
 import com.bokmcdok.butterflies.client.gui.screens.ButterflyScrollScreen;
+import com.bokmcdok.butterflies.client.gui.screens.ClientScreens;
 import com.bokmcdok.butterflies.registries.EntityTypeRegistry;
-import com.bokmcdok.butterflies.butterfly_data.ButterflyData;
-import com.bokmcdok.butterflies.butterfly_data.ButterflyInfo;
 import com.bokmcdok.butterflies.world.CompoundTagId;
 import com.bokmcdok.butterflies.world.entity.decoration.ButterflyScroll;
-import net.minecraft.client.Minecraft;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -32,13 +33,11 @@ import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
-
 public class ButterflyScrollItem extends Item implements ButterflyContainerItem {
 
     //  The name this item is registered under.
     public static String getRegistryId(int butterflyIndex) {
-        return "butterfly_scroll_" + ButterflyInfo.SPECIES[butterflyIndex];
+        return "butterfly_scroll_" + ButterflyInfo.getSpecies(butterflyIndex);
     }
 
     //  The localization string for butterfly scrolls.
@@ -47,10 +46,8 @@ public class ButterflyScrollItem extends Item implements ButterflyContainerItem 
 
     //  The index of the butterfly species.
     private final int butterflyIndex;
-    
-    /**
-     * Construction
-     */
+
+    /** Construction */
     public ButterflyScrollItem(int butterflyIndex) {
         super(new Item.Properties());
 
@@ -59,16 +56,18 @@ public class ButterflyScrollItem extends Item implements ButterflyContainerItem 
 
     /**
      * Adds some helper text that tells us what butterfly is on the page (if any).
+     *
      * @param stack The item stack.
      * @param level The current level.
      * @param components The current text components.
      * @param tooltipFlag Is this a tooltip?
      */
     @Override
-    public void appendHoverText(@NotNull ItemStack stack,
-                                @Nullable Level level,
-                                @NotNull List<Component> components,
-                                @NotNull TooltipFlag tooltipFlag) {
+    public void appendHoverText(
+            @NotNull ItemStack stack,
+            @Nullable Level level,
+            @NotNull List<Component> components,
+            @NotNull TooltipFlag tooltipFlag) {
         appendButterflyNameToHoverText(components);
         components.add(helperTooltip("tooltip.butterflies.scroll"));
         super.appendHoverText(stack, level, components, tooltipFlag);
@@ -76,6 +75,7 @@ public class ButterflyScrollItem extends Item implements ButterflyContainerItem 
 
     /**
      * Get the butterfly index.
+     *
      * @return The butterfly index.
      */
     @Override
@@ -85,9 +85,9 @@ public class ButterflyScrollItem extends Item implements ButterflyContainerItem 
 
     /**
      * Overridden so we can use a single localization string for all instances.
+     *
      * @param itemStack The stack to get the name for.
-     * @return The description ID, which is a reference to the localization
-     *         string.
+     * @return The description ID, which is a reference to the localization string.
      */
     @NotNull
     @Override
@@ -102,6 +102,7 @@ public class ButterflyScrollItem extends Item implements ButterflyContainerItem 
 
     /**
      * Open the GUI when the item is used.
+     *
      * @param level The current level.
      * @param player The current player.
      * @param hand The hand holding the item.
@@ -109,9 +110,8 @@ public class ButterflyScrollItem extends Item implements ButterflyContainerItem 
      */
     @Override
     @NotNull
-    public InteractionResultHolder<ItemStack> use(Level level,
-                                                  Player player,
-                                                  @NotNull InteractionHand hand) {
+    public InteractionResultHolder<ItemStack> use(
+            Level level, Player player, @NotNull InteractionHand hand) {
         ItemStack itemstack = player.getItemInHand(hand);
 
         if (level.isClientSide()) {
@@ -131,6 +131,7 @@ public class ButterflyScrollItem extends Item implements ButterflyContainerItem 
 
     /**
      * Places the butterfly scroll on a block.
+     *
      * @param context Contains information about the block the user clicked on.
      * @return The result of the interaction.
      */
@@ -151,15 +152,19 @@ public class ButterflyScrollItem extends Item implements ButterflyContainerItem 
                 Level level = context.getLevel();
                 int butterflyIndex = getButterflyIndex();
 
-                List<RegistryObject<EntityType<ButterflyScroll>>> butterflyScrolls = EntityTypeRegistry.BUTTERFLY_SCROLLS;
+                List<RegistryObject<EntityType<ButterflyScroll>>> butterflyScrolls =
+                        EntityTypeRegistry.BUTTERFLY_SCROLLS;
                 if (butterflyIndex >= 0 && butterflyIndex < butterflyScrolls.size()) {
-                    RegistryObject<EntityType<ButterflyScroll>> entityType = butterflyScrolls.get(butterflyIndex);
-                    ButterflyScroll butterflyScroll = new ButterflyScroll(entityType.get(), level, blockPos, clickedFace);
+                    RegistryObject<EntityType<ButterflyScroll>> entityType =
+                            butterflyScrolls.get(butterflyIndex);
+                    ButterflyScroll butterflyScroll =
+                            new ButterflyScroll(entityType.get(), level, blockPos, clickedFace);
 
                     if (butterflyScroll.survives()) {
                         if (!level.isClientSide) {
                             butterflyScroll.playPlacementSound();
-                            level.gameEvent(player, GameEvent.ENTITY_PLACE, butterflyScroll.position());
+                            level.gameEvent(
+                                    player, GameEvent.ENTITY_PLACE, butterflyScroll.position());
                             level.addFreshEntity(butterflyScroll);
                         }
 
@@ -180,34 +185,38 @@ public class ButterflyScrollItem extends Item implements ButterflyContainerItem 
 
     /**
      * Determine whether a player can place an item.
+     *
      * @param player The player.
      * @param direction The direction the block is facing.
      * @param itemStack The item to place.
      * @param blockPos The position of the block.
      * @return Whether the item can be placed.
      */
-    protected boolean mayPlace(Player player, Direction direction, ItemStack itemStack, BlockPos blockPos) {
-        return !direction.getAxis().isVertical() && player.mayUseItemAt(blockPos, direction, itemStack);
+    protected boolean mayPlace(
+            Player player, Direction direction, ItemStack itemStack, BlockPos blockPos) {
+        return !direction.getAxis().isVertical()
+                && player.mayUseItemAt(blockPos, direction, itemStack);
     }
 
     /**
      * Open the screen. Kept separate, so it can be excluded from server builds.
+     *
      * @param butterflyIndex The index of the butterfly.
      */
     @OnlyIn(Dist.CLIENT)
     private void openScreen(int butterflyIndex) {
-        Minecraft.getInstance().setScreen(new ButterflyScrollScreen(butterflyIndex));
+        ClientScreens.open(new ButterflyScrollScreen(butterflyIndex));
     }
 
     /**
      * For replacing empty scrolls with paper.
+     *
      * @param player The interacting player.
      * @param hand The hand holding the scrolls.
      * @param stack The scroll item stack.
      */
-    private void replaceWithPaper(@NotNull Player player,
-                                  @NotNull InteractionHand hand,
-                                  ItemStack stack) {
+    private void replaceWithPaper(
+            @NotNull Player player, @NotNull InteractionHand hand, ItemStack stack) {
         player.setItemInHand(hand, new ItemStack(Items.PAPER, stack.getCount()));
         player.addItem(new ItemStack(Items.IRON_NUGGET, stack.getCount()));
     }

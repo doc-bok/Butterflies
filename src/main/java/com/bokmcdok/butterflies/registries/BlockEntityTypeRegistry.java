@@ -7,9 +7,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-/**
- * Registers block entity types.
- */
+/** Registers block entity types. */
 public class BlockEntityTypeRegistry {
 
     // An instance of a deferred registry we use to register items.
@@ -19,16 +17,20 @@ public class BlockEntityTypeRegistry {
     public static final RegistryObject<BlockEntityType<ButterflyFeederEntity>> BUTTERFLY_FEEDER;
 
     static {
-        BLOCK_ENTITY_TYPES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, ButterfliesMod.MOD_ID);
+        BLOCK_ENTITY_TYPES =
+                DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, ButterfliesMod.MOD_ID);
 
         //noinspection DataFlowIssue
-        BUTTERFLY_FEEDER = BLOCK_ENTITY_TYPES.register("butterfly_feeder",
-                () -> BlockEntityType.Builder.of(ButterflyFeederEntity::new,
-                        BlockRegistry.BUTTERFLY_FEEDER.get()).build(null));
+        BUTTERFLY_FEEDER =
+                BLOCK_ENTITY_TYPES.register(
+                        "butterfly_feeder",
+                        () ->
+                                BlockEntityType.Builder.of(
+                                                ButterflyFeederEntity::new,
+                                                BlockRegistry.BUTTERFLY_FEEDER.get())
+                                        .build(null));
     }
 
-    /**
-     * Prevent construction.
-     */
+    /** Prevent construction. */
     private BlockEntityTypeRegistry() {}
 }

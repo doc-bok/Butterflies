@@ -4,6 +4,7 @@ import com.bokmcdok.butterflies.butterfly_data.ButterflyData;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyHabitat;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyRegistry;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyType;
+import java.util.Optional;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -14,16 +15,13 @@ import net.minecraft.world.item.Item;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import java.util.Optional;
-
-/**
- * Class to format Butterfly information for display in a GUI.
- */
+/** Class to format Butterfly information for display in a GUI. */
 @OnlyIn(Dist.CLIENT)
 public final class ButterflyTextFormatter {
 
     /**
      * Returns formatted text containing a Butterfly's information.
+     *
      * @param butterflyIndex The butterfly index.
      * @return Formatted, localized text.
      */
@@ -34,7 +32,8 @@ public final class ButterflyTextFormatter {
         }
 
         //  Butterfly name
-        MutableComponent component = Component.translatable("entity.butterflies." + entry.speciesId());
+        MutableComponent component =
+                Component.translatable("entity.butterflies." + entry.speciesId());
 
         // Special butterflies are shown entirely in dark blue; appended
         // components inherit this style.
@@ -44,30 +43,33 @@ public final class ButterflyTextFormatter {
 
         // Rarity
         component.append("\n\n");
-        component.append(Component.translatable("gui.butterflies.rarity",
-                entry.rarity().getDisplayName()));
+        component.append(
+                Component.translatable("gui.butterflies.rarity", entry.rarity().getDisplayName()));
 
         // Size
         component.append("\n");
-        component.append(Component.translatable("gui.butterflies.size",
-                entry.size().getDisplayName()));
+        component.append(
+                Component.translatable("gui.butterflies.size", entry.size().getDisplayName()));
 
         // Speed
         component.append("\n");
-        component.append(Component.translatable("gui.butterflies.speed",
-                entry.speed().getDisplayName()));
+        component.append(
+                Component.translatable("gui.butterflies.speed", entry.speed().getDisplayName()));
 
         // Lifespan
         component.append("\n");
-        component.append(Component.translatable("gui.butterflies.lifespan",
-                entry.getOverallLifeSpan().getDisplayName()));
+        component.append(
+                Component.translatable(
+                        "gui.butterflies.lifespan", entry.getOverallLifeSpan().getDisplayName()));
 
         // Habitat
         Component habitat = Component.translatable("gui.butterflies.habitat.none");
         if (!entry.habitats().isEmpty()) {
-            habitat = ComponentUtils.formatList(entry.habitats(),
-                    Component.translatable("gui.butterflies.habitat.comma"),
-                    ButterflyHabitat::getDisplayName);
+            habitat =
+                    ComponentUtils.formatList(
+                            entry.habitats(),
+                            Component.translatable("gui.butterflies.habitat.comma"),
+                            ButterflyHabitat::getDisplayName);
         }
 
         component.append("\n");
@@ -92,8 +94,6 @@ public final class ButterflyTextFormatter {
         return component;
     }
 
-    /**
-     * Prevent construction.
-     */
+    /** Prevent construction. */
     private ButterflyTextFormatter() {}
 }

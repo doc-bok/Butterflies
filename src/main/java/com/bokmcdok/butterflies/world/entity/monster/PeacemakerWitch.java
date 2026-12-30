@@ -18,6 +18,7 @@ public class PeacemakerWitch extends Witch implements PeacemakerEntity {
 
     /**
      * Butterflies make their hosts faster, stronger, and tougher
+     *
      * @return Attributes for the entity
      */
     @NotNull
@@ -29,16 +30,17 @@ public class PeacemakerWitch extends Witch implements PeacemakerEntity {
 
     /**
      * Create a peacemaker witch.
+     *
      * @param type The entity type
      * @param level The current level
      */
-    public PeacemakerWitch(EntityType<? extends PeacemakerWitch> type,
-                           Level level) {
+    public PeacemakerWitch(EntityType<? extends PeacemakerWitch> type, Level level) {
         super(type, level);
     }
 
     /**
      * Spawn a peacemaker butterfly after death
+     *
      * @param damageSource The source of the damage that killed the villager
      */
     @Override

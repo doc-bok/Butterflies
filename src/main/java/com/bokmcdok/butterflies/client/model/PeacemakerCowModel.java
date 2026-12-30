@@ -13,12 +13,10 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * The model and animations for a Peacemaker Butterfly.
- */
+/** The model and animations for a Peacemaker Butterfly. */
 @OnlyIn(Dist.CLIENT)
 public class PeacemakerCowModel extends HierarchicalModel<PeacemakerCow> {
-    
+
     // Names for the various model parts.
     private static final String BODY = "body";
     private static final String HEAD = "head";
@@ -31,8 +29,9 @@ public class PeacemakerCowModel extends HierarchicalModel<PeacemakerCow> {
     private static final String BACK_LEFT = "back_left";
     private static final String BACK_RIGHT = "back_right";
 
-    public static final ModelLayerLocation LAYER_LOCATION = new
-            ModelLayerLocation(new ResourceLocation(ButterfliesMod.MOD_ID, "peacemaker_cow"), "main");
+    public static final ModelLayerLocation LAYER_LOCATION =
+            new ModelLayerLocation(
+                    new ResourceLocation(ButterfliesMod.MOD_ID, "peacemaker_cow"), "main");
 
     private final ModelPart body;
     private final ModelPart head;
@@ -46,46 +45,108 @@ public class PeacemakerCowModel extends HierarchicalModel<PeacemakerCow> {
 
     /**
      * Creates the 3D model.
+     *
      * @return A layer definition defining the Peacemaker Butterfly's model.
      */
     public static LayerDefinition createBodyLayer() {
         MeshDefinition meshdefinition = new MeshDefinition();
         PartDefinition partdefinition = meshdefinition.getRoot();
 
-        PartDefinition body = partdefinition.addOrReplaceChild(BODY, CubeListBuilder.create().texOffs(0, 0)
-                .addBox(-20.0F, -34.0F, -24.0F, 40.0F, 34.0F, 48.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 18.0F, 0.0F));
+        PartDefinition body =
+                partdefinition.addOrReplaceChild(
+                        BODY,
+                        CubeListBuilder.create()
+                                .texOffs(0, 0)
+                                .addBox(
+                                        -20.0F,
+                                        -34.0F,
+                                        -24.0F,
+                                        40.0F,
+                                        34.0F,
+                                        48.0F,
+                                        new CubeDeformation(0.0F)),
+                        PartPose.offset(0.0F, 18.0F, 0.0F));
 
-        body.addOrReplaceChild(HEAD, CubeListBuilder.create().texOffs(0, 82)
-                .addBox(-13.0F, -14.0F, 0.0F, 26.0F, 28.0F, 18.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -13.0F, 24.0F));
+        body.addOrReplaceChild(
+                HEAD,
+                CubeListBuilder.create()
+                        .texOffs(0, 82)
+                        .addBox(
+                                -13.0F,
+                                -14.0F,
+                                0.0F,
+                                26.0F,
+                                28.0F,
+                                18.0F,
+                                new CubeDeformation(0.0F)),
+                PartPose.offset(0.0F, -13.0F, 24.0F));
 
-        body.addOrReplaceChild(TAIL, CubeListBuilder.create().texOffs(88, 82)
-                .addBox(-9.0F, -10.0F, -25.0F, 18.0F, 20.0F, 25.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -10.0F, -24.0F));
+        body.addOrReplaceChild(
+                TAIL,
+                CubeListBuilder.create()
+                        .texOffs(88, 82)
+                        .addBox(
+                                -9.0F,
+                                -10.0F,
+                                -25.0F,
+                                18.0F,
+                                20.0F,
+                                25.0F,
+                                new CubeDeformation(0.0F)),
+                PartPose.offset(0.0F, -10.0F, -24.0F));
 
-        PartDefinition legs = body.addOrReplaceChild(LEGS   , CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
+        PartDefinition legs =
+                body.addOrReplaceChild(
+                        LEGS, CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
 
-        legs.addOrReplaceChild(FRONT_LEFT, CubeListBuilder.create().texOffs(0, 128)
-                .addBox(-2.0F, 0.0F, -2.0F, 3.0F, 5.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(-19.0F, 0.0F, 16.0F));
+        legs.addOrReplaceChild(
+                FRONT_LEFT,
+                CubeListBuilder.create()
+                        .texOffs(0, 128)
+                        .addBox(-2.0F, 0.0F, -2.0F, 3.0F, 5.0F, 3.0F, new CubeDeformation(0.0F)),
+                PartPose.offset(-19.0F, 0.0F, 16.0F));
 
-        legs.addOrReplaceChild(FRONT_RIGHT, CubeListBuilder.create().texOffs(0, 128)
-                .addBox(-1.0F, 0.0F, -2.0F, 3.0F, 5.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(19.0F, 0.0F, 16.0F));
+        legs.addOrReplaceChild(
+                FRONT_RIGHT,
+                CubeListBuilder.create()
+                        .texOffs(0, 128)
+                        .addBox(-1.0F, 0.0F, -2.0F, 3.0F, 5.0F, 3.0F, new CubeDeformation(0.0F)),
+                PartPose.offset(19.0F, 0.0F, 16.0F));
 
-        legs.addOrReplaceChild(MIDDLE_LEFT, CubeListBuilder.create().texOffs(0, 128)
-                .addBox(-2.0F, 0.0F, -2.0F, 3.0F, 5.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(-19.0F, 0.0F, 0.0F));
+        legs.addOrReplaceChild(
+                MIDDLE_LEFT,
+                CubeListBuilder.create()
+                        .texOffs(0, 128)
+                        .addBox(-2.0F, 0.0F, -2.0F, 3.0F, 5.0F, 3.0F, new CubeDeformation(0.0F)),
+                PartPose.offset(-19.0F, 0.0F, 0.0F));
 
-        legs.addOrReplaceChild(MIDDLE_RIGHT, CubeListBuilder.create().texOffs(0, 128)
-                .addBox(-1.0F, 0.0F, -2.0F, 3.0F, 5.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(19.0F, 0.0F, 0.0F));
+        legs.addOrReplaceChild(
+                MIDDLE_RIGHT,
+                CubeListBuilder.create()
+                        .texOffs(0, 128)
+                        .addBox(-1.0F, 0.0F, -2.0F, 3.0F, 5.0F, 3.0F, new CubeDeformation(0.0F)),
+                PartPose.offset(19.0F, 0.0F, 0.0F));
 
-        legs.addOrReplaceChild(BACK_LEFT, CubeListBuilder.create().texOffs(0, 128)
-                .addBox(-2.0F, -1.0F, -2.0F, 3.0F, 5.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(-19.0F, 0.0F, -16.0F));
+        legs.addOrReplaceChild(
+                BACK_LEFT,
+                CubeListBuilder.create()
+                        .texOffs(0, 128)
+                        .addBox(-2.0F, -1.0F, -2.0F, 3.0F, 5.0F, 3.0F, new CubeDeformation(0.0F)),
+                PartPose.offset(-19.0F, 0.0F, -16.0F));
 
-        legs.addOrReplaceChild(BACK_RIGHT, CubeListBuilder.create().texOffs(0, 128)
-                .addBox(-1.0F, 0.0F, -2.0F, 3.0F, 5.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(19.0F, 0.0F, -16.0F));
+        legs.addOrReplaceChild(
+                BACK_RIGHT,
+                CubeListBuilder.create()
+                        .texOffs(0, 128)
+                        .addBox(-1.0F, 0.0F, -2.0F, 3.0F, 5.0F, 3.0F, new CubeDeformation(0.0F)),
+                PartPose.offset(19.0F, 0.0F, -16.0F));
 
         return LayerDefinition.create(meshdefinition, 256, 256);
     }
 
     /**
      * Construction
+     *
      * @param root The root of the model.
      */
     public PeacemakerCowModel(ModelPart root) {
@@ -103,6 +164,7 @@ public class PeacemakerCowModel extends HierarchicalModel<PeacemakerCow> {
 
     /**
      * Get the root of the hierarchical model.
+     *
      * @return The root node.
      */
     @Override
@@ -112,6 +174,7 @@ public class PeacemakerCowModel extends HierarchicalModel<PeacemakerCow> {
 
     /**
      * Animate the model.
+     *
      * @param entity The entity.
      * @param limbSwing Unused
      * @param limbSwingAmount Unused
@@ -120,12 +183,13 @@ public class PeacemakerCowModel extends HierarchicalModel<PeacemakerCow> {
      * @param headPitch The current pitch of the head.
      */
     @Override
-    public void setupAnim(@NotNull PeacemakerCow entity,
-                          float limbSwing,
-                          float limbSwingAmount,
-                          float ageInTicks,
-                          float netHeadYaw,
-                          float headPitch) {
+    public void setupAnim(
+            @NotNull PeacemakerCow entity,
+            float limbSwing,
+            float limbSwingAmount,
+            float ageInTicks,
+            float netHeadYaw,
+            float headPitch) {
         // Precalculations
         float sineBasedRotation = (Mth.sin(ageInTicks * 0.1f) * 0.1f);
         float cosineBasedRotation = (Mth.cos(ageInTicks * 0.1f) * 0.1f);

@@ -1,9 +1,8 @@
 package com.bokmcdok.butterflies.butterfly_data;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.util.Objects;
 import java.util.regex.Pattern;
+import org.jetbrains.annotations.NotNull;
 
 public record SpeciesId(String value) {
     private static final Pattern PATTERN = Pattern.compile("[a-z0-9._-]+");

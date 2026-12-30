@@ -1,7 +1,7 @@
 package com.bokmcdok.butterflies.world.item;
 
 import com.bokmcdok.butterflies.client.gui.screens.ButterflyZhuangziScreen;
-import net.minecraft.client.Minecraft;
+import com.bokmcdok.butterflies.client.gui.screens.ClientScreens;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -17,15 +17,14 @@ public class ButterflyZhuangziItem extends Item {
 
     public static final String NAME = "butterfly_zhuangzi";
 
-    /**
-     * Construction
-     */
+    /** Construction */
     public ButterflyZhuangziItem() {
         super(new Properties().stacksTo(1));
     }
 
     /**
      * Open the GUI when the item is used.
+     *
      * @param level The current level.
      * @param player The current player.
      * @param hand The hand holding the item.
@@ -33,9 +32,8 @@ public class ButterflyZhuangziItem extends Item {
      */
     @Override
     @NotNull
-    public InteractionResultHolder<ItemStack> use(Level level,
-                                                  Player player,
-                                                  @NotNull InteractionHand hand) {
+    public InteractionResultHolder<ItemStack> use(
+            Level level, Player player, @NotNull InteractionHand hand) {
         ItemStack itemstack = player.getItemInHand(hand);
 
         if (level.isClientSide()) {
@@ -46,11 +44,9 @@ public class ButterflyZhuangziItem extends Item {
         return InteractionResultHolder.sidedSuccess(itemstack, level.isClientSide());
     }
 
-    /**
-     * Open the screen. Kept separate so it can be excluded from server builds.
-     */
+    /** Open the screen. Kept separate so it can be excluded from server builds. */
     @OnlyIn(Dist.CLIENT)
     private void openScreen() {
-        Minecraft.getInstance().setScreen(new ButterflyZhuangziScreen());
+        ClientScreens.open(new ButterflyZhuangziScreen());
     }
 }

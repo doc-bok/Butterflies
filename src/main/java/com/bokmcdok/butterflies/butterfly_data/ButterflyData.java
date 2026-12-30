@@ -1,15 +1,17 @@
 package com.bokmcdok.butterflies.butterfly_data;
 
 import com.bokmcdok.butterflies.ButterfliesMod;
+import java.util.*;
+import javax.annotation.Nullable;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.BlockState;
 
-import java.util.*;
+/** Helper for converting entity ID to index and vice versa. */
+public final class ButterflyData {
 
-/**
- * Helper for converting entity ID to index and vice versa.
- */
-public final class ButterflyData { 
+    public static final ButterflyData EMPTY_BUTTERFLY_DATA =
+            new ButterflyData(new Builder(401, "unknown"));
+
     private final int butterflyIndex;
     private final SpeciesId speciesId;
     private final ButterflySize size;
@@ -48,6 +50,7 @@ public final class ButterflyData {
 
     /**
      * Construction
+     *
      * @param builder The Butterfly Data Builder
      */
     public ButterflyData(Builder builder) {
@@ -63,54 +66,61 @@ public final class ButterflyData {
         this.type = Objects.requireNonNull(builder.type, "type must not be null");
         this.diurnality = Objects.requireNonNull(builder.diurnality, "diurnality must not be null");
 
-        this.extraLandingBlocks = Set.copyOf(Objects.requireNonNull(
-                builder.extraLandingBlocks,
-                "extraLandingBlocks must not be null"
-        ));
+        this.extraLandingBlocks =
+                Set.copyOf(
+                        Objects.requireNonNull(
+                                builder.extraLandingBlocks, "extraLandingBlocks must not be null"));
 
-        this.plantEffect = Objects.requireNonNull(builder.plantEffect, "plantEffect must not be null");
-        this.eggMultiplier = Objects.requireNonNull(builder.eggMultiplier, "eggMultiplier must not be null");
+        this.plantEffect =
+                Objects.requireNonNull(builder.plantEffect, "plantEffect must not be null");
+        this.eggMultiplier =
+                Objects.requireNonNull(builder.eggMultiplier, "eggMultiplier must not be null");
 
-        validateLifeCycle(builder.eggLifespan,
+        validateLifeCycle(
+                builder.eggLifespan,
                 builder.caterpillarLifespan,
                 builder.chrysalisLifespan,
                 builder.butterflyLifespan);
 
-        Objects.requireNonNull(builder.habitats, "habitats must not be null" );
-        this.habitats = builder.habitats.isEmpty()
-                ? EnumSet.noneOf(ButterflyHabitat.class)
-                : EnumSet.copyOf(builder.habitats);
+        Objects.requireNonNull(builder.habitats, "habitats must not be null");
+        this.habitats =
+                builder.habitats.isEmpty()
+                        ? EnumSet.noneOf(ButterflyHabitat.class)
+                        : EnumSet.copyOf(builder.habitats);
 
         Objects.requireNonNull(builder.traits, "traits must not be null");
-        this.traits = builder.traits.isEmpty()
-                ? EnumSet.noneOf(ButterflyTrait.class)
-                : EnumSet.copyOf(builder.traits);
+        this.traits =
+                builder.traits.isEmpty()
+                        ? EnumSet.noneOf(ButterflyTrait.class)
+                        : EnumSet.copyOf(builder.traits);
 
         this.modelType = builder.modelType;
 
         this.caterpillarSounds = builder.caterpillarSounds;
         this.butterflySounds = builder.butterflySounds;
 
-        this.lifecycle = new LifecycleData(
-                builder.eggLifespan,
-                builder.caterpillarLifespan,
-                builder.chrysalisLifespan,
-                builder.butterflyLifespan
-        );
+        this.lifecycle =
+                new LifecycleData(
+                        builder.eggLifespan,
+                        builder.caterpillarLifespan,
+                        builder.chrysalisLifespan,
+                        builder.butterflyLifespan);
 
         this.overallLifespan = lifecycle.overallLifespan();
 
-        this.variants = new VariantSet(
-                builder.baseVariant,
-                builder.coldVariant,
-                builder.mateVariant,
-                builder.warmVariant,
-                builder.agedVariant
-        );
+        this.variants =
+                new VariantSet(
+                        builder.baseVariant,
+                        builder.coldVariant,
+                        builder.mateVariant,
+                        builder.warmVariant,
+                        builder.agedVariant);
 
-        this.landingRules = new LandingRules(Set.copyOf(
-                Objects.requireNonNull(builder.extraLandingBlocks, "extraLandingBlocks")
-        ));
+        this.landingRules =
+                new LandingRules(
+                        Set.copyOf(
+                                Objects.requireNonNull(
+                                        builder.extraLandingBlocks, "extraLandingBlocks")));
 
         this.butterflyEntity = item(builder.speciesId.value());
         this.butterflyEggEntity = entity("_egg");
@@ -118,20 +128,22 @@ public final class ButterflyData {
         this.chrysalisEntity = entity("_chrysalis");
         this.caterpillarItem = item("caterpillar_" + builder.speciesId.value());
         this.butterflyEggItem = entity("_egg");
-        this.scrollTexture = item("textures/gui/butterfly_scroll/" + builder.speciesId.value() + ".png");
+        this.scrollTexture =
+                item("textures/gui/butterfly_scroll/" + builder.speciesId.value() + ".png");
 
-
-        this.sizeMultiplier = switch (size) {
-            case TINY -> 0.5f;
-            case SMALL -> 0.7f;
-            case LARGE -> 1.28f;
-            case HUGE -> 1.5f;
-            default ->1.0f;
-        };
+        this.sizeMultiplier =
+                switch (size) {
+                    case TINY -> 0.5f;
+                    case SMALL -> 0.7f;
+                    case LARGE -> 1.28f;
+                    case HUGE -> 1.5f;
+                    default -> 1.0f;
+                };
     }
 
     /**
      * Check if a butterfly has a specific trait.
+     *
      * @param trait The trait we are looking for.
      * @return TRUE if the butterfly has the trait, FALSE otherwise.
      */
@@ -141,6 +153,7 @@ public final class ButterflyData {
 
     /**
      * Check if the current block is a valid landing block.
+     *
      * @param blockState The block state to check.
      * @return TRUE if the butterfly can land on the block.
      */
@@ -148,9 +161,9 @@ public final class ButterflyData {
         return landingRules.isValidLandingBlock(blockState);
     }
 
-    //***
+    // ***
     // Accessor Methods
-    //***
+    // ***
 
     public int butterflyIndex() {
         return butterflyIndex;
@@ -280,7 +293,7 @@ public final class ButterflyData {
         return caterpillarEntity;
     }
 
-    public  ResourceLocation getChrysalisEntity() {
+    public ResourceLocation getChrysalisEntity() {
         return chrysalisEntity;
     }
 
@@ -317,9 +330,9 @@ public final class ButterflyData {
         return sizeMultiplier;
     }
 
-    //***
+    // ***
     // Helper methods for ResourceLocations
-    //***
+    // ***
 
     private ResourceLocation item(String path) {
         return new ResourceLocation(ButterfliesMod.MOD_ID, path);
@@ -329,15 +342,13 @@ public final class ButterflyData {
         return new ResourceLocation(ButterfliesMod.MOD_ID, speciesId.withSuffix(suffix));
     }
 
-    //***
+    // ***
     // Validation methods
-    //***
+    // ***
 
     private static int validateIndex(int index) {
         if (index < 0) {
-            throw new IllegalArgumentException(
-                    "butterflyIndex must be >= 0, but was " + index
-            );
+            throw new IllegalArgumentException("butterflyIndex must be >= 0, but was " + index);
         }
 
         return index;
@@ -347,59 +358,51 @@ public final class ButterflyData {
             int eggLifespan,
             int caterpillarLifespan,
             int chrysalisLifespan,
-            int butterflyLifespan
-    ) {
-        if (eggLifespan == IMMORTAL_LIFESPAN
-                && caterpillarLifespan != IMMORTAL_LIFESPAN) {
+            int butterflyLifespan) {
+        if (eggLifespan == IMMORTAL_LIFESPAN && caterpillarLifespan != IMMORTAL_LIFESPAN) {
             throw new IllegalArgumentException(
-                    "An immortal egg phase cannot be followed by a finite caterpillar phase"
-            );
+                    "An immortal egg phase cannot be followed by a finite caterpillar phase");
         }
 
-        if (caterpillarLifespan == IMMORTAL_LIFESPAN
-                && chrysalisLifespan != IMMORTAL_LIFESPAN) {
+        if (caterpillarLifespan == IMMORTAL_LIFESPAN && chrysalisLifespan != IMMORTAL_LIFESPAN) {
             throw new IllegalArgumentException(
-                    "An immortal caterpillar phase cannot be followed by a finite chrysalis phase"
-            );
+                    "An immortal caterpillar phase cannot be followed by a finite chrysalis phase");
         }
 
-        if (chrysalisLifespan == IMMORTAL_LIFESPAN
-                && butterflyLifespan != IMMORTAL_LIFESPAN) {
+        if (chrysalisLifespan == IMMORTAL_LIFESPAN && butterflyLifespan != IMMORTAL_LIFESPAN) {
             throw new IllegalArgumentException(
-                    "An immortal chrysalis phase cannot be followed by a finite butterfly phase"
-            );
+                    "An immortal chrysalis phase cannot be followed by a finite butterfly phase");
         }
     }
 
-    /**
-     * A helper class to build ButterflyData.
-     */
+    /** A helper class to build ButterflyData. */
     public static final class Builder {
 
         private final int butterflyIndex;
-        private SpeciesId speciesId;
-        private ButterflySize size;
-        private ButterflySpeed speed;
-        private ButterflyRarity rarity;
-        private ResourceLocation foodBlock;
-        private ResourceLocation foodItem;
-        private ButterflyType type;
-        private Diurnality diurnality;
-        private PlantEffect plantEffect;
-        private EggMultiplier eggMultiplier;
-        private ButterflyModelType modelType;
 
-        private Set<ButterflyHabitat> habitats;
-        private Set<String> extraLandingBlocks;
-        private Set<ButterflyTrait> traits;
-        private boolean caterpillarSounds;
-        private boolean butterflySounds;
+        private final SpeciesId speciesId;
+        private ButterflySize size = ButterflySize.MEDIUM;
+        private ButterflySpeed speed = ButterflySpeed.MODERATE;
+        private ButterflyRarity rarity = ButterflyRarity.COMMON;
+        @Nullable ResourceLocation foodBlock = new ResourceLocation("poppy");
+        @Nullable ResourceLocation foodItem = new ResourceLocation("poppy");
+        private ButterflyType type = ButterflyType.BUTTERFLY;
+        private Diurnality diurnality = Diurnality.DIURNAL;
+        private PlantEffect plantEffect = PlantEffect.POLLINATE;
+        private EggMultiplier eggMultiplier = EggMultiplier.NORMAL;
+        private ButterflyModelType modelType = ButterflyModelType.BASE;
+
+        private Set<ButterflyHabitat> habitats = Set.of();
+        private Set<String> extraLandingBlocks = Set.of();
+        private Set<ButterflyTrait> traits = Set.of();
+        private boolean caterpillarSounds = false;
+        private boolean butterflySounds = false;
 
         // Lifespan
-        private int eggLifespan;
-        private int caterpillarLifespan;
-        private int chrysalisLifespan;
-        private int butterflyLifespan;
+        private int eggLifespan = ButterflyDataLoader.LIFESPAN[1];
+        private int caterpillarLifespan = ButterflyDataLoader.LIFESPAN[1];
+        private int chrysalisLifespan = ButterflyDataLoader.LIFESPAN[1];
+        private int butterflyLifespan = ButterflyDataLoader.LIFESPAN[1];
 
         // Variants (default to entityId)
         private SpeciesId baseVariant;
@@ -410,15 +413,17 @@ public final class ButterflyData {
 
         /**
          * Construction.
-         * @param butterflyIndex      The index of the butterfly
+         *
+         * @param butterflyIndex The index of the butterfly
          */
-        public Builder(int butterflyIndex) {
+        public Builder(int butterflyIndex, String speciesId) {
             this.butterflyIndex = butterflyIndex;
-        }
-
-        public Builder speciesId(String speciesId) {
             this.speciesId = new SpeciesId(speciesId);
-            return this;
+            this.baseVariant = this.speciesId;
+            this.coldVariant = this.speciesId;
+            this.mateVariant = this.speciesId;
+            this.warmVariant = this.speciesId;
+            this.agedVariant = this.speciesId;
         }
 
         public Builder size(ButterflySize size) {
@@ -543,6 +548,7 @@ public final class ButterflyData {
 
         /**
          * Builds a new ButterflyData.
+         *
          * @return The ButterflyData object.
          */
         public ButterflyData build() {
@@ -551,12 +557,12 @@ public final class ButterflyData {
 
         /**
          * Helper to ensure variant strings are valid.
+         *
          * @param variant The ID of the variant.
          * @param fallback The fallback if the variant ID is invalid.
          * @return A valid variant string.
          */
-        private static String normalizeVariant(String variant,
-                                               String fallback) {
+        private static String normalizeVariant(String variant, String fallback) {
             return variant == null || variant.isBlank() ? fallback : variant;
         }
     }

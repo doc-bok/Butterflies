@@ -1,277 +1,145 @@
 package com.bokmcdok.butterflies.butterfly_data;
 
+import java.util.List;
+import java.util.Map;
+
 /**
- * Generated code - do not modify.
- * Provides data that needs to be accessed before butterfly data files are
- * loaded.
+ * Generated code - do not modify. Provides data that needs to be accessed before butterfly data
+ * files are loaded.
  */
- 
 public class ButterflyInfo {
 
     // A list of all the species in the mod.
-    public static final String[] SPECIES = {
-            "admiral",
-            "bluemoon",
-            "buckeye",
-            "cabbage",
-            "chalkhill",
-            "christmas",
-            "clipper",
-            "clipperblack",
-            "clipperblue",
-            "clipperbrown",
-            "clippercyan",
-            "clippergray",
-            "clippergreen",
-            "clipperlightgray",
-            "clipperlime",
-            "clippermagenta",
-            "clipperorange",
-            "clipperpink",
-            "clipperpurple",
-            "clipperred",
-            "clipperwhite",
-            "clipperyellow",
-            "commander",
-            "common-crow",
-            "common-mime",
-            "common",
-            "commonbirdwing",
-            "commongrassyellow",
-            "emperor",
-            "forester",
-            "glasswing",
-            "green-skirt-baron",
-            "hairstreak",
-            "heath",
-            "longwing",
-            "monarch",
-            "morpho",
-            "peacock-pansy-dry",
-            "peacock",
-            "psyche",
-            "rainbow",
-            "smile",
-            "swallowtail",
-            "bluemoonmale",
-            "commongrassyellow-dry",
-            "peacock-pansy-aged",
-            "peacock-pansy-wet",
-            "atlas",
-            "carpet",
-            "case-bearing-clothes",
-            "cecropia",
-            "clearwing-hummingbird",
-            "clothes",
-            "codling",
-            "diamondback",
-            "domestic_silk",
-            "hummingbird",
-            "indianmeal",
-            "luna",
-            "oak-silk",
-            "orizaba",
-            "peppered",
-            "spongy",
-            "white-lined-sphinx",
-            "spongymale",
-            "effect",
-            "ice",
-            "lava",
-            "light",
-            "obsidian",
-            "peacemaker",
+    private static final String[] SPECIES = {
+        "admiral",
+        "bluemoon",
+        "buckeye",
+        "cabbage",
+        "chalkhill",
+        "christmas",
+        "clipper",
+        "clipperblack",
+        "clipperblue",
+        "clipperbrown",
+        "clippercyan",
+        "clippergray",
+        "clippergreen",
+        "clipperlightgray",
+        "clipperlime",
+        "clippermagenta",
+        "clipperorange",
+        "clipperpink",
+        "clipperpurple",
+        "clipperred",
+        "clipperwhite",
+        "clipperyellow",
+        "commander",
+        "common-crow",
+        "common-mime",
+        "common",
+        "commonbirdwing",
+        "commongrassyellow",
+        "emperor",
+        "forester",
+        "glasswing",
+        "green-skirt-baron",
+        "hairstreak",
+        "heath",
+        "longwing",
+        "monarch",
+        "morpho",
+        "peacock-pansy-dry",
+        "peacock",
+        "psyche",
+        "rainbow",
+        "smile",
+        "swallowtail",
+        "bluemoonmale",
+        "commongrassyellow-dry",
+        "peacock-pansy-aged",
+        "peacock-pansy-wet",
+        "atlas",
+        "carpet",
+        "case-bearing-clothes",
+        "cecropia",
+        "clearwing-hummingbird",
+        "clothes",
+        "codling",
+        "diamondback",
+        "domestic_silk",
+        "hummingbird",
+        "indianmeal",
+        "luna",
+        "oak-silk",
+        "orizaba",
+        "peppered",
+        "spongy",
+        "white-lined-sphinx",
+        "spongymale",
+        "effect",
+        "ice",
+        "lava",
+        "light",
+        "obsidian",
+        "peacemaker",
     };
 
-    // A list of traits each butterfly has.
-    public static final ButterflyTrait[][] TRAITS = {
-        {}, // No traits for admiral
-        {}, // No traits for bluemoon
-        {}, // No traits for buckeye
-        {}, // No traits for cabbage
-        {}, // No traits for chalkhill
-        {
-            ButterflyTrait.CHRISTMASSY,
-        },
-        {}, // No traits for clipper
-        {}, // No traits for clipperblack
-        {}, // No traits for clipperblue
-        {}, // No traits for clipperbrown
-        {}, // No traits for clippercyan
-        {}, // No traits for clippergray
-        {}, // No traits for clippergreen
-        {}, // No traits for clipperlightgray
-        {}, // No traits for clipperlime
-        {}, // No traits for clippermagenta
-        {}, // No traits for clipperorange
-        {}, // No traits for clipperpink
-        {}, // No traits for clipperpurple
-        {}, // No traits for clipperred
-        {}, // No traits for clipperwhite
-        {}, // No traits for clipperyellow
-        {}, // No traits for commander
-        {
-            ButterflyTrait.INEDIBLE,
-            ButterflyTrait.POISONOUS,
-        },
-        {
-            ButterflyTrait.MIMICRY,
-        },
-        {}, // No traits for common
-        {}, // No traits for commonbirdwing
-        {}, // No traits for commongrassyellow
-        {}, // No traits for emperor
-        {
-            ButterflyTrait.CATFRIEND,
-        },
-        {}, // No traits for glasswing
-        {}, // No traits for green-skirt-baron
-        {}, // No traits for hairstreak
-        {
-            ButterflyTrait.MOTHWANDERER,
-        },
-        {}, // No traits for longwing
-        {
-            ButterflyTrait.POISONOUS,
-        },
-        {}, // No traits for morpho
-        {}, // No traits for peacock-pansy-dry
-        {}, // No traits for peacock
-        {
-            ButterflyTrait.ICY,
-        },
-        {}, // No traits for rainbow
-        {
-            ButterflyTrait.FEARLESS,
-        },
-        {}, // No traits for swallowtail
-        {}, // No traits for bluemoonmale
-        {}, // No traits for commongrassyellow-dry
-        {}, // No traits for peacock-pansy-aged
-        {}, // No traits for peacock-pansy-wet
-        {
-            ButterflyTrait.INEDIBLE,
-            ButterflyTrait.SILK,
-        },
-        {
-            ButterflyTrait.SILK,
-        },
-        {}, // No traits for case-bearing-clothes
-        {
-            ButterflyTrait.SILK,
-        },
-        {}, // No traits for clearwing-hummingbird
-        {}, // No traits for clothes
-        {}, // No traits for codling
-        {}, // No traits for diamondback
-        {
-            ButterflyTrait.SILK,
-        },
-        {}, // No traits for hummingbird
-        {}, // No traits for indianmeal
-        {}, // No traits for luna
-        {
-            ButterflyTrait.SILK,
-        },
-        {
-            ButterflyTrait.SILK,
-        },
-        {}, // No traits for peppered
-        {}, // No traits for spongy
-        {}, // No traits for white-lined-sphinx
-        {}, // No traits for spongymale
-        {
-            ButterflyTrait.ICY,
-        },
-        {
-            ButterflyTrait.ICY,
-        },
-        {
-            ButterflyTrait.LAVA,
-        },
-        {}, // No traits for light
-        {
-            ButterflyTrait.TOUGH,
-        },
-        {
-            ButterflyTrait.PEACEMAKER,
-        },
-    };
+    // Traits for each butterfly. Species with no traits are omitted.
+    private static final Map<String, List<ButterflyTrait>> TRAITS = Map.ofEntries(
+            Map.entry("christmas", List.of(ButterflyTrait.CHRISTMASSY)),
+            Map.entry("common-crow", List.of(ButterflyTrait.INEDIBLE, ButterflyTrait.POISONOUS)),
+            Map.entry("common-mime", List.of(ButterflyTrait.MIMICRY)),
+            Map.entry("forester", List.of(ButterflyTrait.CATFRIEND)),
+            Map.entry("heath", List.of(ButterflyTrait.MOTHWANDERER)),
+            Map.entry("monarch", List.of(ButterflyTrait.POISONOUS)),
+            Map.entry("psyche", List.of(ButterflyTrait.ICY)),
+            Map.entry("smile", List.of(ButterflyTrait.FEARLESS)),
+            Map.entry("atlas", List.of(ButterflyTrait.INEDIBLE, ButterflyTrait.SILK)),
+            Map.entry("carpet", List.of(ButterflyTrait.SILK)),
+            Map.entry("cecropia", List.of(ButterflyTrait.SILK)),
+            Map.entry("domestic_silk", List.of(ButterflyTrait.SILK)),
+            Map.entry("oak-silk", List.of(ButterflyTrait.SILK)),
+            Map.entry("orizaba", List.of(ButterflyTrait.SILK)),
+            Map.entry("effect", List.of(ButterflyTrait.ICY)),
+            Map.entry("ice", List.of(ButterflyTrait.ICY)),
+            Map.entry("lava", List.of(ButterflyTrait.LAVA)),
+            Map.entry("obsidian", List.of(ButterflyTrait.TOUGH)),
+            Map.entry("peacemaker", List.of(ButterflyTrait.PEACEMAKER)));
 
+    // Model types that differ from the default (BASE).
+    private static final Map<String, ButterflyModelType> MODEL_TYPES = Map.ofEntries(
+            Map.entry("psyche", ButterflyModelType.DETAILED),
+            Map.entry("atlas", ButterflyModelType.DETAILED),
+            Map.entry("cecropia", ButterflyModelType.DETAILED),
+            Map.entry("clearwing-hummingbird", ButterflyModelType.HUMMINGBIRD),
+            Map.entry("hummingbird", ButterflyModelType.HUMMINGBIRD),
+            Map.entry("white-lined-sphinx", ButterflyModelType.HUMMINGBIRD),
+            Map.entry("effect", ButterflyModelType.GLOW),
+            Map.entry("ice", ButterflyModelType.GLOW),
+            Map.entry("lava", ButterflyModelType.GLOW),
+            Map.entry("light", ButterflyModelType.GLOW));
 
-    // A list of all the species in the mod.
-    public static final ButterflyModelType[] MODEL_TYPES = {
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.DETAILED,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.DETAILED,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.DETAILED,
-            ButterflyModelType.HUMMINGBIRD,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.HUMMINGBIRD,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-            ButterflyModelType.HUMMINGBIRD,
-            ButterflyModelType.BASE,
-            ButterflyModelType.GLOW,
-            ButterflyModelType.GLOW,
-            ButterflyModelType.GLOW,
-            ButterflyModelType.GLOW,
-            ButterflyModelType.BASE,
-            ButterflyModelType.BASE,
-    };
+    public static String getSpecies(int index) {
+        return SPECIES[index];
+    }
 
+    public static List<ButterflyTrait> getTraits(String species) {
+        return TRAITS.getOrDefault(species, List.of());
+    }
+
+    public static List<ButterflyTrait> getTraits(int index) {
+        return getTraits(SPECIES[index]);
+    }
+
+    public static ButterflyModelType getModelType(String species) {
+        return MODEL_TYPES.getOrDefault(species, ButterflyModelType.BASE);
+    }
+
+    public static ButterflyModelType getModelType(int index) {
+        return getModelType(SPECIES[index]);
+    }
+    public static int getNumSpecies() {
+        return SPECIES.length;
+    }
 }
+

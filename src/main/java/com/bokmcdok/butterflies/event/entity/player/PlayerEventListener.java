@@ -13,14 +13,13 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/**
- * Holds event listeners for player actions.
- */
+/** Holds event listeners for player actions. */
 @Mod.EventBusSubscriber(modid = ButterfliesMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class PlayerEventListener {
 
     /**
      * Called when a player interacts with an entity.
+     *
      * @param event The interaction event
      */
     @SubscribeEvent

@@ -1,6 +1,5 @@
 package com.bokmcdok.butterflies.client.renderer.entity;
 
-
 import com.bokmcdok.butterflies.ButterfliesMod;
 import com.bokmcdok.butterflies.client.model.ButterflyGolemModel;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -11,19 +10,18 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * A custom renderer for the butterfly golem.
- */
+/** A custom renderer for the butterfly golem. */
 @OnlyIn(Dist.CLIENT)
 public class ButterflyGolemRenderer extends IronGolemRenderer {
 
     // The golem's texture location.
-    private static final ResourceLocation TEXTURE = new ResourceLocation(
-            ButterfliesMod.MOD_ID,
-            "textures/entity/butterfly_golem/butterfly_golem.png");
+    private static final ResourceLocation TEXTURE =
+            new ResourceLocation(
+                    ButterfliesMod.MOD_ID, "textures/entity/butterfly_golem/butterfly_golem.png");
 
     /**
      * Construction - replace the iron golem model.
+     *
      * @param context The rendering context.
      */
     public ButterflyGolemRenderer(EntityRendererProvider.Context context) {
@@ -33,6 +31,7 @@ public class ButterflyGolemRenderer extends IronGolemRenderer {
 
     /**
      * Override the Iron Golem texture.
+     *
      * @param ironGolem The golem entity.
      * @return The texture location.
      */

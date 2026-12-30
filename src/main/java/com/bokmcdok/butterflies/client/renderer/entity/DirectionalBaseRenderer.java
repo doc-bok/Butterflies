@@ -14,26 +14,30 @@ import org.jetbrains.annotations.NotNull;
 
 /**
  * Base class for rendering directional creatures.
+ *
  * @param <T> The entity class of the creature.
  * @param <M> The model used to render the creature.
  */
 @OnlyIn(Dist.CLIENT)
-public abstract class DirectionalBaseRenderer<T extends DirectionalCreature, M extends EntityModel<T>> extends MobRenderer<T, M> {
+public abstract class DirectionalBaseRenderer<
+                T extends DirectionalCreature, M extends EntityModel<T>>
+        extends MobRenderer<T, M> {
 
     /**
      * Construction
+     *
      * @param context The rendering context.
      * @param model The model to use with this renderer.
      * @param shadowRadius The radius of the shadow for this model.
      */
-    public DirectionalBaseRenderer(EntityRendererProvider.Context context,
-                                   M model,
-                                   float shadowRadius) {
+    public DirectionalBaseRenderer(
+            EntityRendererProvider.Context context, M model, float shadowRadius) {
         super(context, model, shadowRadius);
     }
 
     /**
      * Rotates the creature so it's attached to its block.
+     *
      * @param entity The directional entity.
      * @param yaw The current yaw.
      * @param partialTicks The current partial ticks.
@@ -42,12 +46,13 @@ public abstract class DirectionalBaseRenderer<T extends DirectionalCreature, M e
      * @param overlay The overlay.
      */
     @Override
-    public void render(@NotNull T entity,
-                       float yaw,
-                       float partialTicks,
-                       @NotNull PoseStack poseStack,
-                       @NotNull MultiBufferSource buffers,
-                       int overlay) {
+    public void render(
+            @NotNull T entity,
+            float yaw,
+            float partialTicks,
+            @NotNull PoseStack poseStack,
+            @NotNull MultiBufferSource buffers,
+            int overlay) {
 
         Direction direction = entity.getSurfaceDirection();
         if (direction == Direction.UP) {
@@ -58,7 +63,7 @@ public abstract class DirectionalBaseRenderer<T extends DirectionalCreature, M e
             poseStack.mulPose(Axis.XP.rotationDegrees(-90.f));
         } else if (direction == Direction.WEST) {
             poseStack.mulPose(Axis.ZP.rotationDegrees(-90.f));
-        } else if (direction == Direction.EAST){
+        } else if (direction == Direction.EAST) {
             poseStack.mulPose(Axis.ZP.rotationDegrees(90.f));
         }
 

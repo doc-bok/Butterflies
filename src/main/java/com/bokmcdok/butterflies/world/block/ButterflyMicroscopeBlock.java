@@ -1,7 +1,6 @@
 package com.bokmcdok.butterflies.world.block;
 
 import com.bokmcdok.butterflies.registries.BlockRegistry;
-import com.bokmcdok.butterflies.registries.MenuTypeRegistry;
 import com.bokmcdok.butterflies.world.inventory.ButterflyMicroscopeMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -22,10 +21,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * Butterfly Microscope
- *  By placing a Butterfly Scroll in this block, players can learn more about
- *  the butterfly. It can also be used to create Butterfly Books and append
- *  pages to it.
+ * Butterfly Microscope By placing a Butterfly Scroll in this block, players can learn more about
+ * the butterfly. It can also be used to create Butterfly Books and append pages to it.
  */
 public class ButterflyMicroscopeBlock extends Block {
 
@@ -34,34 +31,34 @@ public class ButterflyMicroscopeBlock extends Block {
             Component.translatable("container.butterfly_microscope");
 
     // The shape of the block.
-    private static final VoxelShape SHAPE = Shapes.or(
-            Block.box( 0.0,  0.0,  0.0, 16.0,  3.0, 16.0),
-            Block.box( 2.0,  3.0,  2.0,  5.0,  9.0,  5.0),
-            Block.box( 8.0,  5.0,  8.0, 10.0, 16.0, 10.0),
-            Block.box( 3.0,  9.0,  3.0,  4.0, 10.0,  4.0),
-            Block.box( 4.0, 10.0,  4.0,  5.0, 11.0,  5.0),
-            Block.box( 5.0, 11.0,  5.0,  6.0, 12.0,  6.0),
-            Block.box( 6.0, 12.0,  6.0,  7.0, 13.0,  7.0),
-            Block.box( 7.0, 13.0,  7.0,  8.0, 14.0,  8.0)
-    );
+    private static final VoxelShape SHAPE =
+            Shapes.or(
+                    Block.box(0.0, 0.0, 0.0, 16.0, 3.0, 16.0),
+                    Block.box(2.0, 3.0, 2.0, 5.0, 9.0, 5.0),
+                    Block.box(8.0, 5.0, 8.0, 10.0, 16.0, 10.0),
+                    Block.box(3.0, 9.0, 3.0, 4.0, 10.0, 4.0),
+                    Block.box(4.0, 10.0, 4.0, 5.0, 11.0, 5.0),
+                    Block.box(5.0, 11.0, 5.0, 6.0, 12.0, 6.0),
+                    Block.box(6.0, 12.0, 6.0, 7.0, 13.0, 7.0),
+                    Block.box(7.0, 13.0, 7.0, 8.0, 14.0, 8.0));
 
-    /**
-     * Construction
-     */
+    /** Construction */
     public ButterflyMicroscopeBlock() {
-        super(BlockBehaviour.Properties.of()
-                .mapColor(MapColor.STONE)
-                .isRedstoneConductor(BlockRegistry::alwaysFalse)
-                .isSuffocating(BlockRegistry::alwaysFalse)
-                .isValidSpawn(BlockRegistry::alwaysFalse)
-                .isViewBlocking(BlockRegistry::alwaysFalse)
-                .noOcclusion()
-                .sound(SoundType.STONE)
-                .strength(1.0F));
+        super(
+                BlockBehaviour.Properties.of()
+                        .mapColor(MapColor.STONE)
+                        .isRedstoneConductor(BlockRegistry::alwaysFalse)
+                        .isSuffocating(BlockRegistry::alwaysFalse)
+                        .isValidSpawn(BlockRegistry::alwaysFalse)
+                        .isViewBlocking(BlockRegistry::alwaysFalse)
+                        .noOcclusion()
+                        .sound(SoundType.STONE)
+                        .strength(1.0F));
     }
 
     /**
      * Get the shape of the block.
+     *
      * @param blockState The block state.
      * @param blockGetter The block getter.
      * @param blockPos The block position.
@@ -71,15 +68,17 @@ public class ButterflyMicroscopeBlock extends Block {
     @NotNull
     @Override
     @SuppressWarnings("deprecation")
-    public VoxelShape getShape(@NotNull BlockState blockState,
-                               @NotNull BlockGetter blockGetter,
-                               @NotNull BlockPos blockPos,
-                               @NotNull CollisionContext collisionContext) {
+    public VoxelShape getShape(
+            @NotNull BlockState blockState,
+            @NotNull BlockGetter blockGetter,
+            @NotNull BlockPos blockPos,
+            @NotNull CollisionContext collisionContext) {
         return SHAPE;
     }
 
     /**
      * Open the menu when the block is interacted with.
+     *
      * @param blockState The block's state.
      * @param level The current level.
      * @param blockPos The block's position.
@@ -91,12 +90,13 @@ public class ButterflyMicroscopeBlock extends Block {
     @NotNull
     @Override
     @SuppressWarnings("deprecation")
-    public InteractionResult use(@NotNull BlockState blockState,
-                                 Level level,
-                                 @NotNull BlockPos blockPos,
-                                 @NotNull Player player,
-                                 @NotNull InteractionHand interactionHand,
-                                 @NotNull BlockHitResult blockHitResult) {
+    public InteractionResult use(
+            @NotNull BlockState blockState,
+            Level level,
+            @NotNull BlockPos blockPos,
+            @NotNull Player player,
+            @NotNull InteractionHand interactionHand,
+            @NotNull BlockHitResult blockHitResult) {
         if (!level.isClientSide) {
             player.openMenu(blockState.getMenuProvider(level, blockPos));
         }
@@ -106,6 +106,7 @@ public class ButterflyMicroscopeBlock extends Block {
 
     /**
      * Provides the menu for this block.
+     *
      * @param blockState The current block state.
      * @param level The current level.
      * @param blockPos The position of the block.
@@ -113,13 +114,14 @@ public class ButterflyMicroscopeBlock extends Block {
      */
     @Override
     @SuppressWarnings("deprecation")
-    public MenuProvider getMenuProvider(@NotNull BlockState blockState,
-                                        @NotNull Level level,
-                                        @NotNull BlockPos blockPos) {
-        return new SimpleMenuProvider((containerId,
-                                       inventory,
-                                       title) ->
-                new ButterflyMicroscopeMenu(containerId, inventory, ContainerLevelAccess.create(level, blockPos)),
+    public MenuProvider getMenuProvider(
+            @NotNull BlockState blockState, @NotNull Level level, @NotNull BlockPos blockPos) {
+        return new SimpleMenuProvider(
+                (containerId, inventory, title) ->
+                        new ButterflyMicroscopeMenu(
+                                containerId,
+                                inventory,
+                                ContainerLevelAccess.create(level, blockPos)),
                 CONTAINER_TITLE);
     }
 }

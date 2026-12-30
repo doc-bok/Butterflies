@@ -19,6 +19,7 @@ public class PeacemakerEvoker extends Evoker implements PeacemakerEntity {
 
     /**
      * Butterflies make their hosts faster, stronger, and tougher
+     *
      * @return Attributes for the entity
      */
     @NotNull
@@ -31,16 +32,17 @@ public class PeacemakerEvoker extends Evoker implements PeacemakerEntity {
 
     /**
      * Create a peacemaker evoker
+     *
      * @param type The entity type
      * @param level The current level
      */
-    public PeacemakerEvoker(EntityType<? extends PeacemakerEvoker> type,
-                            Level level) {
+    public PeacemakerEvoker(EntityType<? extends PeacemakerEvoker> type, Level level) {
         super(type, level);
     }
 
     /**
      * Spawn a peacemaker butterfly after death
+     *
      * @param damageSource The source of the damage that killed the villager
      */
     @Override
@@ -49,9 +51,7 @@ public class PeacemakerEvoker extends Evoker implements PeacemakerEntity {
         PeacemakerButterfly.spawn(this);
     }
 
-    /**
-     * Register Peacemaker-specific goals.
-     */
+    /** Register Peacemaker-specific goals. */
     @Override
     protected void registerGoals() {
         super.registerGoals();

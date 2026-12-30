@@ -10,9 +10,7 @@ import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.ItemLike;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * Represents an offer to buy an item.
- */
+/** Represents an offer to buy an item. */
 public class BuyingItemTrade implements VillagerTrades.ItemListing {
     private final Item wantedItem;
     private final int count;
@@ -22,15 +20,13 @@ public class BuyingItemTrade implements VillagerTrades.ItemListing {
 
     /**
      * Construction.
+     *
      * @param wantedItem The item the trader wants.
      * @param countIn The number of items the trader wants.
      * @param maxUsesIn The maximum number of trades.
      * @param xpValueIn The XP awarded for completing the trade.
      */
-    public BuyingItemTrade(ItemLike wantedItem,
-                           int countIn,
-                           int maxUsesIn,
-                           int xpValueIn) {
+    public BuyingItemTrade(ItemLike wantedItem, int countIn, int maxUsesIn, int xpValueIn) {
         this.wantedItem = wantedItem.asItem();
         this.count = countIn;
         this.maxUses = maxUsesIn;
@@ -39,10 +35,10 @@ public class BuyingItemTrade implements VillagerTrades.ItemListing {
     }
 
     @Override
-    public MerchantOffer getOffer(@NotNull Entity trader,
-                                  @NotNull RandomSource rand) {
+    public MerchantOffer getOffer(@NotNull Entity trader, @NotNull RandomSource rand) {
         ItemStack stack = new ItemStack(this.wantedItem, this.count);
-        return new MerchantOffer(stack,
+        return new MerchantOffer(
+                stack,
                 new ItemStack(Items.EMERALD),
                 this.maxUses,
                 this.xpValue,

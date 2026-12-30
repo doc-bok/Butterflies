@@ -14,26 +14,29 @@ import org.jetbrains.annotations.NotNull;
 
 /**
  * Base class for butterfly renderers. Contains some common methods.
+ *
  * @param <T> The type of entity, which must be a Butterfly type.
  * @param <M> The model used to render the entity.
  */
 @OnlyIn(Dist.CLIENT)
-public abstract class ButterflyBaseRenderer<T extends Butterfly, M extends EntityModel<T>> extends MobRenderer<T, M> {
+public abstract class ButterflyBaseRenderer<T extends Butterfly, M extends EntityModel<T>>
+        extends MobRenderer<T, M> {
 
     /**
      * Construction
+     *
      * @param context The rendering context.
      * @param entityModel The model to use with this renderer.
      * @param shadowRadius The radius of the shadow for this model.
      */
-    public ButterflyBaseRenderer(EntityRendererProvider.Context context,
-                                 M entityModel,
-                                 float shadowRadius) {
+    public ButterflyBaseRenderer(
+            EntityRendererProvider.Context context, M entityModel, float shadowRadius) {
         super(context, entityModel, shadowRadius);
     }
 
     /**
      * Gets the texture to use
+     *
      * @param entity The butterfly entity
      * @return The texture to use for this entity
      */
@@ -44,15 +47,17 @@ public abstract class ButterflyBaseRenderer<T extends Butterfly, M extends Entit
 
     /**
      * Render any debug information for this entity.
+     *
      * @param entity The entity to render the information for.
      * @param poseStack The pose stack.
      * @param multiBufferSource The render buffer (I think...)
      * @param packedLightCoordinates The light coordinates.
      */
-    protected void renderDebugInfo(@NotNull T entity,
-                                   @NotNull PoseStack poseStack,
-                                   @NotNull MultiBufferSource multiBufferSource,
-                                   int packedLightCoordinates) {
+    protected void renderDebugInfo(
+            @NotNull T entity,
+            @NotNull PoseStack poseStack,
+            @NotNull MultiBufferSource multiBufferSource,
+            int packedLightCoordinates) {
         EntityDebugInfoRenderer.renderDebugInfo(
                 entity,
                 poseStack,
@@ -64,11 +69,11 @@ public abstract class ButterflyBaseRenderer<T extends Butterfly, M extends Entit
 
     /**
      * Rotate the butterfly if it is landed.
+     *
      * @param entity The entity to render the information for.
      * @param poseStack The pose stack.
      */
-    protected void rotateIfLanded(@NotNull T entity,
-                                  @NotNull PoseStack poseStack) {
+    protected void rotateIfLanded(@NotNull T entity, @NotNull PoseStack poseStack) {
 
         if (entity.getIsLanded()) {
             switch (entity.getLandedDirection()) {
@@ -77,17 +82,17 @@ public abstract class ButterflyBaseRenderer<T extends Butterfly, M extends Entit
                 case SOUTH -> poseStack.mulPose(Axis.XP.rotationDegrees(-90.f));
                 case EAST -> poseStack.mulPose(Axis.ZP.rotationDegrees(90.f));
                 case WEST -> poseStack.mulPose(Axis.ZP.rotationDegrees(-90.f));
-                default -> {
-                }
+                default -> {}
             }
         }
     }
 
     /**
      * Scale the entity down
+     *
      * @param entity The butterfly entity
-     * @param poses  The current entity pose
-     * @param scale  The scale that should be applied
+     * @param poses The current entity pose
+     * @param scale The scale that should be applied
      */
     @Override
     protected void scale(@NotNull Butterfly entity, PoseStack poses, float scale) {

@@ -1,0 +1,129 @@
+name: Build
+
+# Environment variables for easy editing
+env:
+  JAVA_VERSION: 17
+
+# Run on main and development branches
+on:
+  push:
+    branches: [main, development]
+  pull_request:
+    branches: [main, development]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+
+      # Check out the branch
+      - uses: actions/checkout@v4
+
+      # Check for errors in handwritten JSON
+      - run: python scripts/check_json.py
+
+      # Set up the Java environment
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{env.JAVA_VERSION}}
+
+      # Set up the gradle environment with scanning in place.
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          build-scan-publish: true
+          build-scan-terms-of-use-url: "https://gradle.com/terms-of-service"
+          build-scan-terms-of-use-agree: "yes"
+
+      # Ensure we can modify files
+      - run: chmod +x ./gradlew
+
+      # Build the project
+      - run: ./gradlew build
+
+      # Upload the artifact for testing
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mod-jar-${{ github.event.pull_request.number || github.run_number }}
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
+          if-no-files-found: error
+          retention-days: 7
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spotbugs-report
+          path: build/reports/spotbugs/
+          retention-days: 7
+
+      # Test that data builds
+      - run: ./gradlew runData
+      - run: git diff --exit-code -- src/generated
+      - run: python scripts/check_resources.py
+
+  server-boot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x ./gradlew
+      - name: Dedicated server boot test
+        run: |
+          mkdir -p run
+          echo "eula=true" > run/eula.txt
+          ./gradlew runServer --no-daemon > server.log 2>&1 &
+          PID=$!
+          for i in $(seq 1 90); do
+            if grep -q 'Done (' server.log; then
+              echo "Server booted OK"
+              pkill -f gradle || true
+              exit 0
+            fi
+            if ! kill -0 $PID 2>/dev/null; then break; fi
+            sleep 5
+          done
+          echo "Server failed to boot"
+          tail -n 100 server.log
+          pkill -f gradle || true
+          exit 1
+
+  static-checks:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scan added lines
+        run: |
+          git diff -U0 "origin/${{ github.base_ref }}...HEAD" -- 'src/main/java/*.java' \
+            | grep -E '^\+[^+]' > added.txt || true
+          if grep -nE 'System\.(out|err)\.print|printStackTrace\(' added.txt; then
+            echo "::error::Debug output found in added lines"
+            exit 1
+          fi
+          if grep -nE 'TODO|FIXME' added.txt; then
+            echo "::warning::TODO/FIXME added"
+          fi
+
+      - name: Client imports outside client package
+        run: |
+          BAD=$(grep -rl 'import net\.minecraft\.client' src/main/java | grep -v '/client/' || true)
+          if [ -n "$BAD" ]; then
+            echo "::error::Client imports outside client package:"
+            echo "$BAD"
+            exit 1
+          fi
+
+      - name: Version metadata
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          REQUIRE_BUMP: ${{ github.base_ref == 'main' }}
+        run: python3 scripts/check_version.py

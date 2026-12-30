@@ -7,9 +7,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.entity.BannerPattern;
 
-/**
- * Holds all the tags used by the mod.
- */
+/** Holds all the tags used by the mod. */
 public class TagRegistry {
 
     // The available tags for this mod.
@@ -18,13 +16,19 @@ public class TagRegistry {
     public static final TagKey<Item> FIREPROOF_BUTTERFLY_NETS;
 
     static {
-        BUTTERFLY_BANNER_PATTERN = TagKey.create(Registries.BANNER_PATTERN,
-                new ResourceLocation(ButterfliesMod.MOD_ID, "banner_pattern_butterfly"));
+        BUTTERFLY_BANNER_PATTERN =
+                TagKey.create(
+                        Registries.BANNER_PATTERN,
+                        new ResourceLocation(ButterfliesMod.MOD_ID, "banner_pattern_butterfly"));
 
-        BUTTERFLY_FOOD = TagKey.create(Registries.ITEM,
-                new ResourceLocation(ButterfliesMod.MOD_ID, "butterfly_food"));
+        BUTTERFLY_FOOD =
+                TagKey.create(
+                        Registries.ITEM,
+                        new ResourceLocation(ButterfliesMod.MOD_ID, "butterfly_food"));
 
-        FIREPROOF_BUTTERFLY_NETS = TagKey.create(Registries.ITEM,
+        FIREPROOF_BUTTERFLY_NETS =
+                TagKey.create(
+                        Registries.ITEM,
                         new ResourceLocation(ButterfliesMod.MOD_ID, "fireproof_butterfly_nets"));
     }
 

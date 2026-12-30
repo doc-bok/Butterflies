@@ -16,15 +16,14 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * A model of a caterpillar.
- */
+/** A model of a caterpillar. */
 @OnlyIn(Dist.CLIENT)
 public class CaterpillarModel extends HierarchicalModel<Caterpillar> {
 
     // Holds the layers for the model.
     public static final ModelLayerLocation LAYER_LOCATION =
-            new ModelLayerLocation(new ResourceLocation(ButterfliesMod.MOD_ID, "caterpillar"), "main");
+            new ModelLayerLocation(
+                    new ResourceLocation(ButterfliesMod.MOD_ID, "caterpillar"), "main");
 
     // The root of the model.
     private final ModelPart root;
@@ -34,6 +33,7 @@ public class CaterpillarModel extends HierarchicalModel<Caterpillar> {
 
     /**
      * Construction
+     *
      * @param root The root of the model.
      */
     public CaterpillarModel(ModelPart root) {
@@ -45,26 +45,55 @@ public class CaterpillarModel extends HierarchicalModel<Caterpillar> {
 
     /**
      * Creates a model of a caterpillar.
+     *
      * @return The layer definition of the model.
      */
     public static LayerDefinition createBodyLayer() {
         MeshDefinition meshdefinition = new MeshDefinition();
         PartDefinition partdefinition = meshdefinition.getRoot();
 
-        PartDefinition body = partdefinition.addOrReplaceChild("body", CubeListBuilder.create()
-                .texOffs(0, 9).addBox(-3.0F, -5.0F, -6.0F, 6.0F, 5.0F, 4.0F, new CubeDeformation(0.0F))
-                .texOffs(20, 9).addBox(-5.0F, -7.0F, -2.0F, 10.0F, 7.0F, 0.0F, new CubeDeformation(0.0F)),
-                PartPose.offset(0.0F, 24.0F, 0.0F));
+        PartDefinition body =
+                partdefinition.addOrReplaceChild(
+                        "body",
+                        CubeListBuilder.create()
+                                .texOffs(0, 9)
+                                .addBox(
+                                        -3.0F,
+                                        -5.0F,
+                                        -6.0F,
+                                        6.0F,
+                                        5.0F,
+                                        4.0F,
+                                        new CubeDeformation(0.0F))
+                                .texOffs(20, 9)
+                                .addBox(
+                                        -5.0F,
+                                        -7.0F,
+                                        -2.0F,
+                                        10.0F,
+                                        7.0F,
+                                        0.0F,
+                                        new CubeDeformation(0.0F)),
+                        PartPose.offset(0.0F, 24.0F, 0.0F));
 
-        body.addOrReplaceChild("head", CubeListBuilder.create()
-                .texOffs(18, 23).addBox(-2.0F, -3.0F, -8.0F, 4.0F, 3.0F, 2.0F, new CubeDeformation(0.0F))
-                .texOffs(20, 16).addBox(-5.0F, -7.0F, -6.0F, 10.0F, 7.0F, 0.0F, new CubeDeformation(0.0F)),
+        body.addOrReplaceChild(
+                "head",
+                CubeListBuilder.create()
+                        .texOffs(18, 23)
+                        .addBox(-2.0F, -3.0F, -8.0F, 4.0F, 3.0F, 2.0F, new CubeDeformation(0.0F))
+                        .texOffs(20, 16)
+                        .addBox(-5.0F, -7.0F, -6.0F, 10.0F, 7.0F, 0.0F, new CubeDeformation(0.0F)),
                 PartPose.offset(0.0F, 0.0F, 0.0F));
 
-        body.addOrReplaceChild("thorax", CubeListBuilder.create()
-                .texOffs(0, 0).addBox(-3.0F, -4.0F, -2.0F, 6.0F, 4.0F, 5.0F, new CubeDeformation(0.0F))
-                .texOffs(0, 18).addBox(-5.0F, -7.0F, 3.0F, 10.0F, 7.0F, 0.0F, new CubeDeformation(0.0F))
-                .texOffs(22, 0).addBox(-2.0F, -3.0F, 3.0F, 4.0F, 3.0F, 5.0F, new CubeDeformation(0.0F)),
+        body.addOrReplaceChild(
+                "thorax",
+                CubeListBuilder.create()
+                        .texOffs(0, 0)
+                        .addBox(-3.0F, -4.0F, -2.0F, 6.0F, 4.0F, 5.0F, new CubeDeformation(0.0F))
+                        .texOffs(0, 18)
+                        .addBox(-5.0F, -7.0F, 3.0F, 10.0F, 7.0F, 0.0F, new CubeDeformation(0.0F))
+                        .texOffs(22, 0)
+                        .addBox(-2.0F, -3.0F, 3.0F, 4.0F, 3.0F, 5.0F, new CubeDeformation(0.0F)),
                 PartPose.offset(0.0F, 0.0F, 0.0F));
 
         return LayerDefinition.create(meshdefinition, 64, 64);
@@ -72,6 +101,7 @@ public class CaterpillarModel extends HierarchicalModel<Caterpillar> {
 
     /**
      * Animate the model
+     *
      * @param entity The entity
      * @param limbSwing Unused
      * @param limbSwingAmount Unused
@@ -80,13 +110,14 @@ public class CaterpillarModel extends HierarchicalModel<Caterpillar> {
      * @param headPitch unused
      */
     @Override
-    public void setupAnim(@NotNull Caterpillar entity,
-                          float limbSwing,
-                          float limbSwingAmount,
-                          float ageInTicks,
-                          float netHeadYaw,
-                          float headPitch) {
-        float sin = (float)Math.sin(ageInTicks * 0.2f);
+    public void setupAnim(
+            @NotNull Caterpillar entity,
+            float limbSwing,
+            float limbSwingAmount,
+            float ageInTicks,
+            float netHeadYaw,
+            float headPitch) {
+        float sin = (float) Math.sin(ageInTicks * 0.2f);
 
         float ymod = 0.5f * (sin + 1.f);
 
@@ -99,6 +130,7 @@ public class CaterpillarModel extends HierarchicalModel<Caterpillar> {
 
     /**
      * Get the root of the model.
+     *
      * @return The root ModelPart
      */
     @Override

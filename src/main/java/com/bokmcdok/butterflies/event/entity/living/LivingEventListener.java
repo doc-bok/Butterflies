@@ -9,14 +9,13 @@ import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/**
- * Listens for events involving living entities.
- */
+/** Listens for events involving living entities. */
 @Mod.EventBusSubscriber(modid = ButterfliesMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class LivingEventListener {
 
     /**
      * Fired when a living entity dies.
+     *
      * @param event The event data.
      */
     @SubscribeEvent
@@ -33,7 +32,8 @@ public class LivingEventListener {
                 if (villager.getRandom().nextInt() % 256 == 1) {
 
                     // Create a light butterfly.
-                    ResourceLocation location = new ResourceLocation(ButterfliesMod.MOD_ID, "light");
+                    ResourceLocation location =
+                            new ResourceLocation(ButterfliesMod.MOD_ID, "light");
                     Butterfly.spawnFree(level, location, villager.getOnPos());
                 }
             }

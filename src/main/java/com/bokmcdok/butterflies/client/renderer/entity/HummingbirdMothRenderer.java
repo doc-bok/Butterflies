@@ -9,42 +9,48 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * The renderer for a hummingbird moth.
- */
+/** The renderer for a hummingbird moth. */
 @OnlyIn(Dist.CLIENT)
-public class HummingbirdMothRenderer extends ButterflyBaseRenderer<Butterfly, HummingbirdMothModel> {
+public class HummingbirdMothRenderer
+        extends ButterflyBaseRenderer<Butterfly, HummingbirdMothModel> {
 
     /**
      * Bakes a new model for the renderer
+     *
      * @param context The current rendering context
      */
     public HummingbirdMothRenderer(EntityRendererProvider.Context context) {
-        super(context, new HummingbirdMothModel(context.bakeLayer(HummingbirdMothModel.LAYER_LOCATION)), 0.2F);
+        super(
+                context,
+                new HummingbirdMothModel(context.bakeLayer(HummingbirdMothModel.LAYER_LOCATION)),
+                0.2F);
     }
 
     /**
      * Override to provide debug information.
-     * @param entity            The butterfly entity.
-     * @param p_115456_         Unknown.
-     * @param p_115457_         Unknown.
-     * @param poseStack         The pose stack.
+     *
+     * @param entity The butterfly entity.
+     * @param p_115456_ Unknown.
+     * @param p_115457_ Unknown.
+     * @param poseStack The pose stack.
      * @param multiBufferSource The render buffer (I think...)
      * @param packedLightCoordinates The light coordinates.
      */
     @Override
-    public void render(@NotNull Butterfly entity,
-                       float p_115456_,
-                       float p_115457_,
-                       @NotNull PoseStack poseStack,
-                       @NotNull MultiBufferSource multiBufferSource,
-                       int packedLightCoordinates) {
+    public void render(
+            @NotNull Butterfly entity,
+            float p_115456_,
+            float p_115457_,
+            @NotNull PoseStack poseStack,
+            @NotNull MultiBufferSource multiBufferSource,
+            int packedLightCoordinates) {
 
         poseStack.pushPose();
         poseStack.translate(0.0, -0.1, 0.0);
         rotateIfLanded(entity, poseStack);
 
-        super.render(entity, p_115456_, p_115457_, poseStack, multiBufferSource, packedLightCoordinates);
+        super.render(
+                entity, p_115456_, p_115457_, poseStack, multiBufferSource, packedLightCoordinates);
 
         poseStack.popPose();
 

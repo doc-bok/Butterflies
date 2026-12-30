@@ -1,0 +1,3 @@
+# .github/CODEOWNERS
+*                    @doc-bok
+/.github/            @doc-bok

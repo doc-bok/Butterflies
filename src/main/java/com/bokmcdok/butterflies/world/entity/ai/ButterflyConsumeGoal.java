@@ -3,6 +3,7 @@ package com.bokmcdok.butterflies.world.entity.ai;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyData;
 import com.bokmcdok.butterflies.butterfly_data.ButterflyRegistry;
 import com.bokmcdok.butterflies.world.entity.animal.Butterfly;
+import java.util.Objects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.ai.goal.MoveToBlockGoal;
@@ -16,11 +17,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Objects;
-
-/**
- * Goal that enables butterflies to eat crops.
- */
+/** Goal that enables butterflies to eat crops. */
 public class ButterflyConsumeGoal extends MoveToBlockGoal {
 
     private static final int POST_EAT_LINGER_TICKS = 10;
@@ -29,7 +26,7 @@ public class ButterflyConsumeGoal extends MoveToBlockGoal {
     private final Butterfly butterfly;
 
     // The flower this butterfly prefers.
-    private Block foodSource = null;
+    @Nullable private Block foodSource = null;
 
     // Has consumption been attempted yet?
     private boolean hasTried;
@@ -37,16 +34,15 @@ public class ButterflyConsumeGoal extends MoveToBlockGoal {
 
     /**
      * Construction
-     * @param mob                 The instance of the butterfly.
-     * @param speedModifier       The speed modifier applied when this goal is in progress.
-     * @param searchRange         The range to search for blocks.
+     *
+     * @param mob The instance of the butterfly.
+     * @param speedModifier The speed modifier applied when this goal is in progress.
+     * @param searchRange The range to search for blocks.
      * @param verticalSearchRange The vertical range to search for blocks.
      */
     @SuppressWarnings("deprecation")
-    public ButterflyConsumeGoal(Butterfly mob,
-                                double speedModifier,
-                                int searchRange,
-                                int verticalSearchRange) {
+    public ButterflyConsumeGoal(
+            Butterfly mob, double speedModifier, int searchRange, int verticalSearchRange) {
         super(mob, speedModifier, searchRange, verticalSearchRange);
         butterfly = mob;
 
@@ -58,6 +54,7 @@ public class ButterflyConsumeGoal extends MoveToBlockGoal {
 
     /**
      * Increase the accepted distance.
+     *
      * @return A distance of 2 blocks.
      */
     @Override
@@ -67,6 +64,7 @@ public class ButterflyConsumeGoal extends MoveToBlockGoal {
 
     /**
      * Stop using if time of day changes to inactive.
+     *
      * @return Whether the goal can continue being active.
      */
     @Override
@@ -84,18 +82,15 @@ public class ButterflyConsumeGoal extends MoveToBlockGoal {
 
     /**
      * Butterflies can only pollinate when active.
+     *
      * @return TRUE if the butterfly can pollinate right now.
      */
     @Override
     public boolean canUse() {
-        return foodSource != null
-                && butterfly.getIsActive()
-                && super.canUse();
+        return foodSource != null && butterfly.getIsActive() && super.canUse();
     }
 
-    /**
-     * Start using the goal - ensure the butterfly is not landed.
-     */
+    /** Start using the goal - ensure the butterfly is not landed. */
     @Override
     public void start() {
         hasTried = false;
@@ -103,9 +98,7 @@ public class ButterflyConsumeGoal extends MoveToBlockGoal {
         super.start();
     }
 
-    /**
-     * Update the butterfly after it has landed.
-     */
+    /** Update the butterfly after it has landed. */
     @Override
     public void tick() {
         super.tick();
@@ -132,27 +125,32 @@ public class ButterflyConsumeGoal extends MoveToBlockGoal {
 
     /**
      * Used for debug information.
+     *
      * @return The name of the goal.
      */
     @NotNull
     @Override
     public String toString() {
-        return "Eat Crop / Food Source = [" + Objects.toString(foodSource.toString(), "<none>") +
-                "] / Target = [" + getMoveToTarget() +
-                "] / Reached Target = [" + isReachedTarget() +
-                "] / Has Eaten = [" + hasTried +
-                "]";
+        return "Eat Crop / Food Source = ["
+                + Objects.toString(Objects.requireNonNull(foodSource).toString(), "<none>")
+                + "] / Target = ["
+                + getMoveToTarget()
+                + "] / Reached Target = ["
+                + isReachedTarget()
+                + "] / Has Eaten = ["
+                + hasTried
+                + "]";
     }
 
     /**
      * Tells the base goal which blocks are valid targets.
+     *
      * @param levelReader Gives access to the level.
-     * @param blockPos    The block position to check.
+     * @param blockPos The block position to check.
      * @return TRUE if the block is a valid target.
      */
     @Override
-    protected boolean isValidTarget(@NotNull LevelReader levelReader,
-                                    @NotNull BlockPos blockPos) {
+    protected boolean isValidTarget(@NotNull LevelReader levelReader, @NotNull BlockPos blockPos) {
         if (foodSource == null) {
             return false;
         }
@@ -166,13 +164,12 @@ public class ButterflyConsumeGoal extends MoveToBlockGoal {
     }
 
     /**
-     * Attempt to eat the target. If it has any kind of age property, its age
-     * will be reduced by 1.
-     * @param level    The current level.
-     * @param state    The Block State of the target Block.
+     * Attempt to eat the target. If it has any kind of age property, its age will be reduced by 1.
+     *
+     * @param level The current level.
+     * @param state The Block State of the target Block.
      */
-    private boolean tryEatTarget(Level level,
-                                 BlockState state) {
+    private boolean tryEatTarget(Level level, BlockState state) {
         IntegerProperty ageProperty = getEdibleAgeProperty(state);
         if (ageProperty == null) {
             return false;
@@ -190,6 +187,7 @@ public class ButterflyConsumeGoal extends MoveToBlockGoal {
 
     /**
      * Gets the age property for a block if it exists.
+     *
      * @param state The current block state.
      * @return The Age Property if it exists, otherwise null.
      */

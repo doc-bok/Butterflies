@@ -1,6 +1,9 @@
 ## Changelog
 
-### 7.13.4 (2026/12/06)
+### 7.13.5 (2026/12/29)
+ - Implemented a robust test pipeline for the mod.
+
+### 7.13.4 (2026/12/26)
  - Flower Buds won't be destroyed if a block is placed next to them.
  - Flower Buds can now grow on any dirt-like block.
 

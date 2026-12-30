@@ -4,6 +4,7 @@ import com.bokmcdok.butterflies.ButterfliesMod;
 import com.bokmcdok.butterflies.registries.ItemRegistry;
 import com.bokmcdok.butterflies.world.entity.PeacemakerEntity;
 import com.bokmcdok.butterflies.world.entity.monster.*;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -30,11 +31,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
-
-/**
- * A Peacemaker Cow entity.
- */
+/** A Peacemaker Cow entity. */
 public class PeacemakerCow extends PathfinderMob implements PeacemakerEntity {
 
     // Constants for Peacemaker Cow attributes.
@@ -53,6 +50,7 @@ public class PeacemakerCow extends PathfinderMob implements PeacemakerEntity {
 
     /**
      * Generates attributes for the Peacemaker Cow.
+     *
      * @return A builder containing the mob's attributes.
      */
     public static AttributeSupplier.Builder createAttributes() {
@@ -64,11 +62,11 @@ public class PeacemakerCow extends PathfinderMob implements PeacemakerEntity {
 
     /**
      * Construction
+     *
      * @param entityType The type of this entity.
      * @param level The current level.
      */
-    public PeacemakerCow(EntityType<? extends PathfinderMob> entityType,
-                         Level level) {
+    public PeacemakerCow(EntityType<? extends PathfinderMob> entityType, Level level) {
         super(entityType, level);
 
         nextSpawnAttempt = 0;
@@ -76,14 +74,14 @@ public class PeacemakerCow extends PathfinderMob implements PeacemakerEntity {
 
     /**
      * Allow players to "milk" Peacemaker Honey from the Cow.
+     *
      * @param player The player interacting with the Cow.
      * @param interactionHand The hand being used for the interaction.
      * @return The result of the interaction.
      */
     @NotNull
     @Override
-    public InteractionResult mobInteract(Player player,
-                                         @NotNull InteractionHand interactionHand) {
+    public InteractionResult mobInteract(Player player, @NotNull InteractionHand interactionHand) {
         ItemStack itemInHand = player.getItemInHand(interactionHand);
         if (!itemInHand.is(Items.GLASS_BOTTLE)) {
             return super.mobInteract(player, interactionHand);
@@ -109,9 +107,7 @@ public class PeacemakerCow extends PathfinderMob implements PeacemakerEntity {
         return InteractionResult.CONSUME;
     }
 
-    /**
-     * Spawn Peacemaker Butterflies
-     */
+    /** Spawn Peacemaker Butterflies */
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
@@ -120,18 +116,21 @@ public class PeacemakerCow extends PathfinderMob implements PeacemakerEntity {
             nextSpawnAttempt = random.nextInt(6000) + 3000;
 
             // Check we don't have too many nearby Butterflies already.
-            List<PeacemakerButterfly> numButterflies = level().getNearbyEntities(
-                    PeacemakerButterfly.class,
-                    TargetingConditions.forNonCombat(),
-                    this,
-                    getBoundingBox().inflate(20));
+            List<PeacemakerButterfly> numButterflies =
+                    level().getNearbyEntities(
+                                    PeacemakerButterfly.class,
+                                    TargetingConditions.forNonCombat(),
+                                    this,
+                                    getBoundingBox().inflate(20));
 
             if (numButterflies.size() < 20) {
                 final int SPAWN_RADIUS = 20;
-                BlockPos position = this.blockPosition().offset(
-                        random.nextInt((SPAWN_RADIUS * 2) + 1) - SPAWN_RADIUS,
-                        random.nextInt((SPAWN_RADIUS * 2) + 1) - SPAWN_RADIUS,
-                        random.nextInt((SPAWN_RADIUS * 2) + 1) - SPAWN_RADIUS);
+                BlockPos position =
+                        this.blockPosition()
+                                .offset(
+                                        random.nextInt((SPAWN_RADIUS * 2) + 1) - SPAWN_RADIUS,
+                                        random.nextInt((SPAWN_RADIUS * 2) + 1) - SPAWN_RADIUS,
+                                        random.nextInt((SPAWN_RADIUS * 2) + 1) - SPAWN_RADIUS);
 
                 if (level().getBlockState(position).isAir()) {
                     PeacemakerButterfly.spawn((ServerLevel) level(), position);
@@ -142,16 +141,17 @@ public class PeacemakerCow extends PathfinderMob implements PeacemakerEntity {
 
     /**
      * Get the ambient sound for the creature.
+     *
      * @return The resource location of the sound.
      */
     @Override
     protected @Nullable SoundEvent getAmbientSound() {
         return SoundEvent.createVariableRangeEvent(PEACEMAKER_COW_AMBIENT_SOUND);
-
     }
 
     /**
      * Ensure the Peacemaker Cow doesn't scream too often.
+     *
      * @return Around 150 seconds.
      */
     @Override
@@ -161,6 +161,7 @@ public class PeacemakerCow extends PathfinderMob implements PeacemakerEntity {
 
     /**
      * Get the hurt sound for the creature.
+     *
      * @return The resource location of the sound.
      */
     @Override
@@ -168,9 +169,7 @@ public class PeacemakerCow extends PathfinderMob implements PeacemakerEntity {
         return SoundEvent.createVariableRangeEvent(PEACEMAKER_COW_HURT_SOUND);
     }
 
-    /**
-     * Add some simple goals so the Cow seems more alive.
-     */
+    /** Add some simple goals so the Cow seems more alive. */
     @Override
     protected void registerGoals() {
 
@@ -179,7 +178,7 @@ public class PeacemakerCow extends PathfinderMob implements PeacemakerEntity {
         this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
 
         //  Targets
-        this.targetSelector.addGoal(1, (new HurtByTargetGoal(this))
-                .setAlertOthers(PeacemakerEntity.class));
+        this.targetSelector.addGoal(
+                1, (new HurtByTargetGoal(this)).setAlertOthers(PeacemakerEntity.class));
     }
 }

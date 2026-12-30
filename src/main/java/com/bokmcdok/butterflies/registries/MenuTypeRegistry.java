@@ -9,9 +9,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-/**
- * Register for the menu types.
- */
+/** Register for the menu types. */
 public class MenuTypeRegistry {
 
     // An instance of a deferred registry we use to register menus.
@@ -23,14 +21,18 @@ public class MenuTypeRegistry {
 
     static {
         MENU_TYPES = DeferredRegister.create(ForgeRegistries.MENU_TYPES, ButterfliesMod.MOD_ID);
-        BUTTERFLY_FEEDER_MENU = MENU_TYPES.register("butterfly_feeder",
-                () -> new MenuType<>(ButterflyFeederMenu::new, FeatureFlags.DEFAULT_FLAGS));
-        BUTTERFLY_MICROSCOPE_MENU = MENU_TYPES.register("butterfly_microscope",
-                () -> new MenuType<>(ButterflyMicroscopeMenu::new, FeatureFlags.DEFAULT_FLAGS));
+        BUTTERFLY_FEEDER_MENU =
+                MENU_TYPES.register(
+                        "butterfly_feeder",
+                        () -> new MenuType<>(ButterflyFeederMenu::new, FeatureFlags.DEFAULT_FLAGS));
+        BUTTERFLY_MICROSCOPE_MENU =
+                MENU_TYPES.register(
+                        "butterfly_microscope",
+                        () ->
+                                new MenuType<>(
+                                        ButterflyMicroscopeMenu::new, FeatureFlags.DEFAULT_FLAGS));
     }
 
-    /**
-     * Prevent construction.
-     */
+    /** Prevent construction. */
     private MenuTypeRegistry() {}
 }

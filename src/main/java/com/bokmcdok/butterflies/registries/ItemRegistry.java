@@ -14,6 +14,7 @@ import com.bokmcdok.butterflies.world.item.ButterflyNetItem;
 import com.bokmcdok.butterflies.world.item.ButterflyScrollItem;
 import com.bokmcdok.butterflies.world.item.ButterflyZhuangziItem;
 import com.bokmcdok.butterflies.world.item.CaterpillarItem;
+import java.util.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.Block;
@@ -21,11 +22,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-import java.util.*;
-
-/**
- * This class registers items with Forge's Item Registry
- */
+/** This class registers items with Forge's Item Registry */
 public class ItemRegistry {
 
     // An instance of a deferred registry we use to register items.
@@ -81,10 +78,11 @@ public class ItemRegistry {
 
     /**
      * Registers all items that are based on the species of butterflies.
+     *
      * @return A record of all registered species-based items.
      */
     private static SpeciesRegistrations registerSpeciesItems() {
-        int speciesCount = ButterflyInfo.SPECIES.length;
+        int speciesCount = ButterflyInfo.getNumSpecies();
         List<RegistryObject<Item>> butterflyNets = new ArrayList<>(speciesCount);
         List<RegistryObject<Item>> fireproofButterflyNets = new ArrayList<>(speciesCount);
         List<RegistryObject<Item>> butterflyEggs = new ArrayList<>(speciesCount);
@@ -94,16 +92,19 @@ public class ItemRegistry {
         List<RegistryObject<Item>> butterflyScrolls = new ArrayList<>(speciesCount);
 
         int peacemakerButterflyIndex = -1;
-        for (int i = 0; i < ButterflyInfo.SPECIES.length; ++i) {
+        for (int i = 0; i < ButterflyInfo.getNumSpecies(); ++i) {
             int butterflyIndex = i;
             String registryId = ButterflyNetItem.getRegistryId(butterflyIndex);
-            RegistryObject<Item> butterflyNet = ITEMS.register(registryId, () -> new ButterflyNetItem(butterflyIndex));
+            RegistryObject<Item> butterflyNet =
+                    ITEMS.register(registryId, () -> new ButterflyNetItem(butterflyIndex));
             butterflyNets.add(butterflyNet);
 
-            RegistryObject<Item> fireproofButterflyNet = ITEMS.register("fireproof_" + registryId, () -> new ButterflyNetItem(butterflyIndex));
+            RegistryObject<Item> fireproofButterflyNet =
+                    ITEMS.register(
+                            "fireproof_" + registryId, () -> new ButterflyNetItem(butterflyIndex));
             fireproofButterflyNets.add(fireproofButterflyNet);
 
-            if (Arrays.asList(ButterflyInfo.TRAITS[i]).contains(ButterflyTrait.PEACEMAKER)) {
+            if (ButterflyInfo.getTraits(i).contains(ButterflyTrait.PEACEMAKER)) {
                 peacemakerButterflyIndex = butterflyIndex;
             }
 
@@ -124,7 +125,7 @@ public class ItemRegistry {
                 butterflyScrolls,
                 peacemakerButterflyIndex);
     }
-    
+
     static {
         ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, ButterfliesMod.MOD_ID);
 
@@ -140,22 +141,37 @@ public class ItemRegistry {
         BUTTERFLY_SCROLLS = Collections.unmodifiableList(species.butterflyScrolls());
 
         // Nets
-        EMPTY_BUTTERFLY_NET = ITEMS.register(ButterflyNetItem.EMPTY_NAME, () -> new ButterflyNetItem(-1));
-        FIREPROOF_BUTTERFLY_NET = ITEMS.register("fireproof_" + ButterflyNetItem.EMPTY_NAME, () -> new ButterflyNetItem(-1));
+        EMPTY_BUTTERFLY_NET =
+                ITEMS.register(ButterflyNetItem.EMPTY_NAME, () -> new ButterflyNetItem(-1));
+        FIREPROOF_BUTTERFLY_NET =
+                ITEMS.register(
+                        "fireproof_" + ButterflyNetItem.EMPTY_NAME, () -> new ButterflyNetItem(-1));
         PEACEMAKER_BUTTERFLY_NET = BUTTERFLY_NETS.get(species.peacemakerIndex());
-        FIREPROOF_PEACEMAKER_BUTTERFLY_NET = FIREPROOF_BUTTERFLY_NETS.get(species.peacemakerIndex());
-        BURNT_BUTTERFLY_NET = ITEMS.register("butterfly_net_burnt", () -> new Item(new Item.Properties()));
+        FIREPROOF_PEACEMAKER_BUTTERFLY_NET =
+                FIREPROOF_BUTTERFLY_NETS.get(species.peacemakerIndex());
+        BURNT_BUTTERFLY_NET =
+                ITEMS.register("butterfly_net_burnt", () -> new Item(new Item.Properties()));
 
         // Books
         BUTTERFLY_BOOK = ITEMS.register(ButterflyBookItem.NAME, ButterflyBookItem::new);
         ZHUANGZI_BOOK = ITEMS.register(ButterflyZhuangziItem.NAME, ButterflyZhuangziItem::new);
 
         // Blocks
-        BUTTERFLY_FEEDER = ITEMS.register("butterfly_feeder",
-                () -> new BlockItem(BlockRegistry.BUTTERFLY_FEEDER.get(), new Item.Properties()));
+        BUTTERFLY_FEEDER =
+                ITEMS.register(
+                        "butterfly_feeder",
+                        () ->
+                                new BlockItem(
+                                        BlockRegistry.BUTTERFLY_FEEDER.get(),
+                                        new Item.Properties()));
 
-        BUTTERFLY_MICROSCOPE = ITEMS.register("butterfly_microscope",
-                () -> new BlockItem(BlockRegistry.BUTTERFLY_MICROSCOPE.get(), new Item.Properties()));
+        BUTTERFLY_MICROSCOPE =
+                ITEMS.register(
+                        "butterfly_microscope",
+                        () ->
+                                new BlockItem(
+                                        BlockRegistry.BUTTERFLY_MICROSCOPE.get(),
+                                        new Item.Properties()));
 
         // Infested Apple
         INFESTED_APPLE = ITEMS.register("infested_apple", () -> new Item(new Item.Properties()));
@@ -164,34 +180,45 @@ public class ItemRegistry {
         SILK = ITEMS.register("silk", () -> new Item(new Item.Properties()));
 
         // Origami
-        List<RegistryObject<Item>> origami = new ArrayList<>(BlockRegistry.BUTTERFLY_ORIGAMI.size());
+        List<RegistryObject<Item>> origami =
+                new ArrayList<>(BlockRegistry.BUTTERFLY_ORIGAMI.size());
         for (RegistryObject<Block> block : BlockRegistry.BUTTERFLY_ORIGAMI) {
             ResourceLocation id = block.getId();
             if (id != null) {
-                origami.add(ITEMS.register(
-                        id.getPath(),
-                        () -> new BlockItem(block.get(), new Item.Properties())));
+                origami.add(
+                        ITEMS.register(
+                                id.getPath(),
+                                () -> new BlockItem(block.get(), new Item.Properties())));
             }
         }
 
         BUTTERFLY_ORIGAMI = Collections.unmodifiableList(origami);
 
         // Sherd
-        BUTTERFLY_POTTERY_SHERD = ITEMS.register("butterfly_pottery_sherd",
-                () -> new Item(new Item.Properties()));
+        BUTTERFLY_POTTERY_SHERD =
+                ITEMS.register("butterfly_pottery_sherd", () -> new Item(new Item.Properties()));
 
         // Banner Pattern
-        BUTTERFLY_BANNER_PATTERN = ITEMS.register("banner_pattern_butterfly", () -> new BannerPatternItem(
-                TagRegistry.BUTTERFLY_BANNER_PATTERN,
-                (new Item.Properties()).stacksTo(1).rarity(Rarity.UNCOMMON)));
+        BUTTERFLY_BANNER_PATTERN =
+                ITEMS.register(
+                        "banner_pattern_butterfly",
+                        () ->
+                                new BannerPatternItem(
+                                        TagRegistry.BUTTERFLY_BANNER_PATTERN,
+                                        (new Item.Properties())
+                                                .stacksTo(1)
+                                                .rarity(Rarity.UNCOMMON)));
 
         // Peacemaker Honey
-        PEACEMAKER_HONEY_BOTTLE = ITEMS.register("peacemaker_honey_bottle",
-                () -> new Item(new Item.Properties().stacksTo(1)));
+        PEACEMAKER_HONEY_BOTTLE =
+                ITEMS.register(
+                        "peacemaker_honey_bottle",
+                        () -> new Item(new Item.Properties().stacksTo(1)));
     }
 
     /**
      * Helper method to get the correct butterfly net item.
+     *
      * @param butterflyIndex The butterfly index.
      * @return The registry entry for the related item.
      */
@@ -210,6 +237,7 @@ public class ItemRegistry {
 
     /**
      * Helper method to get the correct FIREPROOF butterfly net item.
+     *
      * @param butterflyIndex The butterfly index.
      * @return The registry entry for the related item.
      */
@@ -223,34 +251,42 @@ public class ItemRegistry {
 
     // Register Methods
 
-
     private static RegistryObject<Item> registerBottledButterfly(int butterflyIndex) {
-        return ITEMS.register(BottledButterflyItem.getRegistryId(butterflyIndex),
-                () -> new BottledButterflyItem(BlockRegistry.BOTTLED_BUTTERFLY_BLOCKS.get(butterflyIndex), butterflyIndex));
+        return ITEMS.register(
+                BottledButterflyItem.getRegistryId(butterflyIndex),
+                () ->
+                        new BottledButterflyItem(
+                                BlockRegistry.BOTTLED_BUTTERFLY_BLOCKS.get(butterflyIndex),
+                                butterflyIndex));
     }
 
     private static RegistryObject<Item> registerBottledCaterpillar(int butterflyIndex) {
-        return ITEMS.register(BottledCaterpillarItem.getRegistryId(butterflyIndex),
-                () -> new BottledCaterpillarItem(BlockRegistry.BOTTLED_CATERPILLAR_BLOCKS.get(butterflyIndex), butterflyIndex));
+        return ITEMS.register(
+                BottledCaterpillarItem.getRegistryId(butterflyIndex),
+                () ->
+                        new BottledCaterpillarItem(
+                                BlockRegistry.BOTTLED_CATERPILLAR_BLOCKS.get(butterflyIndex),
+                                butterflyIndex));
     }
 
     private static RegistryObject<Item> registerButterflyEgg(int butterflyIndex) {
-        return ITEMS.register(ButterflyEggItem.getRegistryId(butterflyIndex),
+        return ITEMS.register(
+                ButterflyEggItem.getRegistryId(butterflyIndex),
                 () -> new ButterflyEggItem(butterflyIndex, new Item.Properties()));
     }
 
     private static RegistryObject<Item> registerButterflyScroll(int butterflyIndex) {
-        return ITEMS.register(ButterflyScrollItem.getRegistryId(butterflyIndex),
+        return ITEMS.register(
+                ButterflyScrollItem.getRegistryId(butterflyIndex),
                 () -> new ButterflyScrollItem(butterflyIndex));
     }
 
     private static RegistryObject<Item> registerCaterpillar(int butterflyIndex) {
-        return ITEMS.register(CaterpillarItem.getRegistryId(butterflyIndex),
+        return ITEMS.register(
+                CaterpillarItem.getRegistryId(butterflyIndex),
                 () -> new CaterpillarItem(Caterpillar.getRegistryId(butterflyIndex)));
     }
 
-    /**
-     * Prevent construction.
-     */
+    /** Prevent construction. */
     private ItemRegistry() {}
 }

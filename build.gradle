@@ -3,6 +3,9 @@ plugins {
     id 'idea'
     id 'maven-publish'
     id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+    id 'com.diffplug.spotless' version '8.12.0'
+    id 'com.github.spotbugs' version '6.4.0'
+    id 'net.ltgt.errorprone' version '5.2.0'
 }
 
 version = mod_version
@@ -144,6 +147,10 @@ dependencies {
     // For more info:
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
+
+    // Dependencies for nullaway
+    errorprone "com.uber.nullaway:nullaway:0.14.4"
+    errorprone "com.google.errorprone:error_prone_core:2.42.0"
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
@@ -204,4 +211,44 @@ publishing {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+}
+
+// Static analysis with spotless
+spotless {
+    java {
+        target 'src/main/java/**/*.java'
+        targetExclude 'src/generated/**', '**/butterfly_data/ButterflyInfo.java'
+        googleJavaFormat().aosp()
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
+}
+
+// Static analysis with SpotBugs
+import com.github.spotbugs.snom.Confidence
+import com.github.spotbugs.snom.Effort
+
+spotbugs {
+    ignoreFailures = false   // report only, while you tune
+    effort = Effort.valueOf('DEFAULT')
+    reportLevel = Confidence.valueOf('HIGH')
+    excludeFilter = file('config/spotbugs-exclude.xml')
+}
+
+spotbugsMain {
+    reports {
+        html {
+            required = true
+            outputLocation = file("$buildDir/reports/spotbugs/main/spotbugs.html")
+        }
+    }
+}
+
+// Nullaway
+tasks.withType(JavaCompile).configureEach {
+    options.errorprone {
+        disableAllChecks = true
+        error("NullAway")
+        option("NullAway:AnnotatedPackages", "com.bokmcdok.butterflies")
+    }
 }

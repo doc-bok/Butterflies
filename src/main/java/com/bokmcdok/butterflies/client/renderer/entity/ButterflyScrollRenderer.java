@@ -14,19 +14,16 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * Renders a butterfly scroll hanging off a surface.
- */
+/** Renders a butterfly scroll hanging off a surface. */
 @OnlyIn(Dist.CLIENT)
 public class ButterflyScrollRenderer extends EntityRenderer<ButterflyScroll> {
 
-    /**
-     * The scroll model for rendering the scroll.
-     */
+    /** The scroll model for rendering the scroll. */
     private final ButterflyScrollModel model;
 
     /**
      * Construction
+     *
      * @param context The rendering context.
      */
     public ButterflyScrollRenderer(EntityRendererProvider.Context context) {
@@ -36,14 +33,16 @@ public class ButterflyScrollRenderer extends EntityRenderer<ButterflyScroll> {
 
     /**
      * Reduce the size of the texture image.
+     *
      * @return Around 12%.
      */
     public float getScale() {
-        return 0.088f;//0.123f;
+        return 0.088f; // 0.123f;
     }
 
     /**
      * Get the texture to use.
+     *
      * @param scroll The current scroll.
      * @return The texture to render with.
      */
@@ -55,6 +54,7 @@ public class ButterflyScrollRenderer extends EntityRenderer<ButterflyScroll> {
 
     /**
      * Render the scroll entity.
+     *
      * @param scroll The scroll entity to render.
      * @param yaw The current yaw.
      * @param partialTicks The current partial ticks.
@@ -63,13 +63,13 @@ public class ButterflyScrollRenderer extends EntityRenderer<ButterflyScroll> {
      * @param overlay The overlay.
      */
     @Override
-    public void render(@NotNull ButterflyScroll scroll,
-                       float yaw,
-                       float partialTicks,
-                       @NotNull PoseStack poseStack,
-                       @NotNull MultiBufferSource buffers,
-                       int overlay)
-    {
+    public void render(
+            @NotNull ButterflyScroll scroll,
+            float yaw,
+            float partialTicks,
+            @NotNull PoseStack poseStack,
+            @NotNull MultiBufferSource buffers,
+            int overlay) {
         poseStack.pushPose();
         poseStack.mulPose(Axis.YP.rotationDegrees(scroll.getDirection().get2DDataValue() * -90));
         poseStack.translate(0.31D, -0.31D, -0.075D);

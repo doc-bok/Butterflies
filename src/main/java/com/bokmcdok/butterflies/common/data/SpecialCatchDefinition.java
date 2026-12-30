@@ -7,18 +7,21 @@ import net.minecraftforge.registries.RegistryObject;
 
 /**
  * Holds information on special catch advancements.
+ *
  * @param species The species to catch.
  * @param localization The localization string that describes the advancement.
  * @param xpReward The XP reward for completing the advancement.
  */
-public record SpecialCatchDefinition(String species,
-                                     String localization,
-                                     int xpReward,
-                                     boolean usesBurntNet,
-                                     boolean usesFlameproofNet) {
+public record SpecialCatchDefinition(
+        String species,
+        String localization,
+        int xpReward,
+        boolean usesBurntNet,
+        boolean usesFlameproofNet) {
 
     /**
      * Returns the item to use as an icon for the advancement.
+     *
      * @return The item to use.
      */
     Item iconItem() {
@@ -36,6 +39,7 @@ public record SpecialCatchDefinition(String species,
 
     /**
      * Returns the item to collect for the advancement.
+     *
      * @return The correct net item.
      */
     RegistryObject<Item> collectItem() {
@@ -53,6 +57,7 @@ public record SpecialCatchDefinition(String species,
 
     /**
      * Returns the item to collect for the advancement.
+     *
      * @return The correct net item.
      */
     RegistryObject<Item> fireproofCollectItem() {

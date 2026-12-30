@@ -8,6 +8,9 @@ import com.bokmcdok.butterflies.world.entity.EntityBehaviours;
 import com.bokmcdok.butterflies.world.entity.ai.*;
 import com.bokmcdok.butterflies.world.entity.ai.navigation.ButterflyFlyingPathNavigation;
 import com.bokmcdok.butterflies.world.entity.monster.PeacemakerButterfly;
+import java.util.Calendar;
+import java.util.function.Predicate;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -50,13 +53,8 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 
-import javax.annotation.Nullable;
-import java.util.Calendar;
-import java.util.function.Predicate;
-
 /**
- * The butterfly entity that flies around the world, adding some ambience and
- * fertilizing plants.
+ * The butterfly entity that flies around the world, adding some ambience and fertilizing plants.
  */
 public class Butterfly extends Animal implements DebugInfoSupplier {
 
@@ -89,13 +87,14 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
     private static final double BUTTERFLY_SPEED = 1.8d;
 
     // The butterfly's data - created on access.
-    private ButterflyData data = null;
+    @Nullable private ButterflyData data = null;
 
     // The location of the texture that the renderer should use.
     private final ResourceLocation texture;
 
     /**
      * Checks custom rules to determine if the entity can spawn.
+     *
      * @param entityType (Unused) The type of the entity to spawn.
      * @param level The level/world to spawn the entity into.
      * @param spawnType (Unused) The type of spawn happening.
@@ -114,8 +113,9 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
     }
 
     /**
-     * Supplies attributes for the butterfly, in this case just 3 points of
-     * maximum health (1.5 hearts).
+     * Supplies attributes for the butterfly, in this case just 3 points of maximum health (1.5
+     * hearts).
+     *
      * @return The butterfly attribute supplier.
      */
     public static AttributeSupplier.Builder createAttributes(int butterflyIndex) {
@@ -133,22 +133,22 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
     /**
      * Returns the ID to use in the registry.
+     *
      * @param butterflyIndex The butterfly index of this species.
      * @return The Registry ID of this entity type.
      */
     public static String getRegistryId(int butterflyIndex) {
-        return ButterflyInfo.SPECIES[butterflyIndex];
+        return ButterflyInfo.getSpecies(butterflyIndex);
     }
 
     /**
      * Spawn a placed Butterfly (i.e. in a bottle)
+     *
      * @param level The current level.
      * @param location The type of butterfly to release.
      * @param position The current position of the player.
      */
-    public static void spawnBottled(Level level,
-                                    ResourceLocation location,
-                                    BlockPos position) {
+    public static void spawnBottled(Level level, ResourceLocation location, BlockPos position) {
         if (!(level instanceof ServerLevel serverLevel)) {
             playReleaseSound(level, position);
             return;
@@ -159,13 +159,12 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
     /**
      * Spawn a released butterfly.
+     *
      * @param level The current level.
      * @param location The type of butterfly to release.
      * @param position The current position of the player.
      */
-    public static void spawnFree(Level level,
-                                 ResourceLocation location,
-                                 BlockPos position) {
+    public static void spawnFree(Level level, ResourceLocation location, BlockPos position) {
         if (!(level instanceof ServerLevel serverLevel)) {
             playReleaseSound(level, position);
             return;
@@ -181,37 +180,39 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
     /**
      * Check if the butterfly is scared of this entity.
+     *
      * @param entity The entity that is too close.
      * @return TRUE if butterflies are scared of the entity.
      */
     private static boolean isScaredOfEverything(LivingEntity entity) {
-        return !(entity instanceof Butterfly ||
-                entity instanceof Caterpillar ||
-                entity instanceof ButterflyEgg ||
-                entity instanceof Chrysalis);
+        return !(entity instanceof Butterfly
+                || entity instanceof Caterpillar
+                || entity instanceof ButterflyEgg
+                || entity instanceof Chrysalis);
     }
 
     /**
-     * Check if the butterfly is scared of this entity. Used by foresters, so
-     * they aren't scared of cats.
+     * Check if the butterfly is scared of this entity. Used by foresters, so they aren't scared of
+     * cats.
+     *
      * @param entity The entity that is too close.
      * @return TRUE if butterflies are scared of the entity.
      */
     private static boolean isNotScaredOfCats(LivingEntity entity) {
-        return !(entity instanceof Butterfly ||
-                entity instanceof Caterpillar ||
-                entity instanceof ButterflyEgg ||
-                entity instanceof Chrysalis ||
-                entity instanceof Cat);
+        return !(entity instanceof Butterfly
+                || entity instanceof Caterpillar
+                || entity instanceof ButterflyEgg
+                || entity instanceof Chrysalis
+                || entity instanceof Cat);
     }
 
     /**
      * The default constructor.
+     *
      * @param entityType The type of the entity.
      * @param level The level where the entity exists.
      */
-    public Butterfly(EntityType<? extends Butterfly> entityType,
-                     Level level) {
+    public Butterfly(EntityType<? extends Butterfly> entityType, Level level) {
         super(entityType, level);
 
         this.moveControl = new FlyingMoveControl(this, 20, true);
@@ -220,22 +221,29 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
         String species = ButterflyRegistry.getSpeciesString(this);
 
         // Support for Christmas Butterfly texture change.
-        if (getData().hasTrait(ButterflyTrait.CHRISTMASSY)) {
-            Calendar calendar = Calendar.getInstance();
-            if (calendar.get(Calendar.MONTH) + 1 == 12 &&
-                    calendar.get(Calendar.DAY_OF_MONTH) >= 24 &&
-                    calendar.get(Calendar.DAY_OF_MONTH) <= 26) {
-                species = "christmas_alt";
+        ButterflyData data = getData();
+        if (data != null) {
+            if (data.hasTrait(ButterflyTrait.CHRISTMASSY)) {
+                Calendar calendar = Calendar.getInstance();
+                if (calendar.get(Calendar.MONTH) + 1 == 12
+                        && calendar.get(Calendar.DAY_OF_MONTH) >= 24
+                        && calendar.get(Calendar.DAY_OF_MONTH) <= 26) {
+                    species = "christmas_alt";
+                }
             }
+
+            setAge(-data.butterflyLifespan());
         }
 
-        this.texture = new ResourceLocation(ButterfliesMod.MOD_ID, "textures/entity/butterfly/butterfly_" + species + ".png");
-
-        setAge(-getData().butterflyLifespan());
+        this.texture =
+                new ResourceLocation(
+                        ButterfliesMod.MOD_ID,
+                        "textures/entity/butterfly/butterfly_" + species + ".png");
     }
 
     /**
      * Used to add extra parameters to the entity's save data.
+     *
      * @param tag The tag containing the extra save data.
      */
     @Override
@@ -248,22 +256,22 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
     }
 
     /**
-     * Overrides how fall damage is applied to the entity. Butterflies ignore
-     * all fall damage.
+     * Overrides how fall damage is applied to the entity. Butterflies ignore all fall damage.
+     *
      * @param fallDistance The distance fallen.
      * @param blockModifier The damage modifier for the block landed on.
      * @param damageSource The source of the damage.
      * @return Always false, as no damage is applied.
      */
     @Override
-    public boolean causeFallDamage(float fallDistance,
-                                   float blockModifier,
-                                   @NotNull DamageSource damageSource) {
+    public boolean causeFallDamage(
+            float fallDistance, float blockModifier, @NotNull DamageSource damageSource) {
         return false;
     }
 
     /**
      * Set persistence if we are spawning from a spawn egg.
+     *
      * @param levelAccessor Access to the level.
      * @param difficulty The local difficulty.
      * @param spawnType The type of spawn.
@@ -273,56 +281,63 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
      */
     @NotNull
     @Override
-    public SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor levelAccessor,
-                                        @NotNull DifficultyInstance difficulty,
-                                        @NotNull MobSpawnType spawnType,
-                                        @Nullable SpawnGroupData groupData,
-                                        @Nullable CompoundTag compoundTag) {
-        if (spawnType == MobSpawnType.SPAWN_EGG) {
-            setPersistenceRequired();
-        }
+    public SpawnGroupData finalizeSpawn(
+            @NotNull ServerLevelAccessor levelAccessor,
+            @NotNull DifficultyInstance difficulty,
+            @NotNull MobSpawnType spawnType,
+            @Nullable SpawnGroupData groupData,
+            @Nullable CompoundTag compoundTag) {
+        ButterflyData data = getData();
 
-        //  Small chance the butterfly has more eggs.
-        int numEggs = ButterfliesConfig.Common.eggLimit.get();
-        if (this.random.nextDouble() < ButterfliesConfig.Common.doubleEggChance.get()) {
-            numEggs *= 2;
-        }
-
-        switch (getData().eggMultiplier()) {
-            case NONE -> numEggs = 0;
-            case NORMAL -> {
+        if (data != null) {
+            if (spawnType == MobSpawnType.SPAWN_EGG) {
+                setPersistenceRequired();
             }
-            case DOUBLE -> numEggs *= 2;
-        }
 
-        setNumEggs(numEggs);
+            //  Small chance the butterfly has more eggs.
+            int numEggs = ButterfliesConfig.Common.eggLimit.get();
+            if (this.random.nextDouble() < ButterfliesConfig.Common.doubleEggChance.get()) {
+                numEggs *= 2;
+            }
+
+            switch (data.eggMultiplier()) {
+                case NONE -> numEggs = 0;
+                case NORMAL -> {}
+                case DOUBLE -> numEggs *= 2;
+            }
+
+            setNumEggs(numEggs);
+        }
 
         return super.finalizeSpawn(levelAccessor, difficulty, spawnType, groupData, compoundTag);
     }
 
     /**
      * Butterflies won't produce offspring: they lay eggs instead.
+     *
      * @param level The current level
      * @param mob The parent mod
      * @return NULL as there are no offspring
      */
     @Nullable
     @Override
-    public AgeableMob getBreedOffspring(@NotNull ServerLevel level,
-                                        @NotNull AgeableMob mob) {
+    public AgeableMob getBreedOffspring(@NotNull ServerLevel level, @NotNull AgeableMob mob) {
         return null;
     }
 
     /**
      * Get the butterfly's index.
+     *
      * @return The butterfly index.
      */
     public int getButterflyIndex() {
-        return getData().butterflyIndex();
+        ButterflyData butterflyData = getData();
+        return butterflyData != null ? butterflyData.butterflyIndex() : -1;
     }
 
     /**
      * Get the current goal state, used for debugging.
+     *
      * @return The current goal state.
      */
     public String getDebugInfo() {
@@ -330,26 +345,32 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
     }
 
     /**
-     * Checks the time of day to see if the butterfly is active based on its
-     * diurnality.
+     * Checks the time of day to see if the butterfly is active based on its diurnality.
+     *
      * @return TRUE if the butterfly is active at this time of day.
      */
     public boolean getIsActive() {
-        Level level = level();
-        return switch (getData().diurnality()) {
-            case DIURNAL -> level.isDay();
+        ButterflyData data = getData();
+        if (data != null) {
+            Level level = level();
+            return switch (data.diurnality()) {
+                case DIURNAL -> level.isDay();
 
-            case NOCTURNAL -> level.isNight();
+                case NOCTURNAL -> level.isNight();
 
-            case CREPUSCULAR -> !level.dimensionType().hasFixedTime() &&
-                                level.getSkyDarken() == 4;
+                case CREPUSCULAR ->
+                        !level.dimensionType().hasFixedTime() && level.getSkyDarken() == 4;
 
-            case CATHEMERAL -> true;
-        };
+                case CATHEMERAL -> true;
+            };
+        }
+
+        return false;
     }
 
     /**
      * Check if the butterfly can lay an egg.
+     *
      * @return TRUE if the butterfly is fertile.
      */
     public boolean getIsFertile() {
@@ -358,6 +379,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
     /**
      * Check if the butterfly has landed.
+     *
      * @return TRUE if the butterfly has landed.
      */
     public boolean getIsLanded() {
@@ -366,14 +388,17 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
     /**
      * Check if this is actually a moth.
+     *
      * @return TRUE if this is actually a moth.
      */
     public boolean getIsMoth() {
-        return getData().type() == ButterflyType.MOTH;
+        ButterflyData butterflyData = getData();
+        return (butterflyData != null ? butterflyData.type() : null) == ButterflyType.MOTH;
     }
 
     /**
      * Get the direction of the surface the butterfly has landed on.
+     *
      * @return The landed direction.
      */
     public Direction getLandedDirection() {
@@ -382,6 +407,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
     /**
      * Get the number of eggs this butterfly can lay.
+     *
      * @return The number of eggs left for this butterfly.
      */
     public int getNumEggs() {
@@ -390,57 +416,73 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
     /**
      * Get the scale to use for the butterfly.
+     *
      * @return A scale value based on the butterfly's size.
      */
     public float getRenderScale() {
-        return switch (getData().size()) {
-            case TINY -> 0.15f;
-            case SMALL -> 0.25f;
-            case LARGE -> 0.45f;
-            case HUGE -> 0.55f;
-            default -> 0.35f;
-        };
+        ButterflyData butterflyData = getData();
+        if (butterflyData != null) {
+            return switch (butterflyData.size()) {
+                case TINY -> 0.15f;
+                case SMALL -> 0.25f;
+                case LARGE -> 0.45f;
+                case HUGE -> 0.55f;
+                default -> 0.35f;
+            };
+        }
+
+        return 0.35f;
     }
 
     /**
-     * Helps to determine if a mob can spawn. Overridden so butterflies can
-     * spawn in the air.
+     * Helps to determine if a mob can spawn. Overridden so butterflies can spawn in the air.
+     *
      * @param blockPos The position to check.
      * @param level The current level.
      * @return The walk target level of the position.
      */
     @Override
-    public float getWalkTargetValue(@NotNull BlockPos blockPos,
-                                    LevelReader level) {
+    public float getWalkTargetValue(@NotNull BlockPos blockPos, LevelReader level) {
         return level.getBlockState(blockPos).isAir() ? 10.0F : 0.0F;
     }
 
     /**
-     * Butterflies can be fed to increase the number of eggs available,
-     * allowing players to breed them as they can other animals.
+     * Butterflies can be fed to increase the number of eggs available, allowing players to breed
+     * them as they can other animals.
+     *
      * @param stack The item stack the player tried to feed the butterfly.
      * @return TRUE if the item is the butterfly's preferred flower.
      */
     @Override
     public boolean isFood(@NotNull ItemStack stack) {
-        ResourceLocation location = this.getData().foodItem();
-        @SuppressWarnings("deprecation")
-        Item item = BuiltInRegistries.ITEM.get(location);
-        return stack.is(item);
+        ButterflyData butterflyData = this.getData();
+        if (butterflyData != null) {
+            ResourceLocation location = butterflyData.foodItem();
+
+            @SuppressWarnings("deprecation")
+            Item item = BuiltInRegistries.ITEM.get(location);
+            return stack.is(item);
+        }
+
+        return false;
     }
 
     /**
      * Determine if a block can be landed on.
+     *
      * @param blockState The block state we want to check.
      * @return TRUE if the block can be landed on by this butterfly.
      */
     public boolean isValidLandingBlock(BlockState blockState) {
-        return this.getData().isValidLandingBlock(blockState);
+        ButterflyData butterflyData = this.getData();
+        if (butterflyData != null) {
+            return butterflyData.isValidLandingBlock(blockState);
+        }
+
+        return false;
     }
 
-    /**
-     * Reduce vertical movement to minimise collision errors.
-     */
+    /** Reduce vertical movement to minimize collision errors. */
     @Override
     public void tick() {
         super.tick();
@@ -451,17 +493,18 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
     }
 
     /**
-     * Butterflies can be fed their preferred flower, allowing players to breed
-     * them manually.
+     * Butterflies can be fed their preferred flower, allowing players to breed them manually.
+     *
      * @param player The player interacting with the entity.
      * @param interactionHand The hand that is interacting with the entity.
      * @return The result of the interaction.
      */
     @Override
-    public @NotNull InteractionResult mobInteract(@NotNull Player player,
-                                                  @NotNull InteractionHand interactionHand) {
+    public @NotNull InteractionResult mobInteract(
+            @NotNull Player player, @NotNull InteractionHand interactionHand) {
         ItemStack itemstack = player.getItemInHand(interactionHand);
-        if (getData().eggMultiplier() != EggMultiplier.NONE) {
+        ButterflyData butterflyData = getData();
+        if (butterflyData != null && butterflyData.eggMultiplier() != EggMultiplier.NONE) {
             if (this.isFood(itemstack)) {
 
                 Level level = level();
@@ -482,6 +525,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
     /**
      * Set the texture index for mimics.
+     *
      * @param i The texture index.
      */
     public void setMimicTextureIndex(int i) {
@@ -491,7 +535,9 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
             if (data != null) {
 
                 String species = data.speciesId().value();
-                entityData.set(DATA_MIMIC_TEXTURE, "textures/entity/butterfly/butterfly_" + species + ".png");
+                entityData.set(
+                        DATA_MIMIC_TEXTURE,
+                        "textures/entity/butterfly/butterfly_" + species + ".png");
             }
         } else {
             entityData.set(DATA_MIMIC_TEXTURE, "");
@@ -500,6 +546,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
     /**
      * Create a flying navigator for the butterfly.
+     *
      * @param level The current level.
      * @return The flying navigation.
      */
@@ -508,10 +555,13 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
     protected PathNavigation createNavigation(@NotNull Level level) {
         FlyingPathNavigation navigation = new ButterflyFlyingPathNavigation(this, level);
 
-        switch (getData().speed()) {
-            case SLOW -> navigation.setSpeedModifier(0.8);
-            case MODERATE -> navigation.setSpeedModifier(1.0);
-            case FAST -> navigation.setSpeedModifier(1.2);
+        ButterflyData data = getData();
+        if (data != null) {
+            switch (data.speed()) {
+                case SLOW -> navigation.setSpeedModifier(0.8);
+                case MODERATE -> navigation.setSpeedModifier(1.0);
+                case FAST -> navigation.setSpeedModifier(1.2);
+            }
         }
 
         return navigation;
@@ -519,8 +569,10 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
     /**
      * Accessor to help get butterfly data when needed.
+     *
      * @return A valid butterfly data entry.
      */
+    @Nullable
     public ButterflyData getData() {
         if (this.data == null) {
             this.data = ButterflyRegistry.getButterflyDataForEntity(this);
@@ -531,6 +583,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
     /**
      * Handle an event from the server. Spawns particles when mud puddling.
+     *
      * @param eventId The ID of the event.
      */
     @Override
@@ -540,13 +593,13 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
             double d1 = this.random.nextGaussian() * 0.02;
             double d2 = this.random.nextGaussian() * 0.02;
             level().addParticle(
-                    ParticleTypes.HAPPY_VILLAGER,
-                    this.getRandomX(1.0),
-                    this.getRandomY() + 0.5,
-                    this.getRandomZ(1.0),
-                    d0,
-                    d1,
-                    d2);
+                            ParticleTypes.HAPPY_VILLAGER,
+                            this.getRandomX(1.0),
+                            this.getRandomY() + 0.5,
+                            this.getRandomZ(1.0),
+                            d0,
+                            d1,
+                            d2);
         } else {
             super.handleEntityEvent(eventId);
         }
@@ -554,6 +607,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
     /**
      * Controls when a flapping event should be emitted.
+     *
      * @return TRUE when a flapping event should be emitted.
      */
     @Override
@@ -562,8 +616,9 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
     }
 
     /**
-     * Overrides how an entity handles triggers such as tripwires and pressure
-     * plates. Butterflies aren't heavy enough to trigger either.
+     * Overrides how an entity handles triggers such as tripwires and pressure plates. Butterflies
+     * aren't heavy enough to trigger either.
+     *
      * @return Always TRUE, so butterflies ignore block triggers.
      */
     @Override
@@ -573,6 +628,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
     /**
      * Ignore wall collisions entirely.
+     *
      * @return Always returns false.
      */
     @Override
@@ -581,8 +637,9 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
     }
 
     /**
-     * Override this to control if an entity can be pushed or not. Butterflies
-     * can't be pushed by other entities.
+     * Override this to control if an entity can be pushed or not. Butterflies can't be pushed by
+     * other entities.
+     *
      * @return Always FALSE, so butterflies cannot be pushed.
      */
     @Override
@@ -592,6 +649,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
     /**
      * Butterflies are never on a climbable block.
+     *
      * @return Always false.
      */
     public boolean onClimbable() {
@@ -600,6 +658,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
     /**
      * Override to read any additional save data.
+     *
      * @param tag The tag containing the entity's save data.
      */
     @Override
@@ -631,9 +690,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
         }
     }
 
-    /**
-     * Register the goals for the entity.
-     */
+    /** Register the goals for the entity. */
     @Override
     protected void registerGoals() {
         super.registerGoals();
@@ -641,7 +698,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
         ButterflyData butterflyData = getData();
 
         // Some butterflies are fearless.
-        if (!butterflyData.hasTrait(ButterflyTrait.FEARLESS)) {
+        if (butterflyData != null && !butterflyData.hasTrait(ButterflyTrait.FEARLESS)) {
 
             // Some butterflies are not scared of cats.
             Predicate<LivingEntity> predicateOnAvoidEntity = Butterfly::isScaredOfEverything;
@@ -651,19 +708,15 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
             // Some butterflies can mimic others.
             if (butterflyData.hasTrait(ButterflyTrait.MIMICRY)) {
-                this.goalSelector.addGoal(1, new ButterflyMimicGoal(this,
-                        LivingEntity.class,
-                        10.0F,
-                        2.2,
-                        2.2,
-                        predicateOnAvoidEntity));
+                this.goalSelector.addGoal(
+                        1,
+                        new ButterflyMimicGoal(
+                                this, LivingEntity.class, 10.0F, 2.2, 2.2, predicateOnAvoidEntity));
             } else {
-                this.goalSelector.addGoal(1, new AvoidEntityGoal<>(this,
-                        LivingEntity.class,
-                        10.0F,
-                        2.2,
-                        2.2,
-                        predicateOnAvoidEntity));
+                this.goalSelector.addGoal(
+                        1,
+                        new AvoidEntityGoal<>(
+                                this, LivingEntity.class, 10.0F, 2.2, 2.2, predicateOnAvoidEntity));
             }
         }
 
@@ -672,21 +725,23 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
         // Pollination can be configured to be off.
         if (ButterfliesConfig.Common.enablePollination.get()) {
-            switch (butterflyData.plantEffect()) {
-                case NONE:
-                    break;
+            if (butterflyData != null) {
+                switch (butterflyData.plantEffect()) {
+                    case NONE:
+                        break;
 
-                case POLLINATE:
-                    this.goalSelector.addGoal(3, new ButterflyPollinateGoal(this, 0.8d, 8, 8));
-                    break;
+                    case POLLINATE:
+                        this.goalSelector.addGoal(3, new ButterflyPollinateGoal(this, 0.8d, 8, 8));
+                        break;
 
-                case CONSUME:
-                    this.goalSelector.addGoal(3, new ButterflyConsumeGoal(this, 0.8d, 8, 8));
-                    break;
+                    case CONSUME:
+                        this.goalSelector.addGoal(3, new ButterflyConsumeGoal(this, 0.8d, 8, 8));
+                        break;
+                }
             }
         }
 
-        if (butterflyData.eggMultiplier() != EggMultiplier.NONE) {
+        if (butterflyData != null && butterflyData.eggMultiplier() != EggMultiplier.NONE) {
             this.goalSelector.addGoal(3, new ButterflyFeedGoal(this, 0.8d, 8, 8));
         }
 
@@ -694,19 +749,21 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
         this.goalSelector.addGoal(6, new ButterflyRestGoal(this, 0.8, 8, 8));
 
         // Heath butterflies and moths are drawn to light.
-        if (butterflyData.type() == ButterflyType.MOTH ||
-                butterflyData.hasTrait(ButterflyTrait.MOTHWANDERER)) {
+        if (butterflyData != null
+                && (butterflyData.type() == ButterflyType.MOTH
+                        || butterflyData.hasTrait(ButterflyTrait.MOTHWANDERER))) {
             this.goalSelector.addGoal(8, new MothWanderGoal(this, 1.0));
-        } else {
-            this.goalSelector.addGoal(8, new ButterflyWanderGoal(this, 1.0));
         }
 
         // Butterflies use targets to select mates.
-        this.targetSelector.addGoal(0, new NearestAttackableTargetGoal<>(this, Butterfly.class, true, this::isValidMate));
+        this.targetSelector.addGoal(
+                0,
+                new NearestAttackableTargetGoal<>(this, Butterfly.class, true, this::isValidMate));
     }
 
     /**
      * Override so that the bounding box isn't recalculated for "babies".
+     *
      * @param age The age of the entity.
      */
     @Override
@@ -716,6 +773,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
     /**
      * Set whether the butterfly can lay an egg.
+     *
      * @param isFertile Whether the butterfly is fertile.
      */
     public void setIsFertile(boolean isFertile) {
@@ -724,6 +782,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
     /**
      * Set a butterfly to landed.
+     *
      * @param landingBlockPosition The position of the block the butterfly has landed on.
      */
     public void setLanded(BlockPos landingBlockPosition) {
@@ -742,6 +801,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
     /**
      * Set the direction of the surface the butterfly has landed on.
+     *
      * @param direction The surface direction.
      */
     public void setLandedDirection(Direction direction) {
@@ -749,8 +809,8 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
     }
 
     /**
-     * Set that the butterfly is mud puddling. Sends a message to the client so
-     * an effect will be rendered.
+     * Set that the butterfly is mud puddling. Sends a message to the client so an effect will be
+     * rendered.
      */
     public void setMudPuddling() {
         if (this.random.nextInt(10) == 0) {
@@ -758,17 +818,16 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
         }
     }
 
-    /**
-     * Set a butterfly to not landed.
-     */
+    /** Set a butterfly to not landed. */
     public void setNotLanded() {
         entityData.set(DATA_LANDED, false);
     }
 
     /**
      * Set the number of eggs this butterfly can lay.
-     * @param numEggs The number of eggs remaining. This will be clamped, so it
-     *                can't drop below zero.
+     *
+     * @param numEggs The number of eggs remaining. This will be clamped, so it can't drop below
+     *     zero.
      */
     public void setNumEggs(int numEggs) {
         entityData.set(DATA_NUM_EGGS, Math.max(0, numEggs));
@@ -776,6 +835,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
     /**
      * Set the goal state displayed when debugging.
+     *
      * @param goalState The current goal state.
      */
     public void setGoalState(String goalState) {
@@ -784,6 +844,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
     /**
      * Overridden so that butterfly entities will render at a decent distance.
+     *
      * @param distance The distance to check.
      * @return TRUE if we should render the entity.
      */
@@ -800,6 +861,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
     /**
      * Use custom travel code for flying creatures.
+     *
      * @param velocity The current velocity.
      */
     @Override
@@ -807,31 +869,29 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
         EntityBehaviours.travel(this, velocity, this.getBlockPosBelowThatAffectsMyMovement());
     }
 
-    /**
-     * Reduce the number of eggs the butterfly can lay by 1.
-     */
+    /** Reduce the number of eggs the butterfly can lay by 1. */
     public void useEgg() {
         setNumEggs(getNumEggs() - 1);
     }
 
     /**
      * Butterflies don't take fall damage.
+     *
      * @param fallDistance The distance the entity has fallen.
      * @param onGround Whether the entity is on the ground.
      * @param blockState The current block state.
      * @param blockPos The current position.
      */
     @Override
-    protected void checkFallDamage(double fallDistance,
-                                   boolean onGround,
-                                   @NotNull BlockState blockState,
-                                   @NotNull BlockPos blockPos) {
+    protected void checkFallDamage(
+            double fallDistance,
+            boolean onGround,
+            @NotNull BlockState blockState,
+            @NotNull BlockPos blockPos) {
         // No-op
     }
 
-    /**
-     * A custom step for the AI update loop.
-     */
+    /** A custom step for the AI update loop. */
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
@@ -839,14 +899,16 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
         // If the butterfly gets too old it will die. This won't happen if it
         // has been set to persistent (e.g. by using a name tag).
         if (ButterfliesConfig.Common.enableLifespan.get()) {
-            if (getData().getOverallLifeSpan() != ButterflyLifespan.IMMORTAL) {
-                if (!this.isPersistenceRequired() &&
-                        this.getAge() >= 0 &&
-                        this.random.nextInt(0, 15) == 0) {
+            ButterflyData butterflyData = getData();
+            if (butterflyData != null
+                    && butterflyData.getOverallLifeSpan() != ButterflyLifespan.IMMORTAL) {
+                if (!this.isPersistenceRequired()
+                        && this.getAge() >= 0
+                        && this.random.nextInt(0, 15) == 0) {
 
                     // Check for aged variants
-                    int agedIndex = getData().getAgedButterflyIndex();
-                    if (agedIndex != getData().butterflyIndex()) {
+                    int agedIndex = butterflyData.getAgedButterflyIndex();
+                    if (agedIndex != butterflyData.butterflyIndex()) {
                         ButterflyData data = ButterflyRegistry.getEntry(agedIndex);
                         if (data != null) {
                             ResourceLocation newLocation = data.getButterflyEntity();
@@ -874,9 +936,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
         }
     }
 
-    /**
-     * Override to define extra data to be synced between server and client.
-     */
+    /** Override to define extra data to be synced between server and client. */
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
@@ -889,8 +949,9 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
     }
 
     /**
-     * Override to change how pushing other entities affects them. Butterflies
-     * don't push other entities.
+     * Override to change how pushing other entities affects them. Butterflies don't push other
+     * entities.
+     *
      * @param otherEntity The other entity pushing/being pushed.
      */
     @Override
@@ -899,8 +960,9 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
     }
 
     /**
-     * Override to control what kind of movement events the entity will emit.
-     * Butterflies will not emit sounds.
+     * Override to control what kind of movement events the entity will emit. Butterflies will not
+     * emit sounds.
+     *
      * @return Movement events only.
      */
     @NotNull
@@ -911,6 +973,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
     /**
      * Get the texture to use for rendering.
+     *
      * @return The resource location of the texture.
      */
     public ResourceLocation getTexture() {
@@ -923,15 +986,20 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
     }
 
     /**
-     * Return an ambient sound for the caterpillar. If the sound doesn't exist
-     * it just won't play.
+     * Return an ambient sound for the caterpillar. If the sound doesn't exist it just won't play.
+     *
      * @return A reference to the ambient sound.
      */
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {
-        if (getIsActive() && getData().butterflySounds()) {
-            return SoundEvent.createVariableRangeEvent(new ResourceLocation(ButterfliesMod.MOD_ID, ButterflyRegistry.getSpeciesString(this)));
+        if (getIsActive()) {
+            ButterflyData butterflyData = getData();
+            if (butterflyData != null && butterflyData.butterflySounds()) {
+                return SoundEvent.createVariableRangeEvent(
+                        new ResourceLocation(
+                                ButterfliesMod.MOD_ID, ButterflyRegistry.getSpeciesString(this)));
+            }
         }
 
         return super.getAmbientSound();
@@ -939,6 +1007,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
     /**
      * Override to control an entity's relative volume. Butterflies are almost silent.
+     *
      * @return A low volume.
      */
     @Override
@@ -948,6 +1017,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
     /**
      * Create a bounding box that respects landing direction.
+     *
      * @return The butterfly's bounding box.
      */
     @NotNull
@@ -962,38 +1032,58 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
         }
 
         return switch (getLandedDirection()) {
-            case NORTH -> new AABB(
-                    pos.x - halfWidth, pos.y - halfWidth, pos.z,
-                    pos.x + halfWidth, pos.y + halfWidth, pos.z + height
-            );
+            case NORTH ->
+                    new AABB(
+                            pos.x - halfWidth,
+                            pos.y - halfWidth,
+                            pos.z,
+                            pos.x + halfWidth,
+                            pos.y + halfWidth,
+                            pos.z + height);
 
-            case SOUTH -> new AABB(
-                    pos.x - halfWidth, pos.y - halfWidth, pos.z,
-                    pos.x + halfWidth, pos.y + halfWidth, pos.z - height
-            );
+            case SOUTH ->
+                    new AABB(
+                            pos.x - halfWidth,
+                            pos.y - halfWidth,
+                            pos.z,
+                            pos.x + halfWidth,
+                            pos.y + halfWidth,
+                            pos.z - height);
 
-            case EAST -> new AABB(
-                    pos.x, pos.y - halfWidth, pos.z - halfWidth,
-                    pos.x - height, pos.y + halfWidth, pos.z + halfWidth
-            );
+            case EAST ->
+                    new AABB(
+                            pos.x,
+                            pos.y - halfWidth,
+                            pos.z - halfWidth,
+                            pos.x - height,
+                            pos.y + halfWidth,
+                            pos.z + halfWidth);
 
-            case WEST -> new AABB(
-                    pos.x, pos.y - halfWidth, pos.z - halfWidth,
-                    pos.x + height, pos.y + halfWidth, pos.z + halfWidth
-            );
+            case WEST ->
+                    new AABB(
+                            pos.x,
+                            pos.y - halfWidth,
+                            pos.z - halfWidth,
+                            pos.x + height,
+                            pos.y + halfWidth,
+                            pos.z + halfWidth);
 
-            case UP -> new AABB(
-                    pos.x - halfWidth, pos.y, pos.z - halfWidth,
-                    pos.x + halfWidth, pos.y - height, pos.z + halfWidth
-            );
+            case UP ->
+                    new AABB(
+                            pos.x - halfWidth,
+                            pos.y,
+                            pos.z - halfWidth,
+                            pos.x + halfWidth,
+                            pos.y - height,
+                            pos.z + halfWidth);
 
             case DOWN -> standingBox(pos.x, pos.y, pos.z, halfWidth, height);
         };
     }
 
     /**
-     * Override to change how pushing other entities affects them. Butterflies
-     * don't push other entities.
+     * Override to change how pushing other entities affects them. Butterflies don't push other
+     * entities.
      */
     @Override
     protected void pushEntities() {
@@ -1002,37 +1092,47 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
     /**
      * Check if this is a Peacemaker Butterfly.
+     *
      * @param location The resource location of the Butterfly entity.
      * @return True if this is a peacemaker butterfly.
      */
     private static boolean isPeacemaker(ResourceLocation location) {
-        return ButterflyRegistry.getEntry(location).hasTrait(ButterflyTrait.PEACEMAKER);
+        ButterflyData data = ButterflyRegistry.getEntry(location);
+        if (data != null) {
+            return data.hasTrait(ButterflyTrait.PEACEMAKER);
+        }
+
+        return false;
     }
 
     /**
      * Play the sound for releasing a butterfly.
+     *
      * @param level The current level.
      * @param position The position to release the entity to.
      */
-    private static void playReleaseSound(Level level,
-                                         BlockPos position) {
-        level.playSound(null,
-                position.getX(), position.getY(), position.getZ(),
+    private static void playReleaseSound(Level level, BlockPos position) {
+        level.playSound(
+                null,
+                position.getX(),
+                position.getY(),
+                position.getZ(),
                 SoundEvents.PLAYER_ATTACK_WEAK,
-                SoundSource.NEUTRAL, 1.0f, 1.0f);
+                SoundSource.NEUTRAL,
+                1.0f,
+                1.0f);
     }
 
     /**
      * Used to spawn a butterfly into the world.
+     *
      * @param level The current level.
      * @param location The type of butterfly to release.
      * @param position The current position of the player.
      * @param persistent True if the butterfly is persistent/immortal.
      */
-    private static void spawn(Level level,
-                              ResourceLocation location,
-                              BlockPos position,
-                              boolean persistent) {
+    private static void spawn(
+            Level level, ResourceLocation location, BlockPos position, boolean persistent) {
 
         EntityType<?> entityType = ForgeRegistries.ENTITY_TYPES.getValue(location);
         if (entityType == null) {
@@ -1053,13 +1153,16 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
         butterfly.setYBodyRot(level.random.nextFloat());
 
-        butterfly.finalizeSpawn((ServerLevel) level,
+        butterfly.finalizeSpawn(
+                (ServerLevel) level,
                 level.getCurrentDifficultyAt(position),
                 MobSpawnType.NATURAL,
                 null,
                 null);
 
-        if (persistent || butterfly.getData().getOverallLifeSpan() == ButterflyLifespan.IMMORTAL) {
+        ButterflyData data = butterfly.getData();
+        if (persistent
+                || (data != null && data.getOverallLifeSpan() == ButterflyLifespan.IMMORTAL)) {
             butterfly.setInvulnerable(true);
             butterfly.setPersistenceRequired();
         }
@@ -1069,6 +1172,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
     /**
      * Check if the target entity is a valid mate.
+     *
      * @param other The other entity to check.
      * @return TRUE if the target entity can mate with the butterfly.
      */
@@ -1079,9 +1183,12 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
                 int butterflyIndex = butterfly.getButterflyIndex();
 
                 // Warm and cold variants can mate with each other.
-                return butterflyIndex == this.getData().getMateButterflyIndex() ||
-                       butterflyIndex == this.getData().getWarmButterflyIndex() ||
-                       butterflyIndex == this.getData().getColdButterflyIndex();
+                ButterflyData butterflyData = this.getData();
+                if (butterflyData != null) {
+                    return butterflyIndex == butterflyData.getMateButterflyIndex()
+                            || butterflyIndex == butterflyData.getWarmButterflyIndex()
+                            || butterflyIndex == butterflyData.getColdButterflyIndex();
+                }
             }
         }
 
@@ -1090,6 +1197,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
 
     /**
      * Helper method to create a default bounding box.
+     *
      * @param x The x-position.
      * @param y The y-position.
      * @param z The z-position.
@@ -1097,14 +1205,7 @@ public class Butterfly extends Animal implements DebugInfoSupplier {
      * @param height The height of the entity.
      * @return The new bounding box.
      */
-    private static AABB standingBox(double x,
-                                    double y,
-                                    double z,
-                                    double halfWidth,
-                                    double height) {
-        return new AABB(
-                x - halfWidth, y, z - halfWidth,
-                x + halfWidth, y + height, z + halfWidth
-        );
+    private static AABB standingBox(double x, double y, double z, double halfWidth, double height) {
+        return new AABB(x - halfWidth, y, z - halfWidth, x + halfWidth, y + height, z + halfWidth);
     }
 }

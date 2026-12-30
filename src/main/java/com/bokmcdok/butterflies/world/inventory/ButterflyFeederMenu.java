@@ -11,9 +11,7 @@ import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * The menu for a butterfly feeder.
- */
+/** The menu for a butterfly feeder. */
 public class ButterflyFeederMenu extends AbstractContainerMenu {
 
     // Feeder slot position.
@@ -35,23 +33,22 @@ public class ButterflyFeederMenu extends AbstractContainerMenu {
 
     /**
      * Client constructor.
+     *
      * @param containerId The ID of the container.
      * @param playerInventory The player's inventory.
      */
-    public ButterflyFeederMenu(int containerId,
-                               Inventory playerInventory) {
+    public ButterflyFeederMenu(int containerId, Inventory playerInventory) {
         this(containerId, playerInventory, new SimpleContainer(1));
     }
 
     /**
      * Server constructor.
+     *
      * @param containerId The ID of the container.
      * @param playerInventory The player's inventory.
      * @param container The container for the feeder.
      */
-    public ButterflyFeederMenu(int containerId,
-                               Inventory playerInventory,
-                               Container container) {
+    public ButterflyFeederMenu(int containerId, Inventory playerInventory, Container container) {
         super(MenuTypeRegistry.BUTTERFLY_FEEDER_MENU.get(), containerId);
 
         checkContainerSize(container, ButterflyFeederEntity.CONTAINER_SIZE);
@@ -59,29 +56,40 @@ public class ButterflyFeederMenu extends AbstractContainerMenu {
         this.feeder = container;
         container.startOpen(playerInventory.player);
 
-        this.addSlot(new FilteredSlot(container, 0, FEEDER_SLOT_X, FEEDER_SLOT_Y, (s) -> s.is(TagRegistry.BUTTERFLY_FOOD)));
+        this.addSlot(
+                new FilteredSlot(
+                        container,
+                        0,
+                        FEEDER_SLOT_X,
+                        FEEDER_SLOT_Y,
+                        s -> s.is(TagRegistry.BUTTERFLY_FOOD)));
 
-        for(int row = 0; row < 3; ++row) {
-            for(int column = 0; column < 9; ++column) {
-                this.addSlot(new Slot(playerInventory, column + row * 9 + 9, INV_X + column * SLOT_SIZE, row * SLOT_SIZE + INV_Y));
+        for (int row = 0; row < 3; ++row) {
+            for (int column = 0; column < 9; ++column) {
+                this.addSlot(
+                        new Slot(
+                                playerInventory,
+                                column + row * 9 + 9,
+                                INV_X + column * SLOT_SIZE,
+                                row * SLOT_SIZE + INV_Y));
             }
         }
 
-        for(int column = 0; column < 9; ++column) {
+        for (int column = 0; column < 9; ++column) {
             this.addSlot(new Slot(playerInventory, column, INV_X + column * SLOT_SIZE, HOTBAR_Y));
         }
     }
 
     /**
      * Called when a stack is shift-clicked.
+     *
      * @param player The player interacting with the menu.
      * @param slotIndex The slot that was shift-clicked.
      * @return The item stack that was moved.
      */
     @NotNull
     @Override
-    public ItemStack quickMoveStack(@NotNull Player player,
-                                    int slotIndex) {
+    public ItemStack quickMoveStack(@NotNull Player player, int slotIndex) {
         ItemStack result = ItemStack.EMPTY;
         Slot slot = this.slots.get(slotIndex);
         if (slot.hasItem()) {
@@ -89,7 +97,8 @@ public class ButterflyFeederMenu extends AbstractContainerMenu {
             result = item.copy();
 
             if (slotIndex < this.feeder.getContainerSize()) {
-                if (!this.moveItemStackTo(item, this.feeder.getContainerSize(), this.slots.size(), true)) {
+                if (!this.moveItemStackTo(
+                        item, this.feeder.getContainerSize(), this.slots.size(), true)) {
                     return ItemStack.EMPTY;
                 }
             } else if (!this.moveItemStackTo(item, 0, this.feeder.getContainerSize(), false)) {
@@ -108,6 +117,7 @@ public class ButterflyFeederMenu extends AbstractContainerMenu {
 
     /**
      * Called when the block entity is removed.
+     *
      * @param player The player interacting with the menu.
      */
     @Override
@@ -118,6 +128,7 @@ public class ButterflyFeederMenu extends AbstractContainerMenu {
 
     /**
      * Check the block entity is still valid.
+     *
      * @param player The player interacting with the menu.
      * @return TRUE if the block is still valid.
      */
